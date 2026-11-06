@@ -1,0 +1,279 @@
+---
+import Layout from '../layouts/Layout.astro';
+import ExperimentCard from '../components/ExperimentCard.astro';
+import { getAllExperiments } from '../lib/experiments';
+
+const experiments = getAllExperiments();
+const allTags = [...new Set(experiments.flatMap((e) => e.tags))].sort((a, b) =>
+  a.localeCompare(b, 'zh-CN'),
+);
+---
+
+<Layout
+  title="生物制药实验流程导航"
+  description="从分子到蛋白，快速找到要做的实验，了解目的、原理与步骤。"
+>
+  <section class="hero">
+    <h1>实验流程导航</h1>
+    <p>从分子到蛋白，快速找到要做的实验，了解目的、原理与步骤。</p>
+  </section>
+
+  <div class="toolbar">
+    <div class="search-wrap">
+      <input
+        type="search"
+        id="search-input"
+        class="search-input"
+        placeholder="搜索名称、关键词、拼音首字母…（支持错字）"
+        autocomplete="off"
+      />
+      <button
+        type="button"
+        id="clear-search"
+        class="clear-btn"
+        hidden
+        aria-label="清空搜索"
+        title="清空搜索"
+      >✕</button>
+    </div>
+    <div class="filter-row">
+      <span class="filter-label">标签</span>
+      <div class="tag-group">
+        {allTags.map((tag) => (
+          <button class="tag-btn" data-tag={tag}>
+            #{tag}
+          </button>
+        ))}
+      </div>
+    </div>
+    <div class="filter-row">
+      <span class="filter-label">方向</span>
+      <div class="filter-group" data-filter-key="direction">
+        <button class="filter-btn active" data-value="all">全部</button>
+        <button class="filter-btn" data-value="分子">分子</button>
+        <button class="filter-btn" data-value="细胞">细胞</button>
+        <button class="filter-btn" data-value="蛋白">蛋白</button>
+        <button class="filter-btn" data-value="综合">综合</button>
+      </div>
+    </div>
+    <div class="filter-row">
+      <span class="filter-label">难度</span>
+      <div class="filter-group" data-filter-key="difficulty">
+        <button class="filter-btn active" data-value="all">全部</button>
+        <button class="filter-btn" data-value="入门">入门</button>
+        <button class="filter-btn" data-value="中等">中等</button>
+        <button class="filter-btn" data-value="进阶">进阶</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="card-grid">
+    {experiments.map((exp) => <ExperimentCard experiment={exp} />)}
+  </div>
+
+  <p id="empty-state" class="empty-state" hidden>
+    没有匹配的实验，试试调整筛选或搜索关键词。
+  </p>
+
+  <script>
+    import Fuse from 'fuse.js';
+
+    const searchInput = document.getElementById('search-input') as HTMLInputElement;
+    const clearBtn = document.getElementById('clear-search') as HTMLButtonElement;
+    const cards = Array.from(
+      document.querySelectorAll<HTMLElement>('.experiment-card'),
+    );
+    const emptyState = document.getElementById('empty-state') as HTMLElement;
+
+    // 从卡片 DOM 构建搜索数据（name/purpose 即卡片可见文本，keywords 即 search_keywords）
+    const searchData = cards.map((card) => ({
+      slug: card.dataset.slug ?? '',
+      name: card.querySelector('.card-title')?.textContent ?? '',
+      purpose: card.querySelector('.card-desc')?.textContent ?? '',
+      keywords: card.dataset.keywords ?? '',
+    }));
+
+    // Fuse 模糊匹配，用于「无精确命中」时的容错（如 电永 → 电泳）
+    const fuse = new Fuse(searchData, {
+      keys: ['name', 'keywords', 'purpose'],
+      threshold: 0.5,
+      ignoreLocation: true,
+      includeMatches: true,
+      findAllMatches: true,
+      minMatchCharLength: 1,
+    });
+
+    // 保存每张卡片标题/描述的原始文本，用于重置与高亮
+    const cardTexts = new Map<HTMLElement, { title: string; desc: string }>();
+    for (const card of cards) {
+      cardTexts.set(card, {
+        title: card.querySelector('.card-title')?.textContent ?? '',
+        desc: card.querySelector('.card-desc')?.textContent ?? '',
+      });
+    }
+
+    const state = {
+      directions: new Set<string>(),
+      difficulties: new Set<string>(),
+      tags: new Set<string>(),
+      search: '',
+    };
+
+    function escapeHtml(s: string): string {
+      return s.replace(/[&<>"']/g, (c) =>
+        ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c] ?? c,
+      );
+    }
+
+    // ranges: [[start, end]...]，end 为闭区间（与 Fuse 一致）
+    function highlightRanges(text: string, ranges?: number[][]): string {
+      if (!ranges || ranges.length === 0) return escapeHtml(text);
+      let out = '';
+      let last = 0;
+      for (const [start, end] of ranges) {
+        out += escapeHtml(text.slice(last, start));
+        out += `<mark class="highlight">${escapeHtml(text.slice(start, end + 1))}</mark>`;
+        last = end + 1;
+      }
+      out += escapeHtml(text.slice(last));
+      return out;
+    }
+
+    function findSubstringRanges(haystack: string, needle: string): number[][] {
+      if (!needle) return [];
+      const ranges: number[][] = [];
+      let idx = haystack.indexOf(needle);
+      while (idx !== -1) {
+        ranges.push([idx, idx + needle.length - 1]);
+        idx = haystack.indexOf(needle, idx + 1);
+      }
+      return ranges;
+    }
+
+    // 搜索：先精确子串匹配（含拼音/缩写），无精确命中再走 Fuse 模糊（容错字）
+    function searchAll(q: string) {
+      const qLower = q.toLowerCase();
+      const exact: { slug: string; nameRanges: number[][]; purposeRanges: number[][] }[] = [];
+      for (const d of searchData) {
+        const nameRanges = findSubstringRanges(d.name.toLowerCase(), qLower);
+        const purposeRanges = findSubstringRanges(d.purpose.toLowerCase(), qLower);
+        const keywordHit = d.keywords.toLowerCase().includes(qLower);
+        if (nameRanges.length || purposeRanges.length || keywordHit) {
+          exact.push({ slug: d.slug, nameRanges, purposeRanges });
+        }
+      }
+      if (exact.length > 0) return exact;
+
+      const fuzzy: { slug: string; nameRanges: number[][]; purposeRanges: number[][] }[] = [];
+      for (const r of fuse.search(q)) {
+        const nameRanges: number[][] = [];
+        const purposeRanges: number[][] = [];
+        for (const m of r.matches ?? []) {
+          if (m.key === 'name') nameRanges.push(...(m.indices as number[][]));
+          else if (m.key === 'purpose') purposeRanges.push(...(m.indices as number[][]));
+        }
+        fuzzy.push({ slug: r.item.slug, nameRanges, purposeRanges });
+      }
+      return fuzzy;
+    }
+
+    function syncFilterGroup(group: HTMLElement, set: Set<string>) {
+      group.querySelectorAll<HTMLButtonElement>('.filter-btn').forEach((btn) => {
+        const value = btn.dataset.value ?? 'all';
+        btn.classList.toggle('active', value === 'all' ? set.size === 0 : set.has(value));
+      });
+    }
+
+    function apply() {
+      const q = state.search.trim();
+      const bySlug = new Map<string, { nameRanges: number[][]; purposeRanges: number[][] }>();
+      if (q) {
+        for (const r of searchAll(q)) bySlug.set(r.slug, r);
+      }
+
+      // 重置所有卡片文本
+      for (const card of cards) {
+        const t = cardTexts.get(card)!;
+        const titleEl = card.querySelector('.card-title');
+        const descEl = card.querySelector('.card-desc');
+        if (titleEl) titleEl.textContent = t.title;
+        if (descEl) descEl.textContent = t.desc;
+      }
+
+      let visible = 0;
+      for (const card of cards) {
+        const slug = card.dataset.slug ?? '';
+        const dirOk =
+          state.directions.size === 0 ||
+          state.directions.has(card.dataset.direction ?? '');
+        const diffOk =
+          state.difficulties.size === 0 ||
+          state.difficulties.has(card.dataset.difficulty ?? '');
+        const cardTags = (card.dataset.tags ?? '').split(' ');
+        const tagsOk =
+          state.tags.size === 0 || [...state.tags].some((t) => cardTags.includes(t));
+        const searchOk = !q || bySlug.has(slug);
+        const show = dirOk && diffOk && tagsOk && searchOk;
+        card.hidden = !show;
+        if (show) {
+          visible += 1;
+          if (q) {
+            const r = bySlug.get(slug);
+            const t = cardTexts.get(card)!;
+            const titleEl = card.querySelector('.card-title');
+            const descEl = card.querySelector('.card-desc');
+            if (titleEl) titleEl.innerHTML = highlightRanges(t.title, r?.nameRanges);
+            if (descEl) descEl.innerHTML = highlightRanges(t.desc, r?.purposeRanges);
+          }
+        }
+      }
+      emptyState.hidden = visible > 0;
+    }
+
+    searchInput.addEventListener('input', () => {
+      state.search = searchInput.value;
+      clearBtn.hidden = searchInput.value.length === 0;
+      apply();
+    });
+
+    clearBtn.addEventListener('click', () => {
+      searchInput.value = '';
+      state.search = '';
+      clearBtn.hidden = true;
+      apply();
+      searchInput.focus();
+    });
+
+    document.querySelectorAll<HTMLButtonElement>('.tag-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const tag = btn.dataset.tag ?? '';
+        if (!tag) return;
+        if (state.tags.has(tag)) {
+          state.tags.delete(tag);
+          btn.classList.remove('active');
+        } else {
+          state.tags.add(tag);
+          btn.classList.add('active');
+        }
+        apply();
+      });
+    });
+
+    document.querySelectorAll<HTMLElement>('.filter-group').forEach((group) => {
+      const key = group.dataset.filterKey;
+      const set = key === 'direction' ? state.directions : state.difficulties;
+      group.querySelectorAll<HTMLButtonElement>('.filter-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const value = btn.dataset.value ?? 'all';
+          if (value === 'all') set.clear();
+          else if (set.has(value)) set.delete(value);
+          else set.add(value);
+          syncFilterGroup(group, set);
+          apply();
+        });
+      });
+    });
+
+    apply();
+  </script>
+</Layout>

@@ -1,0 +1,184 @@
+{
+  "slug": "mtt-cck8",
+  "name": "MTT / CCK-8 细胞活力检测",
+  "direction": "细胞",
+  "difficulty": "中等",
+  "tags": [
+    "细胞活力",
+    "比色法",
+    "细胞培养"
+  ],
+  "estimatedTime": "约 4–6 小时（MTT）或 2–3 小时（CCK-8）",
+  "purpose": "用比色法检测细胞增殖与活力，用于药物毒性、细胞增殖等实验的定量分析。",
+  "principle": "活细胞线粒体内的脱氢酶可将 MTT（四唑盐）还原为不溶性紫色结晶甲瓒，或用 CCK-8 生成水溶性橙黄色甲瓒；产物吸光度与活细胞数成正比，通过酶标仪检测定量。",
+  "steps": [
+    {
+      "title": "铺板",
+      "description": "将细胞按一定密度接种于 96 孔板，培养至贴壁。"
+    },
+    {
+      "title": "加药处理",
+      "description": "按实验设计加入药物或处理因素，设对照组与空白孔。"
+    },
+    {
+      "title": "培养",
+      "description": "37℃ 培养至设定时间点。"
+    },
+    {
+      "title": "加试剂",
+      "description": "加入 MTT 或 CCK-8 试剂。"
+    },
+    {
+      "title": "孵育",
+      "description": "继续培养（MTT 4 h / CCK-8 1–4 h）。"
+    },
+    {
+      "title": "测定",
+      "description": "酶标仪测吸光度（MTT 570 nm，需先溶解甲瓒；CCK-8 450 nm）。"
+    },
+    {
+      "title": "计算",
+      "description": "计算细胞活力百分比，绘制剂量/时间曲线。"
+    }
+  ],
+  "reagents": [
+    {
+      "name": "细胞（对数生长期）"
+    },
+    {
+      "name": "培养基"
+    },
+    {
+      "name": "MTT 或 CCK-8 试剂"
+    },
+    {
+      "name": "DMSO（溶解 MTT 甲瓒）"
+    },
+    {
+      "name": "PBS 缓冲液"
+    }
+  ],
+  "instruments": [
+    "96 孔板",
+    "酶标仪",
+    "CO₂ 培养箱",
+    "微量移液器"
+  ],
+  "safetyTips": [
+    "MTT 有毒性，戴手套操作。",
+    "DMSO 溶解甲瓒时注意防护。",
+    "设空白孔与对照孔，扣除本底。"
+  ],
+  "expectedResults": "对照组细胞活力高，处理组呈剂量/时间依赖变化，重复孔 CV 小，曲线符合预期。",
+  "resultAnalysis": {
+    "normal": {
+      "example": "对照组吸光度高且稳定，处理组呈剂量依赖变化，重复孔 CV 小，曲线趋势符合预期。",
+      "interpretation": "说明实验体系稳定、加样准确，药物对细胞活力的影响可被准确定量。"
+    },
+    "abnormal": [
+      {
+        "phenomenon": "吸光度整体偏低",
+        "cause": "铺板细胞数不足、培养时间不够、试剂失效。"
+      },
+      {
+        "phenomenon": "背景值高",
+        "cause": "空白孔未设或污染、试剂与培养基发生反应。"
+      },
+      {
+        "phenomenon": "重复孔差异大",
+        "cause": "加样不均、细胞分布不均、操作误差。"
+      },
+      {
+        "phenomenon": "结果无趋势",
+        "cause": "药物浓度设置不合理、处理时间不当。"
+      }
+    ]
+  },
+  "relatedExperiments": [
+    {
+      "slug": "cell-passage",
+      "name": "细胞传代培养"
+    },
+    {
+      "slug": "flow-cytometry",
+      "name": "流式细胞术检测"
+    }
+  ],
+  "prerequisites": [
+    "cell-passage"
+  ],
+  "checklist": {
+    "reagents": [
+      "细胞",
+      "培养基",
+      "MTT/CCK-8 试剂",
+      "DMSO",
+      "PBS"
+    ],
+    "consumables": [
+      "96 孔板",
+      "移液器吸头",
+      "一次性手套"
+    ],
+    "equipment": [
+      "酶标仪",
+      "CO₂ 培养箱",
+      "微量移液器"
+    ],
+    "safety": [
+      "MTT 戴手套",
+      "DMSO 防护",
+      "设空白对照孔"
+    ]
+  },
+  "troubleshooting": [
+    {
+      "phenomenon": "吸光度整体偏低",
+      "causes": [
+        "铺板细胞数不足",
+        "培养时间不够",
+        "试剂失效"
+      ],
+      "solutions": [
+        "提高铺板密度",
+        "延长培养时间",
+        "更换新试剂"
+      ]
+    },
+    {
+      "phenomenon": "背景值高",
+      "causes": [
+        "空白孔未设或污染",
+        "试剂与培养基反应"
+      ],
+      "solutions": [
+        "设置空白孔",
+        "核对试剂与培养基兼容性"
+      ]
+    },
+    {
+      "phenomenon": "重复孔差异大",
+      "causes": [
+        "加样不均",
+        "细胞分布不均",
+        "操作误差"
+      ],
+      "solutions": [
+        "充分混匀细胞悬液",
+        "统一加样手法",
+        "增加重复孔"
+      ]
+    }
+  ],
+  "search_keywords": [
+    "mtt",
+    "cck8",
+    "cck-8",
+    "cck 8",
+    "cell viability",
+    "xibao huoli jiance",
+    "xbhljc",
+    "huoli jiance",
+    "hljc"
+  ]
+}

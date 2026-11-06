@@ -1,0 +1,182 @@
+{
+  "slug": "restriction-enzyme-digestion",
+  "name": "限制性内切酶酶切",
+  "direction": "分子",
+  "difficulty": "中等",
+  "tags": [
+    "基因工程",
+    "酶切",
+    "分子克隆"
+  ],
+  "estimatedTime": "约 3 小时（含电泳检测）",
+  "purpose": "用限制性内切酶在特定识别位点切割 DNA，产生黏性末端或平末端，用于基因克隆与重组载体构建。",
+  "principle": "限制性内切酶能识别 DNA 上的特定回文序列并在固定位置切割磷酸二酯键；酶切产物经琼脂糖电泳验证大小与完整性，供后续连接使用。",
+  "steps": [
+    {
+      "title": "计算用量",
+      "description": "根据 DNA 浓度计算酶切体系，酶量不超过总体积的 10%。"
+    },
+    {
+      "title": "配制体系",
+      "description": "在冰上依次加入 DNA、缓冲液、酶，最后补无菌水至反应体积。"
+    },
+    {
+      "title": "酶切反应",
+      "description": "在酶的最适温度（通常 37℃）孵育 1–2 小时。"
+    },
+    {
+      "title": "热失活",
+      "description": "按酶说明书进行热失活（如 65℃ 20 min）终止反应。"
+    },
+    {
+      "title": "检测",
+      "description": "取少量产物进行琼脂糖凝胶电泳，验证酶切是否完全。"
+    }
+  ],
+  "reagents": [
+    {
+      "name": "质粒 DNA / PCR 产物（载体与插入片段）"
+    },
+    {
+      "name": "限制性内切酶"
+    },
+    {
+      "name": "酶切缓冲液",
+      "concentration": "10×"
+    },
+    {
+      "name": "无菌去离子水"
+    }
+  ],
+  "instruments": [
+    "恒温水浴锅/金属浴",
+    "台式离心机",
+    "微量移液器",
+    "电泳仪",
+    "凝胶成像系统"
+  ],
+  "safetyTips": [
+    "限制性内切酶需低温保存并快速操作，避免反复冻融失活。",
+    "酶切体系在冰上配制。",
+    "含核酸染料的检测步骤注意防护。"
+  ],
+  "expectedResults": "电泳显示载体与插入片段均被完全切开，条带大小符合预期，无未切开的原始条带残留。",
+  "resultAnalysis": {
+    "normal": {
+      "example": "电泳显示载体被切成预期的线性质粒单一条带，插入片段切开后大小正确，无未酶切的超螺旋原始条带残留。",
+      "interpretation": "说明酶切完全、酶活性正常、DNA 用量与反应条件合适，酶切产物可直接用于连接反应。"
+    },
+    "abnormal": [
+      {
+        "phenomenon": "酶切不完全（残留原始条带）",
+        "cause": "酶量不足、酶部分失活、反应时间不足或 DNA 存在甲基化修饰。"
+      },
+      {
+        "phenomenon": "出现多条带（星活性 star activity）",
+        "cause": "酶量过多、缓冲液不合适、甘油浓度过高或反应时间过长。"
+      },
+      {
+        "phenomenon": "无产物或条带极弱",
+        "cause": "DNA 量不足或降解、酶完全失活、缓冲液用错。"
+      },
+      {
+        "phenomenon": "条带位置异常",
+        "cause": "DNA 纯度差含抑制剂、酶切位点被甲基化阻断。"
+      }
+    ]
+  },
+  "relatedExperiments": [
+    {
+      "slug": "t4-dna-ligation-transformation",
+      "name": "T4 DNA 连接与转化"
+    },
+    {
+      "slug": "dna-gel-extraction",
+      "name": "DNA 凝胶回收与纯化"
+    }
+  ],
+  "prerequisites": [
+    "dna-gel-extraction",
+    "plasmid-extraction"
+  ],
+  "checklist": {
+    "reagents": [
+      "限制性内切酶",
+      "酶切缓冲液",
+      "无菌去离子水",
+      "载体与插入片段 DNA"
+    ],
+    "consumables": [
+      "离心管",
+      "移液器吸头",
+      "冰盒",
+      "一次性手套"
+    ],
+    "equipment": [
+      "水浴锅/金属浴",
+      "台式离心机",
+      "微量移液器",
+      "电泳仪"
+    ],
+    "safety": [
+      "低温操作酶",
+      "核酸染料防护"
+    ]
+  },
+  "troubleshooting": [
+    {
+      "phenomenon": "酶切不完全",
+      "causes": [
+        "酶量不足",
+        "酶失活",
+        "反应时间不足",
+        "DNA 甲基化"
+      ],
+      "solutions": [
+        "增加酶量",
+        "更换新酶",
+        "延长反应时间",
+        "换用甲基化不敏感酶"
+      ]
+    },
+    {
+      "phenomenon": "星活性（多条带）",
+      "causes": [
+        "酶量过多",
+        "缓冲液不合适",
+        "甘油浓度过高",
+        "反应时间过长"
+      ],
+      "solutions": [
+        "减少酶量",
+        "使用推荐缓冲液",
+        "控制酶体积 <10%",
+        "缩短反应时间"
+      ]
+    },
+    {
+      "phenomenon": "无酶切产物",
+      "causes": [
+        "DNA 降解",
+        "酶失活",
+        "缓冲液用错",
+        "DNA 含抑制剂"
+      ],
+      "solutions": [
+        "重新提取 DNA",
+        "更换新酶",
+        "核对缓冲液",
+        "纯化 DNA"
+      ]
+    }
+  ],
+  "search_keywords": [
+    "restriction enzyme digestion",
+    "restriction enzyme",
+    "restriction digestion",
+    "meiqie",
+    "mq",
+    "xianzhixing neiqiemei meiqie",
+    "xzxnqmmq"
+  ]
+}

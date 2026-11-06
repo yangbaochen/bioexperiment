@@ -1,0 +1,180 @@
+{
+  "slug": "competent-cell-preparation",
+  "name": "大肠杆菌感受态制备",
+  "direction": "分子",
+  "difficulty": "入门",
+  "tags": [
+    "基因工程",
+    "微生物培养",
+    "分子克隆"
+  ],
+  "estimatedTime": "约 4 小时（含过夜培养）",
+  "purpose": "制备能高效摄取外源 DNA 的大肠杆菌感受态细胞，为质粒转化实验提供合格材料。",
+  "principle": "用低温 CaCl₂ 处理处于对数生长期的大肠杆菌，改变细胞膜通透性，使细胞进入易摄取外源 DNA 的「感受态」；热激时外源质粒经细胞膜进入胞内。",
+  "steps": [
+    {
+      "title": "活化菌种",
+      "description": "挑取单菌落接种 LB 培养基，37℃ 摇床过夜培养。"
+    },
+    {
+      "title": "转接培养",
+      "description": "按 1:100 转接至新鲜 LB，37℃ 振荡培养至 OD600≈0.4–0.6。"
+    },
+    {
+      "title": "冰浴预冷",
+      "description": "菌液冰浴 10–30 min，4℃ 低速离心收集菌体。"
+    },
+    {
+      "title": "CaCl₂ 处理",
+      "description": "用预冷 0.1 M CaCl₂ 轻柔重悬菌体，冰浴 30 min。"
+    },
+    {
+      "title": "再次离心",
+      "description": "4℃ 低速离心，弃上清。"
+    },
+    {
+      "title": "甘油重悬分装",
+      "description": "用含 10–15% 甘油的预冷 CaCl₂ 重悬，分装至预冷冻存管。"
+    },
+    {
+      "title": "速冻保存",
+      "description": "-80℃ 保存（或液氮速冻后再转 -80℃）。"
+    }
+  ],
+  "reagents": [
+    {
+      "name": "LB 培养基"
+    },
+    {
+      "name": "0.1 M CaCl₂",
+      "concentration": "预冷"
+    },
+    {
+      "name": "甘油",
+      "concentration": "10–15%"
+    },
+    {
+      "name": "氨苄青霉素",
+      "concentration": "100 μg/mL（如需筛选）"
+    }
+  ],
+  "instruments": [
+    "恒温摇床",
+    "低温离心机",
+    "超净工作台",
+    "分光光度计",
+    "微量移液器",
+    "-80℃ 冰箱"
+  ],
+  "safetyTips": [
+    "全程低温操作，冰浴充分，保证菌体处于对数生长期。",
+    "无菌操作，防止杂菌污染。",
+    "重悬动作轻柔，避免机械剪切损伤菌体。",
+    "废弃菌液需高压灭菌后处理。"
+  ],
+  "expectedResults": "制备的感受态细胞转化效率达 10⁵–10⁷ CFU/μg 质粒 DNA，无杂菌污染。",
+  "resultAnalysis": {
+    "normal": {
+      "example": "用已知浓度标准质粒转化，平板上得到 10⁵–10⁷ CFU/μg 的菌落，且阴性对照平板无菌落。",
+      "interpretation": "说明感受态细胞转化效率合格、无杂菌污染，可用于后续质粒转化实验。"
+    },
+    "abnormal": [
+      {
+        "phenomenon": "转化效率极低或无转化子",
+        "cause": "菌体未处于对数期、CaCl₂ 未预冷、冰浴不充分，或质粒量过多。"
+      },
+      {
+        "phenomenon": "平板上出现卫星菌落或杂菌",
+        "cause": "抗生素失效或浓度不足、培养时间过长，或无菌操作不当污染。"
+      },
+      {
+        "phenomenon": "菌体大量死亡",
+        "cause": "离心转速过高或时间过长、重悬动作过于剧烈。"
+      }
+    ]
+  },
+  "relatedExperiments": [
+    {
+      "slug": "t4-dna-ligation-transformation",
+      "name": "T4 DNA 连接与转化"
+    }
+  ],
+  "prerequisites": [],
+  "checklist": {
+    "reagents": [
+      "LB 培养基",
+      "0.1 M CaCl₂（预冷）",
+      "甘油",
+      "氨苄青霉素"
+    ],
+    "consumables": [
+      "摇菌管",
+      "离心管",
+      "移液器吸头",
+      "冻存管",
+      "一次性手套"
+    ],
+    "equipment": [
+      "恒温摇床",
+      "低温离心机",
+      "超净工作台",
+      "分光光度计",
+      "-80℃ 冰箱"
+    ],
+    "safety": [
+      "无菌操作",
+      "全程低温",
+      "废弃菌液灭菌处理"
+    ]
+  },
+  "troubleshooting": [
+    {
+      "phenomenon": "转化效率低",
+      "causes": [
+        "菌体生长过度或不足（未处于对数期）",
+        "CaCl₂ 温度不够低",
+        "冰浴时间不足",
+        "试剂被污染"
+      ],
+      "solutions": [
+        "控制 OD600≈0.4–0.6",
+        "全程 4℃ 操作",
+        "延长冰浴至 30 min",
+        "更换新配试剂"
+      ]
+    },
+    {
+      "phenomenon": "平板上无转化子",
+      "causes": [
+        "感受态已失效",
+        "质粒 DNA 降解",
+        "抗生素抗性标记不匹配"
+      ],
+      "solutions": [
+        "重新制备感受态",
+        "重新提取质粒",
+        "核对载体抗性标记"
+      ]
+    },
+    {
+      "phenomenon": "平板上出现大量卫星菌",
+      "causes": [
+        "抗生素浓度不足或失效",
+        "培养时间过长"
+      ],
+      "solutions": [
+        "提高抗生素浓度",
+        "控制培养时间不超过 16 h"
+      ]
+    }
+  ],
+  "search_keywords": [
+    "competent cell",
+    "competent cells",
+    "ganshoutai",
+    "gst",
+    "dachangganjun ganshoutai zhibei",
+    "dcgjgstzb",
+    "dachangganjun"
+  ]
+}

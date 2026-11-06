@@ -1,0 +1,180 @@
+{
+  "slug": "cell-cryopreservation",
+  "name": "细胞冻存",
+  "direction": "细胞",
+  "difficulty": "入门",
+  "tags": [
+    "细胞培养",
+    "无菌操作",
+    "冻存"
+  ],
+  "estimatedTime": "约 1 小时（含程序降温）",
+  "purpose": "将处于对数生长期的细胞经程序降温后保存于液氮中，长期维持细胞活力，便于后续复苏使用。",
+  "principle": "在冷冻保护剂（如 DMSO）存在下缓慢降温，减少细胞内冰晶形成对细胞的损伤；细胞先经 -80℃ 缓慢降温，再转入液氮长期保存，可显著提高复苏存活率。",
+  "steps": [
+    {
+      "title": "准备",
+      "description": "预热培养基、PBS 和胰酶，配制含 10% DMSO 的冻存液。"
+    },
+    {
+      "title": "消化",
+      "description": "取对数生长期细胞，胰酶消化、离心收集。"
+    },
+    {
+      "title": "重悬",
+      "description": "用冻存液重悬细胞，调整密度约 1×10⁶–1×10⁷ 个/mL。"
+    },
+    {
+      "title": "分装",
+      "description": "分装至冻存管，标记名称与日期。"
+    },
+    {
+      "title": "程序降温",
+      "description": "4℃ 30 min → -20℃ 1–2 h → -80℃ 过夜（或用程序降温盒）。"
+    },
+    {
+      "title": "液氮保存",
+      "description": "转入液氮罐长期保存。"
+    }
+  ],
+  "reagents": [
+    {
+      "name": "DMEM 培养基"
+    },
+    {
+      "name": "胎牛血清（FBS）"
+    },
+    {
+      "name": "DMSO",
+      "concentration": "10%"
+    },
+    {
+      "name": "胰蛋白酶-EDTA"
+    },
+    {
+      "name": "PBS 缓冲液"
+    }
+  ],
+  "instruments": [
+    "超净工作台",
+    "台式离心机",
+    "倒置显微镜",
+    "程序降温盒",
+    "液氮罐",
+    "-80℃ 冰箱"
+  ],
+  "safetyTips": [
+    "DMSO 有刺激性，戴手套并避光操作。",
+    "液氮操作戴防冻手套，防止冻伤。",
+    "冻存管需旋紧，防止液氮渗入。"
+  ],
+  "expectedResults": "复苏后细胞存活率高（>80%），形态正常，能正常贴壁增殖。",
+  "resultAnalysis": {
+    "normal": {
+      "example": "复苏后细胞存活率 >80%，贴壁良好、形态正常、增殖正常，无污染。",
+      "interpretation": "说明冻存时细胞状态好、降温程序合理、DMSO 浓度合适，冻存方法可靠。"
+    },
+    "abnormal": [
+      {
+        "phenomenon": "复苏后存活率低",
+        "cause": "冻存时细胞状态差、降温过快、DMSO 浓度不当、冻存液配制错误。"
+      },
+      {
+        "phenomenon": "细胞复苏后不增殖",
+        "cause": "冻存时细胞密度过低、冻存管密封不良、液氮罐温度异常。"
+      },
+      {
+        "phenomenon": "复苏后污染",
+        "cause": "冻存前已污染、冻存管密封不严、操作污染。"
+      }
+    ]
+  },
+  "relatedExperiments": [
+    {
+      "slug": "cell-recovery",
+      "name": "细胞复苏"
+    },
+    {
+      "slug": "cell-passage",
+      "name": "细胞传代培养"
+    }
+  ],
+  "prerequisites": [
+    "cell-passage"
+  ],
+  "checklist": {
+    "reagents": [
+      "DMEM 培养基",
+      "FBS",
+      "DMSO",
+      "胰蛋白酶-EDTA",
+      "PBS"
+    ],
+    "consumables": [
+      "冻存管",
+      "离心管",
+      "移液器吸头",
+      "一次性手套"
+    ],
+    "equipment": [
+      "超净工作台",
+      "台式离心机",
+      "程序降温盒",
+      "液氮罐",
+      "-80℃ 冰箱"
+    ],
+    "safety": [
+      "DMSO 戴手套",
+      "液氮防冻伤",
+      "冻存管旋紧"
+    ]
+  },
+  "troubleshooting": [
+    {
+      "phenomenon": "复苏后存活率低",
+      "causes": [
+        "冻存时细胞状态差",
+        "降温过快",
+        "DMSO 浓度不当"
+      ],
+      "solutions": [
+        "选用对数期细胞",
+        "用程序降温盒",
+        "核对冻存液 DMSO 浓度"
+      ]
+    },
+    {
+      "phenomenon": "复苏后不增殖",
+      "causes": [
+        "冻存密度过低",
+        "冻存管密封不良",
+        "液氮罐温度异常"
+      ],
+      "solutions": [
+        "提高冻存密度",
+        "检查管盖密封",
+        "检查液氮罐液面"
+      ]
+    },
+    {
+      "phenomenon": "复苏后污染",
+      "causes": [
+        "冻存前已污染",
+        "冻存管密封不严",
+        "操作污染"
+      ],
+      "solutions": [
+        "冻存前确认无污染",
+        "更换冻存管",
+        "规范无菌操作"
+      ]
+    }
+  ],
+  "search_keywords": [
+    "cell cryopreservation",
+    "cryopreservation",
+    "freezing",
+    "dongcun",
+    "dc"
+  ]
+}

@@ -1,0 +1,188 @@
+{
+  "slug": "crispr-sgrna-design",
+  "name": "CRISPR/Cas9 sgRNA 设计与载体构建",
+  "direction": "综合",
+  "difficulty": "中等",
+  "tags": [
+    "基因编辑",
+    "CRISPR",
+    "载体构建"
+  ],
+  "estimatedTime": "约 2–3 天（含连接转化与验证）",
+  "purpose": "设计靶向目的基因的 sgRNA 并将其克隆到 CRISPR/Cas9 表达载体中，为基因编辑提供载体工具。",
+  "principle": "根据目标基因序列，利用 PAM（NGG）设计 20 bp 的 sgRNA 靶点序列；合成的 sgRNA 寡核苷酸经退火形成双链，通过酶切-连接克隆到含 Cas9 与 sgRNA 骨架的表达载体中，经转化、挑克隆、测序验证得到正确载体。",
+  "steps": [
+    {
+      "title": "靶点设计",
+      "description": "在目标基因外显子区寻找 PAM（NGG）位点，设计 20 bp sgRNA 序列。"
+    },
+    {
+      "title": "引物退火",
+      "description": "合成正反义寡核苷酸，加接头后 95℃ 退火形成双链。"
+    },
+    {
+      "title": "载体酶切",
+      "description": "用限制性内切酶（如 BbsI）线性化 sgRNA 表达载体。"
+    },
+    {
+      "title": "连接",
+      "description": "T4 DNA 连接酶将退火产物连接到线性化载体。"
+    },
+    {
+      "title": "转化",
+      "description": "连接产物转化感受态大肠杆菌。"
+    },
+    {
+      "title": "挑克隆验证",
+      "description": "挑取单菌落，菌落 PCR 或测序验证插入序列正确。"
+    }
+  ],
+  "reagents": [
+    {
+      "name": "sgRNA 寡核苷酸（正/反义）"
+    },
+    {
+      "name": "sgRNA 表达载体（含 Cas9）"
+    },
+    {
+      "name": "限制性内切酶（如 BbsI）"
+    },
+    {
+      "name": "T4 DNA 连接酶"
+    },
+    {
+      "name": "感受态大肠杆菌"
+    },
+    {
+      "name": "LB 培养基 / 平板"
+    }
+  ],
+  "instruments": [
+    "恒温水浴锅",
+    "PCR 仪",
+    "超净工作台",
+    "恒温摇床",
+    "微量移液器"
+  ],
+  "safetyTips": [
+    "基因编辑相关操作需遵守实验室生物安全规范。",
+    "sgRNA 靶点需经脱靶分析，避免非特异编辑。",
+    "测序验证插入序列，确保无突变。"
+  ],
+  "expectedResults": "测序确认 sgRNA 序列正确插入载体，无移码或突变，可用于转染实验。",
+  "resultAnalysis": {
+    "normal": {
+      "example": "测序显示 sgRNA 序列与设计完全一致、方向正确、无突变，载体构建成功。",
+      "interpretation": "说明退火、酶切、连接、转化各步骤均成功，sgRNA 载体可用于下游转染与基因编辑。"
+    },
+    "abnormal": [
+      {
+        "phenomenon": "无克隆或克隆很少",
+        "cause": "连接失败、酶切不完全、感受态失效。"
+      },
+      {
+        "phenomenon": "测序序列错误",
+        "cause": "引物退火失败、序列设计错误、挑到错误克隆。"
+      },
+      {
+        "phenomenon": "载体自连背景高",
+        "cause": "酶切不完全、载体未去磷酸化。"
+      }
+    ]
+  },
+  "relatedExperiments": [
+    {
+      "slug": "plasmid-extraction",
+      "name": "质粒 DNA 提取（碱裂解法）"
+    },
+    {
+      "slug": "restriction-enzyme-digestion",
+      "name": "限制性内切酶酶切"
+    },
+    {
+      "slug": "lipofection",
+      "name": "细胞脂质体转染"
+    }
+  ],
+  "prerequisites": [
+    "plasmid-extraction",
+    "restriction-enzyme-digestion"
+  ],
+  "checklist": {
+    "reagents": [
+      "sgRNA 寡核苷酸",
+      "sgRNA 表达载体",
+      "限制性内切酶",
+      "T4 DNA 连接酶",
+      "感受态细胞",
+      "LB 培养基"
+    ],
+    "consumables": [
+      "离心管",
+      "移液器吸头",
+      "一次性手套",
+      "培养皿"
+    ],
+    "equipment": [
+      "水浴锅",
+      "PCR 仪",
+      "超净工作台",
+      "恒温摇床"
+    ],
+    "safety": [
+      "生物安全规范",
+      "脱靶分析",
+      "测序验证"
+    ]
+  },
+  "troubleshooting": [
+    {
+      "phenomenon": "无克隆或克隆很少",
+      "causes": [
+        "连接失败",
+        "酶切不完全",
+        "感受态失效"
+      ],
+      "solutions": [
+        "检查连接体系与比例",
+        "重新酶切并验证",
+        "重新制备感受态"
+      ]
+    },
+    {
+      "phenomenon": "测序序列错误",
+      "causes": [
+        "退火失败",
+        "序列设计错误",
+        "挑错克隆"
+      ],
+      "solutions": [
+        "重新退火",
+        "核对 sgRNA 序列",
+        "多挑几个克隆送测"
+      ]
+    },
+    {
+      "phenomenon": "载体自连背景高",
+      "causes": [
+        "酶切不完全",
+        "载体未去磷酸化"
+      ],
+      "solutions": [
+        "提高酶切效率",
+        "载体去磷酸化处理"
+      ]
+    }
+  ],
+  "search_keywords": [
+    "crispr",
+    "crispr cas9",
+    "cas9",
+    "sgrna",
+    "sg rna",
+    "jiyin bianji",
+    "jybj",
+    "zaiti goujian",
+    "ztgj"
+  ]
+}

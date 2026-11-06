@@ -1,0 +1,184 @@
+{
+  "slug": "dna-gel-extraction",
+  "name": "DNA 凝胶回收与纯化",
+  "direction": "分子",
+  "difficulty": "中等",
+  "tags": [
+    "凝胶电泳",
+    "核酸提取",
+    "分子克隆"
+  ],
+  "estimatedTime": "约 1.5 小时",
+  "purpose": "从琼脂糖凝胶中回收并纯化目标 DNA 片段，去除杂质和凝胶，供后续酶切、连接等克隆操作。",
+  "principle": "在紫外/蓝光下切取含目标条带的凝胶块，用高盐缓冲液溶解凝胶，DNA 在高盐条件下吸附到硅胶膜柱上，经洗涤去杂质后，用低盐缓冲液洗脱得到纯化 DNA。",
+  "steps": [
+    {
+      "title": "切胶",
+      "description": "在紫外/蓝光切胶仪上，用干净刀片切下目标条带，尽量切除多余凝胶。"
+    },
+    {
+      "title": "称量",
+      "description": "称量胶块重量，按比例加入溶胶缓冲液。"
+    },
+    {
+      "title": "溶胶",
+      "description": "50–60℃ 水浴孵育，间或颠倒混匀，直至凝胶完全溶解。"
+    },
+    {
+      "title": "上柱结合",
+      "description": "将溶胶液加入吸附柱，静置后离心，DNA 结合到柱膜上。"
+    },
+    {
+      "title": "洗涤",
+      "description": "加入洗涤缓冲液离心洗涤 1–2 次，去除盐分与杂质。"
+    },
+    {
+      "title": "晾干",
+      "description": "空转离心去除残留乙醇。"
+    },
+    {
+      "title": "洗脱",
+      "description": "加入预热洗脱缓冲液或无菌水，静置后离心收集 DNA。"
+    },
+    {
+      "title": "检测",
+      "description": "取少量产物电泳或用 NanoDrop 测定浓度与纯度。"
+    }
+  ],
+  "reagents": [
+    {
+      "name": "琼脂糖凝胶（含目标 DNA 条带）"
+    },
+    {
+      "name": "溶胶缓冲液（高盐）"
+    },
+    {
+      "name": "洗涤缓冲液（含乙醇）"
+    },
+    {
+      "name": "洗脱缓冲液（TE 或无菌水）"
+    }
+  ],
+  "instruments": [
+    "蓝光/紫外切胶仪",
+    "恒温水浴锅",
+    "台式离心机",
+    "NanoDrop 分光光度计",
+    "微量移液器"
+  ],
+  "safetyTips": [
+    "紫外切胶时佩戴护目镜，尽量减少曝光时间。",
+    "溶胶温度不宜过高，避免 DNA 损伤。",
+    "含核酸染料的凝胶和缓冲液按规范处理。"
+  ],
+  "expectedResults": "回收得到浓度与纯度合格的目标 DNA 片段，电泳验证为单一条带。",
+  "resultAnalysis": {
+    "normal": {
+      "example": "回收产物电泳显示目标位置单一条带，无非特异条带；A260/A280 约 1.8，浓度满足后续酶切/连接需求。",
+      "interpretation": "说明切胶准确、溶胶与洗脱充分，DNA 片段完整且纯度高，可用于下游克隆实验。"
+    },
+    "abnormal": [
+      {
+        "phenomenon": "回收产物浓度低",
+        "cause": "目标条带量少、溶胶不充分、洗脱体积过大或洗脱次数不足。"
+      },
+      {
+        "phenomenon": "产物中混有杂带",
+        "cause": "切胶不准确带入邻近条带、结合不充分。"
+      },
+      {
+        "phenomenon": "A260/A280 异常",
+        "cause": "洗涤不充分残留盐分、柱膜残留乙醇，或存在蛋白污染。"
+      },
+      {
+        "phenomenon": "DNA 降解或断裂",
+        "cause": "紫外照射过久、溶胶温度过高或时间过长。"
+      }
+    ]
+  },
+  "relatedExperiments": [
+    {
+      "slug": "agarose-gel-electrophoresis",
+      "name": "琼脂糖凝胶电泳"
+    },
+    {
+      "slug": "restriction-enzyme-digestion",
+      "name": "限制性内切酶酶切"
+    }
+  ],
+  "prerequisites": [
+    "agarose-gel-electrophoresis"
+  ],
+  "checklist": {
+    "reagents": [
+      "溶胶缓冲液",
+      "洗涤缓冲液",
+      "洗脱缓冲液"
+    ],
+    "consumables": [
+      "吸附柱",
+      "收集管",
+      "干净刀片",
+      "离心管",
+      "一次性手套"
+    ],
+    "equipment": [
+      "切胶仪",
+      "水浴锅（50–60℃）",
+      "台式离心机",
+      "NanoDrop 分光光度计"
+    ],
+    "safety": [
+      "紫外切胶护目镜防护",
+      "含染料废物分类处理"
+    ]
+  },
+  "troubleshooting": [
+    {
+      "phenomenon": "回收浓度低",
+      "causes": [
+        "目标条带量少",
+        "溶胶不充分",
+        "洗脱体积过大",
+        "DNA 未充分结合"
+      ],
+      "solutions": [
+        "增大上样量",
+        "延长溶胶时间",
+        "减小洗脱体积",
+        "延长结合静置时间"
+      ]
+    },
+    {
+      "phenomenon": "回收片段有杂带",
+      "causes": [
+        "切胶不准确",
+        "邻近条带混入"
+      ],
+      "solutions": [
+        "精细切胶",
+        "重新电泳分离后再切"
+      ]
+    },
+    {
+      "phenomenon": "回收 DNA 无法用于下游",
+      "causes": [
+        "洗涤不彻底残留盐分/乙醇",
+        "紫外损伤"
+      ],
+      "solutions": [
+        "增加洗涤次数",
+        "减少紫外曝光时间，改用蓝光切胶"
+      ]
+    }
+  ],
+  "search_keywords": [
+    "dna gel extraction",
+    "gel extraction",
+    "gel purification",
+    "ningjiao huishou",
+    "njhs",
+    "chunhua",
+    "ch"
+  ]
+}

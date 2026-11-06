@@ -1,0 +1,181 @@
+{
+  "slug": "iptg-induction",
+  "name": "IPTG 诱导蛋白表达",
+  "direction": "蛋白",
+  "difficulty": "中等",
+  "tags": [
+    "蛋白表达",
+    "诱导表达",
+    "基因工程"
+  ],
+  "estimatedTime": "约 1 天（含过夜培养）",
+  "purpose": "用 IPTG 诱导含重组表达载体的大肠杆菌表达目的蛋白，为后续纯化与功能研究提供蛋白来源。",
+  "principle": "将目的基因克隆到含 lac 启动子的表达载体中，IPTG 作为乳糖类似物与阻遏蛋白结合、解除其抑制作用，启动目的基因转录与翻译，从而大量表达目的蛋白。",
+  "steps": [
+    {
+      "title": "接种",
+      "description": "挑取含重组表达载体的单菌落接种含抗生素 LB，37℃ 过夜培养。"
+    },
+    {
+      "title": "转接",
+      "description": "按 1:100 转接至新鲜 LB，37℃ 培养至 OD600≈0.6–0.8。"
+    },
+    {
+      "title": "诱导",
+      "description": "加入 IPTG（终浓度 0.1–1 mM）。"
+    },
+    {
+      "title": "表达",
+      "description": "继续培养（如 37℃ 3–6 h 或 16℃ 过夜）表达目的蛋白。"
+    },
+    {
+      "title": "收集",
+      "description": "离心收集菌体，弃上清。"
+    },
+    {
+      "title": "检测",
+      "description": "取少量菌体裂解，SDS-PAGE 检测目的蛋白表达情况。"
+    }
+  ],
+  "reagents": [
+    {
+      "name": "LB 培养基（含抗生素）"
+    },
+    {
+      "name": "IPTG",
+      "concentration": "0.1–1 mM"
+    },
+    {
+      "name": "表达菌株（含重组表达载体）"
+    },
+    {
+      "name": "裂解缓冲液"
+    }
+  ],
+  "instruments": [
+    "恒温摇床",
+    "分光光度计",
+    "台式离心机",
+    "SDS-PAGE 电泳装置"
+  ],
+  "safetyTips": [
+    "IPTG 具有一定毒性，称量与配制时戴手套。",
+    "含抗生素菌液需灭菌处理。",
+    "诱导温度与时间需优化，避免形成包涵体。"
+  ],
+  "expectedResults": "SDS-PAGE 显示诱导后目的蛋白条带明显增强，且大部分以可溶性形式表达。",
+  "resultAnalysis": {
+    "normal": {
+      "example": "诱导后泳道在目的蛋白分子量处出现明显条带，未诱导对照无此条带或极弱；可溶上清中目的蛋白占比较高。",
+      "interpretation": "说明诱导条件合适、目的基因正确表达，蛋白以可溶形式为主，可直接用于后续纯化。"
+    },
+    "abnormal": [
+      {
+        "phenomenon": "无目的蛋白表达",
+        "cause": "载体构建错误（移码）、诱导条件不当、菌株不匹配。"
+      },
+      {
+        "phenomenon": "目的蛋白形成包涵体",
+        "cause": "表达速率过快、诱导温度过高、IPTG 浓度过高。"
+      },
+      {
+        "phenomenon": "表达量低",
+        "cause": "诱导时机不当、IPTG 浓度过低、载体拷贝数低。"
+      },
+      {
+        "phenomenon": "出现截短蛋白",
+        "cause": "基因含稀有密码子、发生提前终止。"
+      }
+    ]
+  },
+  "relatedExperiments": [
+    {
+      "slug": "t4-dna-ligation-transformation",
+      "name": "T4 DNA 连接与转化"
+    },
+    {
+      "slug": "sds-page",
+      "name": "SDS-PAGE 蛋白电泳"
+    },
+    {
+      "slug": "ni-nta-affinity",
+      "name": "Ni-NTA 亲和层析纯化蛋白"
+    }
+  ],
+  "prerequisites": [
+    "t4-dna-ligation-transformation"
+  ],
+  "checklist": {
+    "reagents": [
+      "LB 培养基（含抗生素）",
+      "IPTG（0.1–1 mM）",
+      "表达菌株"
+    ],
+    "consumables": [
+      "摇菌管",
+      "离心管",
+      "移液器吸头",
+      "一次性手套"
+    ],
+    "equipment": [
+      "恒温摇床",
+      "分光光度计",
+      "台式离心机",
+      "SDS-PAGE 装置"
+    ],
+    "safety": [
+      "IPTG 称量戴手套",
+      "含抗菌液灭菌处理"
+    ]
+  },
+  "troubleshooting": [
+    {
+      "phenomenon": "无目的蛋白表达",
+      "causes": [
+        "载体构建错误（移码）",
+        "诱导条件不当",
+        "菌株不匹配"
+      ],
+      "solutions": [
+        "测序验证阅读框",
+        "优化诱导温度与 IPTG 浓度",
+        "更换表达菌株"
+      ]
+    },
+    {
+      "phenomenon": "目的蛋白形成包涵体",
+      "causes": [
+        "表达速率过快",
+        "诱导温度过高",
+        "IPTG 浓度过高"
+      ],
+      "solutions": [
+        "降低诱导温度至 16–20℃",
+        "降低 IPTG 浓度",
+        "换用慢速表达载体"
+      ]
+    },
+    {
+      "phenomenon": "表达量低",
+      "causes": [
+        "诱导时机不当",
+        "IPTG 浓度过低",
+        "载体拷贝数低"
+      ],
+      "solutions": [
+        "控制 OD600≈0.6–0.8",
+        "提高 IPTG 浓度",
+        "优化载体与菌株组合"
+      ]
+    }
+  ],
+  "search_keywords": [
+    "iptg",
+    "iptg induction",
+    "protein expression",
+    "youdao biaoda",
+    "ydbd",
+    "danbai biaoda",
+    "dbbd"
+  ]
+}

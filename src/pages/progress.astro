@@ -1,0 +1,208 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { getAllExperiments } from '../lib/experiments';
+
+const experiments = getAllExperiments();
+const total = experiments.length;
+
+// 传给客户端脚本的实验元数据（只含统计所需字段）
+const expMeta = experiments.map((e) => ({
+  slug: e.slug,
+  name: e.name,
+  direction: e.direction,
+}));
+
+// 方向固定顺序 + 进度条颜色（与首页筛选/徽章色一致）
+const directions = [
+  { key: '分子', color: '#00c8ff', icon: '🧬' },
+  { key: '细胞', color: '#ff64b4', icon: '🧫' },
+  { key: '蛋白', color: '#ffb43c', icon: '🥚' },
+  { key: '综合', color: '#a855f7', icon: '⚗️' },
+];
+---
+
+<Layout
+  title="我的进度 · 生物制药实验流程导航"
+  description="个人学习进度看板：按方向统计实验完成情况，导出或清空本地进度数据。"
+>
+  <nav class="breadcrumb">
+    <a href="/">首页</a>
+    <span> › </span>
+    <span>我的进度</span>
+  </nav>
+
+  <header class="page-header">
+    <h1>📊 我的学习进度</h1>
+    <p>
+      统计你在本机浏览器中标记的实验状态（数据仅保存在本机，不会上传）。
+    </p>
+  </header>
+
+  <section class="progress-dashboard">
+    <div class="stat-grid">
+      <div class="stat-card">
+        <div class="stat-value" id="stat-total">0</div>
+        <div class="stat-label">总实验数</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-value stat-done" id="stat-done">0</div>
+        <div class="stat-label">已做过</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-value stat-planned" id="stat-planned">0</div>
+        <div class="stat-label">计划做</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-value stat-difficulty" id="stat-difficulty">0</div>
+        <div class="stat-label">遇到困难</div>
+      </div>
+    </div>
+
+    <div class="overall-card">
+      <div class="ring-wrap">
+        <svg class="ring" viewBox="0 0 120 120" aria-hidden="true">
+          <circle class="ring-bg" cx="60" cy="60" r="52" />
+          <circle class="ring-fill" id="ring-fill" cx="60" cy="60" r="52" />
+        </svg>
+        <div class="ring-center">
+          <span class="ring-percent" id="ring-percent">0%</span>
+          <span class="ring-caption">整体完成度</span>
+        </div>
+      </div>
+      <div class="overall-text">
+        <p id="overall-desc">已做过 0 / {total} 个实验</p>
+        <p class="overall-hint">
+          进度 = 已做过数量 ÷ 总实验数。计划做 / 遇到困难不计入完成度。
+        </p>
+      </div>
+    </div>
+
+    <div class="direction-progress">
+      <h2>按方向完成进度</h2>
+      {directions.map((d) => (
+        <div class="dir-bar" data-direction={d.key}>
+          <div class="dir-bar-head">
+            <span class="dir-name">{d.icon} {d.key}</span>
+            <span class="dir-count" data-count-for={d.key}>0/0</span>
+          </div>
+          <div class="bar-track">
+            <div
+              class="bar-fill"
+              data-fill-for={d.key}
+              style={`width:0%;background:${d.color};box-shadow:0 0 10px ${d.color}`}
+            ></div>
+          </div>
+        </div>
+      ))}
+    </div>
+
+    <div class="progress-actions">
+      <button type="button" class="export-btn" id="export-btn">
+        ⬇ 导出我的进度（JSON）
+      </button>
+      <button type="button" class="clear-btn" id="clear-btn">
+        🗑 清空我的进度
+      </button>
+    </div>
+  </section>
+
+  <script define:vars={{ expMeta, total }}>
+    const STATUS_KEY = 'exp-statuses';
+
+    const readStatuses = () => {
+      try {
+        return JSON.parse(localStorage.getItem(STATUS_KEY) || '{}');
+      } catch (e) {
+        return {};
+      }
+    };
+
+    const statuses = readStatuses();
+
+    // 统计：已做过 / 计划做 / 遇到困难，以及各方向完成数
+    let done = 0;
+    let planned = 0;
+    let difficulty = 0;
+    const dirDone = {};
+    const dirTotal = {};
+
+    expMeta.forEach((exp) => {
+      dirTotal[exp.direction] = (dirTotal[exp.direction] || 0) + 1;
+      const s = statuses[exp.slug];
+      if (s === 'done') {
+        done++;
+        dirDone[exp.direction] = (dirDone[exp.direction] || 0) + 1;
+      } else if (s === 'planned') {
+        planned++;
+      } else if (s === 'difficulty') {
+        difficulty++;
+      }
+    });
+
+    // 顶部数据大屏
+    const setText = (id, value) => {
+      const el = document.getElementById(id);
+      if (el) el.textContent = value;
+    };
+    setText('stat-total', String(total));
+    setText('stat-done', String(done));
+    setText('stat-planned', String(planned));
+    setText('stat-difficulty', String(difficulty));
+
+    // 整体完成度环形进度条
+    const pct = total > 0 ? (done / total) * 100 : 0;
+    const ringFill = document.getElementById('ring-fill');
+    if (ringFill) {
+      const CIRC = 2 * Math.PI * 52;
+      ringFill.style.strokeDasharray = String(CIRC);
+      ringFill.style.strokeDashoffset = String(CIRC * (1 - pct / 100));
+    }
+    setText('ring-percent', pct.toFixed(0) + '%');
+    setText('overall-desc', `已做过 ${done} / ${total} 个实验`);
+
+    // 按方向完成进度
+    document.querySelectorAll('.dir-bar').forEach((bar) => {
+      const dir = bar.dataset.direction || '';
+      const t = dirTotal[dir] || 0;
+      const d = dirDone[dir] || 0;
+      const p = t > 0 ? (d / t) * 100 : 0;
+      const countEl = bar.querySelector('[data-count-for]');
+      const fillEl = bar.querySelector('[data-fill-for]');
+      if (countEl) countEl.textContent = `${d}/${t}`;
+      if (fillEl) fillEl.style.width = p.toFixed(0) + '%';
+    });
+
+    // 导出 JSON
+    document.getElementById('export-btn')?.addEventListener('click', () => {
+      const payload = {
+        exportedAt: new Date().toISOString(),
+        totalExperiments: total,
+        experiments: expMeta.map((exp) => ({
+          slug: exp.slug,
+          name: exp.name,
+          direction: exp.direction,
+          status: statuses[exp.slug] || 'unmarked',
+        })),
+      };
+      const blob = new Blob([JSON.stringify(payload, null, 2)], {
+        type: 'application/json',
+      });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'bioexperiment-progress.json';
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+    });
+
+    // 清空（二次确认）
+    document.getElementById('clear-btn')?.addEventListener('click', () => {
+      if (window.confirm('确定要清空所有实验的学习进度吗？此操作不可撤销。')) {
+        localStorage.removeItem(STATUS_KEY);
+        location.reload();
+      }
+    });
+  </script>
+</Layout>

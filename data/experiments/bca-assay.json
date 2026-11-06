@@ -1,0 +1,170 @@
+{
+  "slug": "bca-assay",
+  "name": "BCA 蛋白浓度测定",
+  "direction": "蛋白",
+  "difficulty": "入门",
+  "tags": [
+    "蛋白定量",
+    "比色法"
+  ],
+  "estimatedTime": "约 1 小时",
+  "purpose": "用 BCA 比色法测定蛋白样品浓度，为后续电泳、免疫印迹等实验提供准确的蛋白上样量。",
+  "principle": "在碱性条件下蛋白将 Cu²⁺ 还原为 Cu⁺，Cu⁺ 与 BCA 试剂螯合形成紫色复合物，其在 562 nm 处的吸光度与蛋白浓度成正比，通过与标准曲线比对定量。",
+  "steps": [
+    {
+      "title": "配制标准品",
+      "description": "用 BSA 标准品配制梯度浓度标准溶液。"
+    },
+    {
+      "title": "配制工作液",
+      "description": "按 50:1 混合 BCA 试剂 A 与 B。"
+    },
+    {
+      "title": "加样",
+      "description": "将标准品与待测样品加入 96 孔板，每孔加工作液。"
+    },
+    {
+      "title": "孵育",
+      "description": "37℃ 孵育 30 min（或 60℃ 15 min）。"
+    },
+    {
+      "title": "测定",
+      "description": "酶标仪测定 562 nm 吸光度。"
+    },
+    {
+      "title": "计算",
+      "description": "绘制标准曲线，计算待测样品浓度。"
+    }
+  ],
+  "reagents": [
+    {
+      "name": "BCA 试剂 A"
+    },
+    {
+      "name": "BCA 试剂 B"
+    },
+    {
+      "name": "BSA 标准品"
+    },
+    {
+      "name": "PBS 缓冲液"
+    },
+    {
+      "name": "待测蛋白样品"
+    }
+  ],
+  "instruments": [
+    "酶标仪",
+    "96 孔板",
+    "微量移液器",
+    "恒温培养箱"
+  ],
+  "safetyTips": [
+    "BCA 试剂含铜，避免接触皮肤，操作戴手套。",
+    "孵育时间与温度需一致，保证标准曲线准确。",
+    "样品如含还原剂会干扰测定，需先去除干扰或换方法。"
+  ],
+  "expectedResults": "标准曲线线性良好（R²>0.99），样品吸光度落在标准曲线范围内，得到准确蛋白浓度。",
+  "resultAnalysis": {
+    "normal": {
+      "example": "标准曲线 R²>0.99，样品吸光度落在标准曲线线性范围内，重复孔间 CV 小，得到的蛋白浓度合理。",
+      "interpretation": "说明标准曲线可靠、样品浓度在检测范围内，测得的蛋白浓度可用于后续电泳上样量计算。"
+    },
+    "abnormal": [
+      {
+        "phenomenon": "吸光度过低（浓度测不出）",
+        "cause": "蛋白浓度低于检测限、样品稀释过度、试剂失效。"
+      },
+      {
+        "phenomenon": "吸光度超出标准曲线范围",
+        "cause": "蛋白浓度过高，需稀释后重新测定。"
+      },
+      {
+        "phenomenon": "标准曲线线性差",
+        "cause": "标准品稀释错误、孵育条件不一致、加样误差。"
+      },
+      {
+        "phenomenon": "结果与预期偏差大",
+        "cause": "样品含还原剂或去垢剂干扰 BCA 反应。"
+      }
+    ]
+  },
+  "relatedExperiments": [
+    {
+      "slug": "western-blot",
+      "name": "Western Blot（蛋白质免疫印迹）"
+    },
+    {
+      "slug": "sds-page",
+      "name": "SDS-PAGE 蛋白电泳"
+    }
+  ],
+  "prerequisites": [],
+  "checklist": {
+    "reagents": [
+      "BCA 试剂 A/B",
+      "BSA 标准品",
+      "PBS 缓冲液",
+      "待测蛋白样品"
+    ],
+    "consumables": [
+      "96 孔板",
+      "移液器吸头",
+      "一次性手套"
+    ],
+    "equipment": [
+      "酶标仪",
+      "恒温培养箱",
+      "微量移液器"
+    ],
+    "safety": [
+      "BCA 试剂戴手套操作"
+    ]
+  },
+  "troubleshooting": [
+    {
+      "phenomenon": "吸光度过低",
+      "causes": [
+        "蛋白浓度低于检测限",
+        "样品稀释过度",
+        "试剂失效"
+      ],
+      "solutions": [
+        "浓缩样品或换高灵敏方法",
+        "降低稀释倍数",
+        "更换新试剂"
+      ]
+    },
+    {
+      "phenomenon": "吸光度超出范围",
+      "causes": [
+        "蛋白浓度过高"
+      ],
+      "solutions": [
+        "适当稀释样品后重新测定"
+      ]
+    },
+    {
+      "phenomenon": "标准曲线线性差",
+      "causes": [
+        "标准品稀释错误",
+        "孵育条件不一致",
+        "加样误差"
+      ],
+      "solutions": [
+        "重新稀释标准品",
+        "统一孵育时间与温度",
+        "仔细加样"
+      ]
+    }
+  ],
+  "search_keywords": [
+    "bca",
+    "bca assay",
+    "bicinchoninic acid",
+    "danbai nongdu ceding",
+    "dbndcd",
+    "danbai dingliang",
+    "dbdl"
+  ]
+}

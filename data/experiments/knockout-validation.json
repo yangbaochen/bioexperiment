@@ -1,0 +1,196 @@
+{
+  "slug": "knockout-validation",
+  "name": "基因敲除/敲入效果鉴定",
+  "direction": "综合",
+  "difficulty": "进阶",
+  "tags": [
+    "基因敲除",
+    "基因编辑",
+    "鉴定"
+  ],
+  "estimatedTime": "约 2–3 天（含 PCR 与酶切/测序）",
+  "purpose": "提取单克隆细胞的基因组 DNA，通过 PCR 扩增靶点后用 T7E1 酶切或测序，验证基因敲除/敲入是否成功。",
+  "principle": "CRISPR/Cas9 切割目标位点后，细胞经非同源末端连接（NHEJ）修复会产生插入/缺失突变（indel）；提取基因组 DNA 后 PCR 扩增靶点，T7E1 内切酶能识别并切割错配形成的异源双链，或直接测序确认 indel。",
+  "steps": [
+    {
+      "title": "提取基因组",
+      "description": "裂解单克隆细胞，提取基因组 DNA。"
+    },
+    {
+      "title": "PCR 扩增",
+      "description": "设计跨越靶点的引物，PCR 扩增靶点区域。"
+    },
+    {
+      "title": "变性退火",
+      "description": "PCR 产物变性后缓慢退火，形成异源双链。"
+    },
+    {
+      "title": "T7E1 酶切",
+      "description": "加入 T7E1 内切酶消化错配位点。"
+    },
+    {
+      "title": "电泳检测",
+      "description": "琼脂糖电泳检测酶切片段。"
+    },
+    {
+      "title": "测序确认",
+      "description": "阳性克隆 PCR 产物送测序，确认 indel 序列。"
+    }
+  ],
+  "reagents": [
+    {
+      "name": "基因组 DNA（单克隆细胞）"
+    },
+    {
+      "name": "靶点 PCR 引物"
+    },
+    {
+      "name": "dNTP"
+    },
+    {
+      "name": "DNA 聚合酶"
+    },
+    {
+      "name": "T7E1 内切酶"
+    },
+    {
+      "name": "琼脂糖与核酸染料"
+    }
+  ],
+  "instruments": [
+    "PCR 仪",
+    "恒温水浴锅",
+    "电泳仪",
+    "凝胶成像系统",
+    "NanoDrop 分光光度计",
+    "微量移液器"
+  ],
+  "safetyTips": [
+    "T7E1 酶低温保存，快速操作。",
+    "核酸染料操作注意防护。",
+    "设野生型对照，区分背景切割。"
+  ],
+  "expectedResults": "T7E1 酶切电泳显示目标条带被切成两个片段，测序确认靶点处存在 indel 突变，证明敲除成功。",
+  "resultAnalysis": {
+    "normal": {
+      "example": "T7E1 酶切后电泳出现预期的两个切割片段，测序显示靶点有 indel，与野生型明显不同。",
+      "interpretation": "说明 CRISPR/Cas9 成功在靶点引入 indel，基因敲除/敲入已发生，单克隆鉴定完成。"
+    },
+    "abnormal": [
+      {
+        "phenomenon": "无酶切片段（T7E1 阴性）",
+        "cause": "敲除未发生、PCR 扩增失败、退火条件不当。"
+      },
+      {
+        "phenomenon": "电泳背景高、条带不清晰",
+        "cause": "基因组 DNA 质量差、PCR 非特异扩增。"
+      },
+      {
+        "phenomenon": "测序无突变",
+        "cause": "挑到的克隆未发生编辑、靶点设计错误。"
+      },
+      {
+        "phenomenon": "PCR 无产物",
+        "cause": "引物设计错误、基因组 DNA 降解、扩增条件不当。"
+      }
+    ]
+  },
+  "relatedExperiments": [
+    {
+      "slug": "single-cell-cloning",
+      "name": "单克隆细胞株筛选与扩大培养"
+    },
+    {
+      "slug": "pcr",
+      "name": "聚合酶链式反应（PCR）"
+    },
+    {
+      "slug": "agarose-gel-electrophoresis",
+      "name": "琼脂糖凝胶电泳"
+    }
+  ],
+  "prerequisites": [
+    "single-cell-cloning",
+    "pcr"
+  ],
+  "checklist": {
+    "reagents": [
+      "基因组 DNA",
+      "靶点 PCR 引物",
+      "dNTP",
+      "DNA 聚合酶",
+      "T7E1 内切酶",
+      "琼脂糖"
+    ],
+    "consumables": [
+      "离心管",
+      "PCR 管",
+      "移液器吸头",
+      "一次性手套"
+    ],
+    "equipment": [
+      "PCR 仪",
+      "水浴锅",
+      "电泳仪",
+      "凝胶成像系统",
+      "NanoDrop 分光光度计"
+    ],
+    "safety": [
+      "T7E1 低温操作",
+      "核酸染料防护",
+      "设野生型对照"
+    ]
+  },
+  "troubleshooting": [
+    {
+      "phenomenon": "T7E1 阴性（无酶切片段）",
+      "causes": [
+        "敲除未发生",
+        "PCR 扩增失败",
+        "退火条件不当"
+      ],
+      "solutions": [
+        "重新挑克隆",
+        "优化 PCR 条件",
+        "优化变性退火程序"
+      ]
+    },
+    {
+      "phenomenon": "测序无突变",
+      "causes": [
+        "克隆未发生编辑",
+        "靶点设计错误"
+      ],
+      "solutions": [
+        "多挑几个克隆",
+        "重新设计 sgRNA 靶点"
+      ]
+    },
+    {
+      "phenomenon": "PCR 无产物",
+      "causes": [
+        "引物设计错误",
+        "基因组 DNA 降解",
+        "扩增条件不当"
+      ],
+      "solutions": [
+        "重新设计引物",
+        "重新提取基因组",
+        "优化退火温度"
+      ]
+    }
+  ],
+  "search_keywords": [
+    "knockout",
+    "knockout validation",
+    "knockin",
+    "t7e1",
+    "t7 endonuclease",
+    "jiyin qiaochu",
+    "jyqc",
+    "qiaoru",
+    "qr",
+    "xiaoguo jianding",
+    "xgj d"
+  ]
+}

@@ -1,0 +1,199 @@
+{
+  "slug": "sds-page",
+  "name": "SDS-PAGE 蛋白电泳",
+  "direction": "蛋白",
+  "difficulty": "中等",
+  "tags": [
+    "蛋白分析",
+    "凝胶电泳",
+    "电泳"
+  ],
+  "estimatedTime": "约 4 小时",
+  "purpose": "用 SDS-聚丙烯酰胺凝胶电泳按分子量分离蛋白质，用于蛋白纯度鉴定、表达检测与分子量估算。",
+  "principle": "SDS 使蛋白变性并带上均匀负电荷，消除原有电荷差异；蛋白在聚丙烯酰胺凝胶中按分子量大小分离，经染色后显示条带。",
+  "steps": [
+    {
+      "title": "制胶",
+      "description": "配制分离胶与浓缩胶，灌入玻璃板并插梳子待凝固。"
+    },
+    {
+      "title": "样品处理",
+      "description": "蛋白样品加 loading buffer，95–100℃ 变性 5 min。"
+    },
+    {
+      "title": "上样",
+      "description": "组装电泳槽，加入电泳缓冲液，上样并加蛋白 Marker。"
+    },
+    {
+      "title": "电泳",
+      "description": "先低压（80 V）跑浓缩胶，再高压（120 V）跑分离胶。"
+    },
+    {
+      "title": "染色",
+      "description": "取下凝胶，用考马斯亮蓝染色。"
+    },
+    {
+      "title": "脱色",
+      "description": "脱色液脱色至条带清晰，拍照分析。"
+    }
+  ],
+  "reagents": [
+    {
+      "name": "30% 丙烯酰胺"
+    },
+    {
+      "name": "SDS"
+    },
+    {
+      "name": "TEMED"
+    },
+    {
+      "name": "过硫酸铵（APS）"
+    },
+    {
+      "name": "电泳缓冲液（Tris-甘氨酸）"
+    },
+    {
+      "name": "考马斯亮蓝染液"
+    },
+    {
+      "name": "蛋白 Marker"
+    },
+    {
+      "name": "loading buffer"
+    }
+  ],
+  "instruments": [
+    "垂直电泳槽",
+    "电泳仪",
+    "微量移液器",
+    "脱色摇床",
+    "凝胶成像系统"
+  ],
+  "safetyTips": [
+    "丙烯酰胺未聚合时有神经毒性，戴手套操作。",
+    "TEMED 有刺激性气味，通风处使用。",
+    "电泳时注意高压安全，勿触碰电极。"
+  ],
+  "expectedResults": "蛋白条带清晰、分离良好，Marker 分子量梯度正常，目的蛋白在预期位置。",
+  "resultAnalysis": {
+    "normal": {
+      "example": "条带清晰锐利、无拖尾，Marker 各分子量条带分离正常，目的蛋白条带位置符合预期分子量。",
+      "interpretation": "说明凝胶制备良好、电泳条件合适、样品处理正确，可用于纯度判断与分子量估算。"
+    },
+    "abnormal": [
+      {
+        "phenomenon": "条带模糊拖尾",
+        "cause": "蛋白上样量过多、电压过高、凝胶聚合不均。"
+      },
+      {
+        "phenomenon": "无条带或极弱",
+        "cause": "上样量不足、蛋白降解、染色液失效。"
+      },
+      {
+        "phenomenon": "条带弯曲（微笑/皱眉形）",
+        "cause": "凝胶聚合不均、边缘效应、上样量不均。"
+      },
+      {
+        "phenomenon": "蛋白条带出现竖纹",
+        "cause": "样品含盐或核酸、未充分变性。"
+      }
+    ]
+  },
+  "relatedExperiments": [
+    {
+      "slug": "iptg-induction",
+      "name": "IPTG 诱导蛋白表达"
+    },
+    {
+      "slug": "western-blot",
+      "name": "Western Blot（蛋白质免疫印迹）"
+    },
+    {
+      "slug": "ni-nta-affinity",
+      "name": "Ni-NTA 亲和层析纯化蛋白"
+    }
+  ],
+  "prerequisites": [
+    "iptg-induction"
+  ],
+  "checklist": {
+    "reagents": [
+      "30% 丙烯酰胺",
+      "SDS",
+      "TEMED",
+      "过硫酸铵",
+      "电泳缓冲液",
+      "考马斯亮蓝染液",
+      "蛋白 Marker",
+      "loading buffer"
+    ],
+    "consumables": [
+      "玻璃板",
+      "梳子",
+      "离心管",
+      "移液器吸头",
+      "一次性手套"
+    ],
+    "equipment": [
+      "垂直电泳槽",
+      "电泳仪",
+      "脱色摇床",
+      "凝胶成像系统"
+    ],
+    "safety": [
+      "丙烯酰胺戴手套操作",
+      "TEMED 通风使用",
+      "高压电泳安全"
+    ]
+  },
+  "troubleshooting": [
+    {
+      "phenomenon": "条带模糊拖尾",
+      "causes": [
+        "上样量过多",
+        "电压过高",
+        "凝胶聚合不均"
+      ],
+      "solutions": [
+        "减少上样量",
+        "降低电泳电压",
+        "重新配制凝胶"
+      ]
+    },
+    {
+      "phenomenon": "无条带或极弱",
+      "causes": [
+        "上样量不足",
+        "蛋白降解",
+        "染色液失效"
+      ],
+      "solutions": [
+        "增加上样量",
+        "加蛋白酶抑制剂",
+        "更换染色液"
+      ]
+    },
+    {
+      "phenomenon": "条带弯曲（微笑形）",
+      "causes": [
+        "凝胶聚合不均",
+        "边缘效应",
+        "上样量不均"
+      ],
+      "solutions": [
+        "充分混匀制胶",
+        "减少边缘孔上样",
+        "保证各孔上样一致"
+      ]
+    }
+  ],
+  "search_keywords": [
+    "sds page",
+    "sds-page",
+    "sds",
+    "page",
+    "danbai dianyong",
+    "dbdy"
+  ]
+}

@@ -1,0 +1,185 @@
+{
+  "slug": "single-cell-cloning",
+  "name": "单克隆细胞株筛选与扩大培养",
+  "direction": "综合",
+  "difficulty": "进阶",
+  "tags": [
+    "单克隆筛选",
+    "细胞培养",
+    "药物筛选"
+  ],
+  "estimatedTime": "约 2–4 周（含筛选与扩增）",
+  "purpose": "从转染后的混合细胞群中筛选出稳定整合的单克隆细胞株，并扩大培养，获得遗传背景一致的细胞群体。",
+  "principle": "转染载体携带抗性基因（如嘌呤霉素抗性），用相应药物筛选杀死未整合的细胞；再用有限稀释法将存活细胞稀释到单细胞/孔，挑取由单个细胞增殖形成的单克隆，逐级扩大培养。",
+  "steps": [
+    {
+      "title": "确定药物浓度",
+      "description": "用未转染细胞做杀伤曲线，确定最小致死浓度。"
+    },
+    {
+      "title": "药物筛选",
+      "description": "转染 48 h 后加入筛选药物（如嘌呤霉素），持续培养至未转染细胞死亡。"
+    },
+    {
+      "title": "有限稀释",
+      "description": "将抗性细胞消化计数，梯度稀释至 0.5–1 细胞/孔接种 96 孔板。"
+    },
+    {
+      "title": "挑单克隆",
+      "description": "标记由单个细胞增殖形成的单克隆孔。"
+    },
+    {
+      "title": "扩大培养",
+      "description": "单克隆依次传代至 24 孔、6 孔、培养瓶。"
+    },
+    {
+      "title": "鉴定与冻存",
+      "description": "提取基因组或蛋白，鉴定敲除/敲入效果并冻存。"
+    }
+  ],
+  "reagents": [
+    {
+      "name": "筛选药物（如嘌呤霉素）"
+    },
+    {
+      "name": "DMEM 培养基"
+    },
+    {
+      "name": "胎牛血清（FBS）"
+    },
+    {
+      "name": "胰蛋白酶-EDTA"
+    },
+    {
+      "name": "PBS 缓冲液"
+    }
+  ],
+  "instruments": [
+    "超净工作台",
+    "CO₂ 培养箱",
+    "倒置显微镜",
+    "96 孔板",
+    "微量移液器"
+  ],
+  "safetyTips": [
+    "筛选药物有毒性，戴手套操作，妥善处理废液。",
+    "有限稀释需确保单细胞接种，避免混克隆。",
+    "全程无菌操作，防止污染。"
+  ],
+  "expectedResults": "获得若干由单个细胞增殖而来的单克隆细胞株，扩增后冻存，待鉴定确认敲除/敲入成功。",
+  "resultAnalysis": {
+    "normal": {
+      "example": "96 孔板中出现分散的单克隆孔（约占 10–30%），扩增后细胞形态正常、增殖良好。",
+      "interpretation": "说明药物筛选与有限稀释成功，获得遗传背景一致的单克隆细胞株，可用于敲除/敲入鉴定。"
+    },
+    "abnormal": [
+      {
+        "phenomenon": "无抗性细胞存活",
+        "cause": "药物浓度过高、转染失败、抗性基因未表达。"
+      },
+      {
+        "phenomenon": "大量细胞死亡（筛选过强）",
+        "cause": "药物浓度过高、筛选时间过长。"
+      },
+      {
+        "phenomenon": "单克隆孔少或多克隆",
+        "cause": "稀释不当、接种密度不准确、单克隆标记错误。"
+      },
+      {
+        "phenomenon": "扩增过程中污染",
+        "cause": "无菌操作不当。"
+      }
+    ]
+  },
+  "relatedExperiments": [
+    {
+      "slug": "lipofection",
+      "name": "细胞脂质体转染"
+    },
+    {
+      "slug": "knockout-validation",
+      "name": "基因敲除/敲入效果鉴定"
+    },
+    {
+      "slug": "cell-passage",
+      "name": "细胞传代培养"
+    }
+  ],
+  "prerequisites": [
+    "lipofection"
+  ],
+  "checklist": {
+    "reagents": [
+      "筛选药物（嘌呤霉素）",
+      "DMEM 培养基",
+      "FBS",
+      "胰蛋白酶-EDTA",
+      "PBS"
+    ],
+    "consumables": [
+      "96 孔板",
+      "24 孔板",
+      "培养瓶",
+      "离心管",
+      "一次性手套"
+    ],
+    "equipment": [
+      "超净工作台",
+      "CO₂ 培养箱",
+      "倒置显微镜",
+      "微量移液器"
+    ],
+    "safety": [
+      "筛选药物戴手套",
+      "有限稀释单细胞",
+      "无菌操作"
+    ]
+  },
+  "troubleshooting": [
+    {
+      "phenomenon": "无抗性细胞存活",
+      "causes": [
+        "药物浓度过高",
+        "转染失败",
+        "抗性基因未表达"
+      ],
+      "solutions": [
+        "降低药物浓度",
+        "优化转染条件",
+        "核对抗性标记"
+      ]
+    },
+    {
+      "phenomenon": "单克隆孔少或多克隆",
+      "causes": [
+        "稀释不当",
+        "接种密度不准确",
+        "标记错误"
+      ],
+      "solutions": [
+        "重新计数稀释",
+        "准确控制接种密度",
+        "显微镜下逐一标记"
+      ]
+    },
+    {
+      "phenomenon": "扩增过程污染",
+      "causes": [
+        "无菌操作不当"
+      ],
+      "solutions": [
+        "规范无菌操作",
+        "加抗生素预防"
+      ]
+    }
+  ],
+  "search_keywords": [
+    "single cell cloning",
+    "monoclonal",
+    "dan kelong",
+    "dankelong",
+    "dkl",
+    "dan kelong shaixuan",
+    "dklsx"
+  ]
+}

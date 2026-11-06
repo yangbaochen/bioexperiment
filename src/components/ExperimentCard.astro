@@ -1,0 +1,33 @@
+---
+import type { Experiment } from '../lib/types';
+import { directionBadgeClass, difficultyBadgeClass } from '../lib/experiments';
+
+interface Props {
+  experiment: Experiment;
+}
+
+const { experiment } = Astro.props;
+---
+
+<article
+  class="experiment-card"
+  data-slug={experiment.slug}
+  data-direction={experiment.direction}
+  data-difficulty={experiment.difficulty}
+  data-tags={experiment.tags.join(' ')}
+  data-keywords={experiment.search_keywords?.join(' ') ?? ''}
+>
+  <a class="card-link" href={`/experiments/${experiment.slug}/`}>
+    <div class="card-badges">
+      <span class={`badge ${directionBadgeClass[experiment.direction]}`}>
+        {experiment.direction}
+      </span>
+      <span class={`badge ${difficultyBadgeClass[experiment.difficulty]}`}>
+        {experiment.difficulty}
+      </span>
+    </div>
+    <h2 class="card-title">{experiment.name}</h2>
+    <p class="card-desc">{experiment.purpose}</p>
+    <div class="card-meta">⏱ {experiment.estimatedTime}</div>
+  </a>
+</article>

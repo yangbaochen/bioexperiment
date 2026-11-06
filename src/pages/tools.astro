@@ -1,0 +1,290 @@
+---
+import Layout from '../layouts/Layout.astro';
+
+const title = '科研工具箱 · 生物制药实验流程导航';
+const description =
+  '纯前端科研计算器：PCR 体系计算、离心 RPM/RCF 换算、核酸稀释计算，边输入边计算。';
+---
+
+<Layout title={title} description={description}>
+  <nav class="breadcrumb" aria-label="面包屑">
+    <a href="/">首页</a> <span>/</span> <span>工具箱</span>
+  </nav>
+
+  <header class="page-header">
+    <h1>🔧 科研工具箱</h1>
+    <p>三个常用实验计算器，全部在浏览器本地实时计算，无需联网。</p>
+  </header>
+
+  <div class="tools-grid">
+    <!-- 卡片 1：PCR 体系计算器 -->
+    <section class="tool-card">
+      <h2 class="tool-card-title">🧪 PCR 体系计算器</h2>
+      <p class="tool-card-desc">输入总反应体积与反应管数，自动计算单管各组分及预混液（Master Mix），ddH₂O 补齐。</p>
+
+      <div class="calc-field">
+        <label for="pcr-volume">总反应体积（μL）</label>
+        <input
+          id="pcr-volume"
+          class="calc-input"
+          type="number"
+          min="1"
+          step="0.1"
+          inputmode="decimal"
+          placeholder="如 20 或 50"
+          value="20"
+        />
+      </div>
+
+      <div class="calc-field">
+        <label for="pcr-tubes">反应管数（样品数）</label>
+        <input
+          id="pcr-tubes"
+          class="calc-input"
+          type="number"
+          min="1"
+          step="1"
+          inputmode="numeric"
+          placeholder="如 10"
+          value="10"
+        />
+      </div>
+
+      <div class="calc-results" role="group" aria-label="单管各组分体积">
+        <div class="calc-row"><span>10× Buffer</span><strong id="pcr-buffer">--</strong><span class="calc-unit">μL</span></div>
+        <div class="calc-row"><span>dNTP（10 mM）</span><strong id="pcr-dntp">--</strong><span class="calc-unit">μL</span></div>
+        <div class="calc-row"><span>引物 F（10 μM）</span><strong id="pcr-primer-f">--</strong><span class="calc-unit">μL</span></div>
+        <div class="calc-row"><span>引物 R（10 μM）</span><strong id="pcr-primer-r">--</strong><span class="calc-unit">μL</span></div>
+        <div class="calc-row"><span>模板 DNA</span><strong id="pcr-template">--</strong><span class="calc-unit">μL</span></div>
+        <div class="calc-row"><span>Taq DNA 聚合酶</span><strong id="pcr-taq">--</strong><span class="calc-unit">μL</span></div>
+        <div class="calc-row calc-row--water"><span>ddH₂O（补至）</span><strong id="pcr-water">--</strong><span class="calc-unit">μL</span></div>
+      </div>
+
+      <div class="calc-subtitle">预混液 Master Mix（不含模板，按 N × 1.1 余量）</div>
+      <div class="calc-results" role="group" aria-label="预混液各组分总体积">
+        <div class="calc-row"><span>10× Buffer</span><strong id="pcr-mix-buffer">--</strong><span class="calc-unit">μL</span></div>
+        <div class="calc-row"><span>dNTP（10 mM）</span><strong id="pcr-mix-dntp">--</strong><span class="calc-unit">μL</span></div>
+        <div class="calc-row"><span>引物 F（10 μM）</span><strong id="pcr-mix-primer-f">--</strong><span class="calc-unit">μL</span></div>
+        <div class="calc-row"><span>引物 R（10 μM）</span><strong id="pcr-mix-primer-r">--</strong><span class="calc-unit">μL</span></div>
+        <div class="calc-row"><span>Taq DNA 聚合酶</span><strong id="pcr-mix-taq">--</strong><span class="calc-unit">μL</span></div>
+        <div class="calc-row calc-row--water"><span>ddH₂O</span><strong id="pcr-mix-water">--</strong><span class="calc-unit">μL</span></div>
+      </div>
+      <p class="calc-note">模板 DNA 每管单独加入（不参与预混液），总量 = 每管模板 × 管数。</p>
+    </section>
+
+    <!-- 卡片 2：RPM / RCF 换算器 -->
+    <section class="tool-card">
+      <h2 class="tool-card-title">🧫 离心 RPM / RCF 换算</h2>
+      <p class="tool-card-desc">RCF = 1.118 × r × (RPM/1000)²，选择求解目标，输入另外两项自动计算。</p>
+
+      <div class="calc-seg" role="tablist" aria-label="求解目标">
+        <button class="seg-btn active" data-solve="rcf" role="tab" aria-selected="true">求 RCF</button>
+        <button class="seg-btn" data-solve="rpm" role="tab" aria-selected="false">求 RPM</button>
+        <button class="seg-btn" data-solve="radius" role="tab" aria-selected="false">求半径</button>
+      </div>
+
+      <div class="calc-field">
+        <label for="cf-rpm">转速 RPM（r/min）</label>
+        <input id="cf-rpm" class="calc-input" type="number" min="0" step="1" inputmode="decimal" placeholder="如 12000" value="12000" />
+      </div>
+      <div class="calc-field">
+        <label for="cf-rcf">相对离心力 RCF（×g）</label>
+        <input id="cf-rcf" class="calc-input" type="number" min="0" step="0.01" inputmode="decimal" placeholder="自动计算" />
+      </div>
+      <div class="calc-field">
+        <label for="cf-radius">转子半径 r（cm）</label>
+        <input id="cf-radius" class="calc-input" type="number" min="0.1" step="0.1" inputmode="decimal" placeholder="如 10" value="10" />
+      </div>
+      <p class="calc-hint" id="cf-hint" hidden>请填写另外两项有效数值（均大于 0）。</p>
+    </section>
+
+    <!-- 卡片 3：核酸稀释计算器 -->
+    <section class="tool-card">
+      <h2 class="tool-card-title">🧬 核酸稀释计算器</h2>
+      <p class="tool-card-desc">按 C₁×V₁ = C₂×V₂ 计算，从母液配制目标浓度溶液。</p>
+
+      <div class="calc-field">
+        <label for="dil-c1">母液浓度 C₁（ng/μL）</label>
+        <input id="dil-c1" class="calc-input" type="number" min="0" step="0.01" inputmode="decimal" placeholder="如 100" value="100" />
+      </div>
+      <div class="calc-field">
+        <label for="dil-c2">目标浓度 C₂（ng/μL）</label>
+        <input id="dil-c2" class="calc-input" type="number" min="0" step="0.01" inputmode="decimal" placeholder="如 20" value="20" />
+      </div>
+      <div class="calc-field">
+        <label for="dil-v2">目标终体积 V₂（μL）</label>
+        <input id="dil-v2" class="calc-input" type="number" min="0" step="0.1" inputmode="decimal" placeholder="如 50" value="50" />
+      </div>
+
+      <div class="calc-results" role="group" aria-label="稀释结果">
+        <div class="calc-row"><span>需取母液</span><strong id="dil-v1">--</strong><span class="calc-unit">μL</span></div>
+        <div class="calc-row"><span>需补稀释液</span><strong id="dil-diluent">--</strong><span class="calc-unit">μL</span></div>
+      </div>
+      <p class="calc-hint" id="dil-hint" hidden></p>
+    </section>
+  </div>
+
+  <script>
+    // 数值格式化：保留两位小数，非法值返回空字符串
+    function fmt(n) {
+      return Number.isFinite(n) ? n.toFixed(2) : '';
+    }
+
+    // ===== 卡片 1：PCR 体系计算器 =====
+    const pcrVolume = document.getElementById('pcr-volume');
+    const pcrTubes = document.getElementById('pcr-tubes');
+    const pcrOut = {
+      buffer: document.getElementById('pcr-buffer'),
+      dntp: document.getElementById('pcr-dntp'),
+      primerF: document.getElementById('pcr-primer-f'),
+      primerR: document.getElementById('pcr-primer-r'),
+      template: document.getElementById('pcr-template'),
+      taq: document.getElementById('pcr-taq'),
+      water: document.getElementById('pcr-water'),
+    };
+    const pcrMixOut = {
+      buffer: document.getElementById('pcr-mix-buffer'),
+      dntp: document.getElementById('pcr-mix-dntp'),
+      primerF: document.getElementById('pcr-mix-primer-f'),
+      primerR: document.getElementById('pcr-mix-primer-r'),
+      taq: document.getElementById('pcr-mix-taq'),
+      water: document.getElementById('pcr-mix-water'),
+    };
+    function calcPcr() {
+      const vol = Number.parseFloat(pcrVolume.value);
+      const tubes = Number.parseFloat(pcrTubes.value);
+      if (!Number.isFinite(vol) || vol <= 0) {
+        Object.values(pcrOut).forEach((el) => (el.textContent = '--'));
+        Object.values(pcrMixOut).forEach((el) => (el.textContent = '--'));
+        return;
+      }
+      const buffer = vol / 10;
+      const dntp = vol / 50;
+      const primerF = vol / 100;
+      const primerR = vol / 100;
+      const template = vol / 50;
+      const taq = vol / 100;
+      const water = Math.max(0, vol - (buffer + dntp + primerF + primerR + template + taq));
+      pcrOut.buffer.textContent = buffer.toFixed(2);
+      pcrOut.dntp.textContent = dntp.toFixed(2);
+      pcrOut.primerF.textContent = primerF.toFixed(2);
+      pcrOut.primerR.textContent = primerR.toFixed(2);
+      pcrOut.template.textContent = template.toFixed(2);
+      pcrOut.taq.textContent = taq.toFixed(2);
+      pcrOut.water.textContent = water.toFixed(2);
+
+      // 预混液：不含模板 DNA，按 N × 1.1 余量配制
+      if (!Number.isFinite(tubes) || tubes <= 0) {
+        Object.values(pcrMixOut).forEach((el) => (el.textContent = '--'));
+        return;
+      }
+      const f = tubes * 1.1;
+      pcrMixOut.buffer.textContent = (buffer * f).toFixed(2);
+      pcrMixOut.dntp.textContent = (dntp * f).toFixed(2);
+      pcrMixOut.primerF.textContent = (primerF * f).toFixed(2);
+      pcrMixOut.primerR.textContent = (primerR * f).toFixed(2);
+      pcrMixOut.taq.textContent = (taq * f).toFixed(2);
+      pcrMixOut.water.textContent = (water * f).toFixed(2);
+    }
+    pcrVolume.addEventListener('input', calcPcr);
+    pcrTubes.addEventListener('input', calcPcr);
+    calcPcr();
+
+    // ===== 卡片 2：RPM / RCF 换算器 =====
+    const cfRpm = document.getElementById('cf-rpm');
+    const cfRcf = document.getElementById('cf-rcf');
+    const cfRadius = document.getElementById('cf-radius');
+    const cfHint = document.getElementById('cf-hint');
+    const segBtns = document.querySelectorAll('.seg-btn');
+    let solveFor = 'rcf';
+
+    function segActive() {
+      segBtns.forEach((b) => {
+        const active = b.dataset.solve === solveFor;
+        b.classList.toggle('active', active);
+        b.setAttribute('aria-selected', String(active));
+      });
+    }
+    function cfEditable() {
+      cfRpm.disabled = solveFor === 'rpm';
+      cfRcf.disabled = solveFor === 'rcf';
+      cfRadius.disabled = solveFor === 'radius';
+    }
+    function calcCf() {
+      const rpm = Number.parseFloat(cfRpm.value);
+      const rcf = Number.parseFloat(cfRcf.value);
+      const r = Number.parseFloat(cfRadius.value);
+      cfHint.hidden = true;
+      if (solveFor === 'rcf') {
+        if (Number.isFinite(rpm) && Number.isFinite(r) && rpm > 0 && r > 0) {
+          cfRcf.value = (1.118 * r * (rpm / 1000) ** 2).toFixed(2);
+        } else {
+          cfRcf.value = '';
+          cfHint.hidden = false;
+        }
+      } else if (solveFor === 'rpm') {
+        if (Number.isFinite(rcf) && Number.isFinite(r) && rcf > 0 && r > 0) {
+          cfRpm.value = (1000 * Math.sqrt(rcf / (1.118 * r))).toFixed(2);
+        } else {
+          cfRpm.value = '';
+          cfHint.hidden = false;
+        }
+      } else {
+        if (Number.isFinite(rpm) && Number.isFinite(rcf) && rpm > 0 && rcf > 0) {
+          cfRadius.value = (rcf / (1.118 * (rpm / 1000) ** 2)).toFixed(2);
+        } else {
+          cfRadius.value = '';
+          cfHint.hidden = false;
+        }
+      }
+    }
+    segBtns.forEach((b) =>
+      b.addEventListener('click', () => {
+        solveFor = b.dataset.solve;
+        segActive();
+        cfEditable();
+        calcCf();
+      })
+    );
+    cfRpm.addEventListener('input', calcCf);
+    cfRcf.addEventListener('input', calcCf);
+    cfRadius.addEventListener('input', calcCf);
+    segActive();
+    cfEditable();
+    calcCf();
+
+    // ===== 卡片 3：核酸稀释计算器 =====
+    const dilC1 = document.getElementById('dil-c1');
+    const dilC2 = document.getElementById('dil-c2');
+    const dilV2 = document.getElementById('dil-v2');
+    const dilV1 = document.getElementById('dil-v1');
+    const dilDiluent = document.getElementById('dil-diluent');
+    const dilHint = document.getElementById('dil-hint');
+    function calcDil() {
+      const c1 = Number.parseFloat(dilC1.value);
+      const c2 = Number.parseFloat(dilC2.value);
+      const v2 = Number.parseFloat(dilV2.value);
+      if (!Number.isFinite(c1) || !Number.isFinite(c2) || !Number.isFinite(v2) || c1 <= 0 || c2 < 0 || v2 <= 0) {
+        dilV1.textContent = '--';
+        dilDiluent.textContent = '--';
+        dilHint.hidden = true;
+        return;
+      }
+      const v1 = (c2 * v2) / c1;
+      const diluent = v2 - v1;
+      dilV1.textContent = v1.toFixed(2);
+      if (diluent < 0) {
+        dilDiluent.textContent = '--';
+        dilHint.textContent = '母液浓度低于目标浓度，无法用稀释实现（需浓缩或更换母液）。';
+        dilHint.hidden = false;
+      } else {
+        dilDiluent.textContent = diluent.toFixed(2);
+        dilHint.hidden = true;
+      }
+    }
+    dilC1.addEventListener('input', calcDil);
+    dilC2.addEventListener('input', calcDil);
+    dilV2.addEventListener('input', calcDil);
+    calcDil();
+  </script>
+</Layout>

@@ -1,0 +1,201 @@
+{
+  "slug": "t4-dna-ligation-transformation",
+  "name": "T4 DNA 连接与转化",
+  "direction": "分子",
+  "difficulty": "进阶",
+  "tags": [
+    "基因工程",
+    "分子克隆",
+    "转化"
+  ],
+  "estimatedTime": "约 2 天（含过夜培养）",
+  "purpose": "用 T4 DNA 连接酶将酶切后的载体与插入片段连接成重组质粒，再转化入感受态大肠杆菌，获得含目的重组子的克隆。",
+  "principle": "T4 DNA 连接酶催化 DNA 双链中相邻的 3'-OH 与 5'-磷酸基团形成磷酸二酯键，将具有互补黏性末端的载体与插入片段共价连接；重组质粒经热激转化进入感受态细胞，在含抗生素平板上筛选出阳性克隆。",
+  "steps": [
+    {
+      "title": "配制连接体系",
+      "description": "按载体:插入片段约 1:3 摩尔比，加入 T4 连接酶与缓冲液，16℃ 连接过夜或室温连接 1 小时。"
+    },
+    {
+      "title": "感受态解冻",
+      "description": "将感受态细胞从 -80℃ 取出，冰上缓慢解冻。"
+    },
+    {
+      "title": "加入 DNA",
+      "description": "将连接产物加入感受态细胞，轻轻混匀，冰浴 30 min。"
+    },
+    {
+      "title": "热激",
+      "description": "42℃ 水浴热激 45–90 s，迅速转冰浴 2 min。"
+    },
+    {
+      "title": "复苏",
+      "description": "加入无抗 LB 培养基，37℃ 摇床复苏 45–60 min。"
+    },
+    {
+      "title": "涂板",
+      "description": "取适量菌液涂布含相应抗生素的 LB 平板。"
+    },
+    {
+      "title": "培养",
+      "description": "37℃ 倒置培养过夜（12–16 h），观察菌落。"
+    },
+    {
+      "title": "挑取鉴定",
+      "description": "挑取单菌落，进行菌落 PCR 或酶切鉴定阳性克隆。"
+    }
+  ],
+  "reagents": [
+    {
+      "name": "酶切后的载体与插入片段"
+    },
+    {
+      "name": "T4 DNA 连接酶"
+    },
+    {
+      "name": "连接缓冲液",
+      "concentration": "10×（含 ATP）"
+    },
+    {
+      "name": "感受态大肠杆菌"
+    },
+    {
+      "name": "LB 培养基（含/不含抗生素）"
+    },
+    {
+      "name": "含抗生素 LB 平板"
+    }
+  ],
+  "instruments": [
+    "恒温水浴锅",
+    "恒温摇床",
+    "超净工作台",
+    "微量移液器",
+    "涂布棒",
+    "培养箱"
+  ],
+  "safetyTips": [
+    "热激时间需精确控制，过长会杀死细胞、过短则转化效率低。",
+    "无菌操作，涂布棒需冷却后再使用。",
+    "含抗生素平板与菌液按规范处理。"
+  ],
+  "expectedResults": "平板上长出单个分散的白色菌落，菌落 PCR/酶切鉴定为含正确重组质粒的阳性克隆。",
+  "resultAnalysis": {
+    "normal": {
+      "example": "转化平板上长出数十至数百个分散单菌落，菌落 PCR 或酶切鉴定显示目标插入片段大小正确，阳性率较高。",
+      "interpretation": "说明连接与转化成功、感受态质量合格，重组质粒构建完成，可用于后续蛋白表达（如 IPTG 诱导）等实验。"
+    },
+    "abnormal": [
+      {
+        "phenomenon": "平板上无菌落",
+        "cause": "感受态失效、热激条件不当、连接失败（载体与片段未连接）、抗生素抗性标记不匹配。"
+      },
+      {
+        "phenomenon": "大量卫星菌落",
+        "cause": "抗生素浓度不足或失效、培养时间过长。"
+      },
+      {
+        "phenomenon": "菌落全为阴性（无重组子）",
+        "cause": "载体自连、插入片段未连上、酶切不彻底导致空载体背景高。"
+      },
+      {
+        "phenomenon": "菌落过密无法挑单克隆",
+        "cause": "涂布菌液量过多、复苏时间过长菌体过度增殖。"
+      }
+    ]
+  },
+  "relatedExperiments": [
+    {
+      "slug": "competent-cell-preparation",
+      "name": "大肠杆菌感受态制备"
+    },
+    {
+      "slug": "restriction-enzyme-digestion",
+      "name": "限制性内切酶酶切"
+    },
+    {
+      "slug": "iptg-induction",
+      "name": "IPTG 诱导蛋白表达"
+    }
+  ],
+  "prerequisites": [
+    "competent-cell-preparation",
+    "restriction-enzyme-digestion"
+  ],
+  "checklist": {
+    "reagents": [
+      "T4 DNA 连接酶",
+      "连接缓冲液",
+      "感受态细胞",
+      "LB 培养基",
+      "含抗生素平板"
+    ],
+    "consumables": [
+      "离心管",
+      "移液器吸头",
+      "涂布棒（已冷却）",
+      "一次性手套"
+    ],
+    "equipment": [
+      "水浴锅（42℃）",
+      "摇床",
+      "超净工作台",
+      "培养箱"
+    ],
+    "safety": [
+      "无菌操作",
+      "热激时间精确控制",
+      "含抗平板规范处理"
+    ]
+  },
+  "troubleshooting": [
+    {
+      "phenomenon": "平板上无转化子",
+      "causes": [
+        "感受态失效",
+        "热激条件不当",
+        "连接失败",
+        "抗性不匹配"
+      ],
+      "solutions": [
+        "重新制备感受态",
+        "优化热激时间/温度",
+        "检查连接体系与载体/片段比例",
+        "核对抗性标记"
+      ]
+    },
+    {
+      "phenomenon": "空载体背景高（假阳性多）",
+      "causes": [
+        "载体自连",
+        "酶切不完全",
+        "未去磷酸化"
+      ],
+      "solutions": [
+        "载体去磷酸化",
+        "提高酶切效率",
+        "优化载体:片段比例"
+      ]
+    },
+    {
+      "phenomenon": "菌落过密",
+      "causes": [
+        "涂布量过多",
+        "复苏时间过长"
+      ],
+      "solutions": [
+        "减少涂布量",
+        "缩短复苏时间"
+      ]
+    }
+  ],
+  "search_keywords": [
+    "t4 dna ligation",
+    "ligation",
+    "transformation",
+    "lianjie",
+    "lj",
+    "zhuanhua",
+    "zh"
+  ]
+}

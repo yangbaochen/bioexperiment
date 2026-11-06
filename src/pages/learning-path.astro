@@ -1,0 +1,301 @@
+---
+import Layout from '../layouts/Layout.astro';
+import {
+  getAllExperiments,
+  directionBadgeClass,
+  difficultyBadgeClass,
+} from '../lib/experiments';
+import type { Difficulty } from '../lib/types';
+
+const experiments = getAllExperiments();
+
+const difficultyOrder: Difficulty[] = ['入门', '中等', '进阶'];
+
+// 按难度分组（入门 → 中等 → 进阶），组内按名称排序
+const groups = difficultyOrder
+  .map((difficulty) => ({
+    difficulty,
+    items: experiments
+      .filter((e) => e.difficulty === difficulty)
+      .sort((a, b) => a.name.localeCompare(b.name, 'zh')),
+  }))
+  .filter((g) => g.items.length > 0);
+
+// 全局连续序号（跨难度累加）
+const indexOf = new Map<string, number>();
+let seq = 0;
+for (const g of groups) {
+  for (const item of g.items) {
+    indexOf.set(item.slug, ++seq);
+  }
+}
+
+// 生成 mermaid 流程图定义（实验依赖图）
+// 节点 ID 用 slug 去掉连字符，避免 mermaid 解析歧义；标签用实验名称
+const idOf = (slug: string) => slug.replace(/-/g, '_');
+const edges: string[] = [];
+const referenced = new Set<string>();
+for (const exp of experiments) {
+  for (const prereqSlug of exp.prerequisites) {
+    const prereq = experiments.find((e) => e.slug === prereqSlug);
+    if (!prereq) continue;
+    edges.push(
+      `  ${idOf(prereq.slug)}("${prereq.name}") --> ${idOf(exp.slug)}("${exp.name}")`
+    );
+    referenced.add(prereq.slug);
+    referenced.add(exp.slug);
+  }
+}
+// 既无前置也无后继的实验，作为孤立节点单独渲染
+const isolated = experiments.filter((e) => !referenced.has(e.slug));
+const mermaidDefinition = [
+  'flowchart TD',
+  ...edges,
+  ...isolated.map((e) => `  ${idOf(e.slug)}("${e.name}")`),
+].join('\n');
+---
+
+<Layout
+  title="学习路径 · 生物制药实验流程导航"
+  description="按由易到难的顺序规划实验学习路径，并查看实验之间的依赖关系。"
+>
+  <nav class="breadcrumb">
+    <a href="/">首页</a>
+    <span> › </span>
+    <span>学习路径</span>
+  </nav>
+
+  <header class="page-header">
+    <h1>学习路径</h1>
+    <p>按由易到难的顺序学习实验，或查看实验之间的依赖关系。</p>
+  </header>
+
+  <div class="tabs" role="tablist">
+    <button type="button" class="tab-btn active" data-tab="path" role="tab" aria-selected="true">
+      学习路径
+    </button>
+    <button type="button" class="tab-btn" data-tab="graph" role="tab" aria-selected="false">
+      实验依赖图
+    </button>
+  </div>
+
+  <section class="tab-panel active" id="tab-path" role="tabpanel">
+    {groups.map(({ difficulty, items }) => (
+      <section class="path-group">
+        <h2 class="path-group-title">
+          <span class={`badge ${difficultyBadgeClass[difficulty]}`}>{difficulty}</span>
+        </h2>
+        <ol class="path-timeline">
+          {items.map((exp) => (
+            <li class="path-node">
+              <span class="path-node-index">{indexOf.get(exp.slug)!}</span>
+              <a href={`/experiments/${exp.slug}/`} class="path-card">
+                <div class="path-card-head">
+                  <h3>{exp.name}</h3>
+                  <span class={`badge ${directionBadgeClass[exp.direction]}`}>
+                    {exp.direction}
+                  </span>
+                </div>
+                <p class="path-card-desc">{exp.purpose}</p>
+                <p class="path-card-meta">预计耗时：{exp.estimatedTime}</p>
+              </a>
+            </li>
+          ))}
+        </ol>
+      </section>
+    ))}
+  </section>
+
+  <section class="tab-panel" id="tab-graph" role="tabpanel">
+    <div class="graph-legend" aria-label="节点状态图例">
+      <span class="legend-item"><span class="legend-swatch legend-done"></span>已做过</span>
+      <span class="legend-item"><span class="legend-swatch legend-planned"></span>计划做</span>
+      <span class="legend-item"><span class="legend-swatch legend-difficulty"></span>遇到困难</span>
+      <span class="legend-item"><span class="legend-swatch legend-unmarked"></span>未标记</span>
+    </div>
+    <div class="graph-viewport" id="graph-viewport">
+      <div class="graph-content" id="graph-content">
+        <div class="mermaid">{mermaidDefinition}</div>
+      </div>
+      <div class="graph-controls">
+        <button type="button" class="graph-ctrl" id="graph-zoom-in" title="放大" aria-label="放大">＋</button>
+        <button type="button" class="graph-ctrl" id="graph-zoom-out" title="缩小" aria-label="缩小">－</button>
+        <button type="button" class="graph-ctrl" id="graph-reset" title="重置视图" aria-label="重置视图">↺</button>
+      </div>
+    </div>
+    <p class="graph-note">滚轮缩放 · 拖拽平移 · 双指缩放 · 点击节点进入详情页；右上角按钮可放大 / 缩小 / 重置。</p>
+  </section>
+
+  <script>
+    // Tab 切换（纯客户端）
+    const tabs = document.querySelectorAll<HTMLButtonElement>('.tab-btn');
+    const panels = document.querySelectorAll<HTMLElement>('.tab-panel');
+    let graphRendered = false;
+    let rendering = false;
+    let panZoom: any = null;
+    let pointerMoved = false;
+    let downX = 0;
+    let downY = 0;
+
+    // 懒加载 mermaid + panzoom：只有首次点击「实验依赖图」时才动态引入，避免首屏下载 1MB+ 依赖
+    async function renderGraph() {
+      if (graphRendered || rendering) return;
+      rendering = true;
+      try {
+        const [mermaidMod, panzoomMod] = await Promise.all([
+          import('mermaid'),
+          import('panzoom'),
+        ]);
+        const mermaid = mermaidMod.default;
+        const createPanZoom = panzoomMod.default;
+        mermaid.initialize({
+          startOnLoad: false,
+          theme: 'dark',
+          flowchart: { useMaxWidth: false },
+          themeVariables: {
+            lineColor: '#00ffff',
+            arrowheadColor: '#00ffff',
+            mainBkg: '#1E293B',
+            nodeBorder: 'rgba(147, 197, 253, 0.35)',
+            nodeTextColor: '#E2E8F0',
+            primaryColor: '#1E293B',
+            primaryBorderColor: 'rgba(147, 197, 253, 0.35)',
+            primaryTextColor: '#E2E8F0',
+          },
+        });
+        await mermaid.run({ querySelector: '.mermaid' });
+        graphRendered = true;
+        initPanZoom(createPanZoom);
+        attachNodeLinks();
+        applyStatusClasses();
+      } catch (err) {
+        console.error('依赖图渲染失败:', err);
+      } finally {
+        rendering = false;
+      }
+    }
+
+    // 初始化图表拖拽 / 缩放：滚轮缩放、左键拖拽、触屏双指缩放 + 单指拖动
+    function initPanZoom(createPanZoom: any) {
+      const viewport = document.getElementById('graph-viewport');
+      const content = document.getElementById('graph-content');
+      const zoomInBtn = document.getElementById('graph-zoom-in') as HTMLButtonElement | null;
+      const zoomOutBtn = document.getElementById('graph-zoom-out') as HTMLButtonElement | null;
+      const resetBtn = document.getElementById('graph-reset') as HTMLButtonElement | null;
+      if (!viewport || !content) return;
+
+      const minZoom = 0.1;
+      const maxZoom = 6;
+
+      panZoom = createPanZoom(content, {
+        bounds: true,
+        boundsPadding: 0.05,
+        minZoom,
+        maxZoom,
+        zoomDoubleClickSpeed: 1,
+      });
+
+      // 适配视口并居中（同时作为「重置」）
+      const fit = () => {
+        const vp = viewport.getBoundingClientRect();
+        const cw = content.clientWidth || 1;
+        const ch = content.clientHeight || 1;
+        const s = Math.max(minZoom, Math.min(maxZoom, Math.min(vp.width / cw, vp.height / ch) * 0.92));
+        const x = (vp.width - cw * s) / 2;
+        const y = (vp.height - ch * s) / 2;
+        panZoom.zoomAbs(0, 0, s);
+        panZoom.moveTo(x, y);
+      };
+
+      const zoomBy = (factor: number) => {
+        const vp = viewport.getBoundingClientRect();
+        panZoom.zoomTo(vp.width / 2, vp.height / 2, factor);
+      };
+
+      zoomInBtn?.addEventListener('click', () => zoomBy(1.3));
+      zoomOutBtn?.addEventListener('click', () => zoomBy(1 / 1.3));
+      resetBtn?.addEventListener('click', fit);
+
+      fit();
+
+      // 点击 vs 拖拽守卫：按下时记录位置，移动超过 5px 视为拖拽（不触发跳转）
+      viewport.addEventListener('pointerdown', (e) => {
+        downX = e.clientX;
+        downY = e.clientY;
+        pointerMoved = false;
+      });
+      viewport.addEventListener('pointermove', (e) => {
+        if (!pointerMoved && Math.hypot(e.clientX - downX, e.clientY - downY) > 5) {
+          pointerMoved = true;
+        }
+      });
+    }
+
+    // 给依赖图节点绑定跳转：点击节点进入对应实验详情页
+    function attachNodeLinks() {
+      const content = document.getElementById('graph-content');
+      const svg = content?.querySelector('svg');
+      if (!svg) return;
+      svg.querySelectorAll('g.node').forEach((el) => {
+        // mermaid 渲染出的节点 <g> 不携带 data-id（仅子图/带标题节点才有），
+        // 节点 id 固定为 `{diagramId}-flowchart-{nodeId}-{index}`（已用 jsdom 实测确认），
+        // 其中 nodeId 即 slug 把 - 换成 _（nodeId 不含连字符），末尾是序号。
+        // 故取倒数第二个 - 段即 nodeId。
+        const parts = (el.id ?? '').split('-');
+        const nodeId = parts.length >= 2 ? parts[parts.length - 2] : '';
+        if (!nodeId) return;
+        const slug = nodeId.replace(/_/g, '-');
+        el.addEventListener('pointerup', (e) => {
+          if (e.button !== 0) return;
+          if (pointerMoved) return;
+          window.location.href = `/experiments/${slug}/`;
+        });
+      });
+    }
+
+    // 科研技能树：读取 localStorage 学习状态，给依赖图节点上色
+    function applyStatusClasses() {
+      const content = document.getElementById('graph-content');
+      const svg = content?.querySelector('svg');
+      if (!svg) return;
+      let statuses: Record<string, string> = {};
+      try {
+        statuses = JSON.parse(localStorage.getItem('exp-statuses') || '{}');
+      } catch {
+        statuses = {};
+      }
+      svg.querySelectorAll('g.node').forEach((el) => {
+        const parts = (el.id ?? '').split('-');
+        const nodeId = parts.length >= 2 ? parts[parts.length - 2] : '';
+        if (!nodeId) return;
+        const slug = nodeId.replace(/_/g, '-');
+        const status = statuses[slug] || 'unmarked';
+        const cls =
+          status === 'done' ? 'status-done'
+            : status === 'planned' ? 'status-planned'
+            : status === 'difficulty' ? 'status-difficulty'
+            : 'status-unmarked';
+        el.classList.add(cls);
+      });
+    }
+
+    tabs.forEach((tab) => {
+      tab.addEventListener('click', () => {
+        const target = tab.dataset.tab;
+        tabs.forEach((t) => {
+          const active = t === tab;
+          t.classList.toggle('active', active);
+          t.setAttribute('aria-selected', String(active));
+        });
+        panels.forEach((p) => {
+          p.classList.toggle('active', p.id === 'tab-' + target);
+        });
+
+        // 首次切到依赖图再渲染，保证容器可见以便 mermaid 正确测量尺寸
+        if (target === 'graph') {
+          renderGraph();
+        }
+      });
+    });
+  </script>
+</Layout>

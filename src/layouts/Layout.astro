@@ -1,0 +1,63 @@
+---
+import '../styles/global.css';
+
+interface Props {
+  title: string;
+  description?: string;
+}
+
+const { title, description } = Astro.props;
+const metaDescription =
+  description ??
+  '面向生物制药学生的实验流程导航：按方向与难度筛选实验，查看步骤、试剂、仪器、安全提示、结果分析与学习路径。';
+---
+
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="generator" content={Astro.generator} />
+    <title>{title}</title>
+    <meta name="description" content={metaDescription} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+
+    <!-- Open Graph：微信 / QQ / 社交平台分享时显示的标题与描述 -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="生物制药实验流程导航" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={metaDescription} />
+    <meta property="og:locale" content="zh_CN" />
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={metaDescription} />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container header-inner">
+        <a href="/" class="brand">
+          <span class="brand-logo">🧬</span>
+          <span class="brand-name">生物制药实验流程导航</span>
+        </a>
+        <nav class="site-nav">
+          <a href="/">首页</a>
+          <a href="/learning-path/">学习路径</a>
+          <a href="/tools/">工具箱</a>
+          <a href="/progress/">我的进度</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="container">
+      <slot />
+    </main>
+
+    <footer class="site-footer">
+      <div class="container">
+        <p>生物制药实验流程导航 · 纯静态站点</p>
+      </div>
+    </footer>
+  </body>
+</html>

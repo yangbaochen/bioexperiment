@@ -1,0 +1,166 @@
+{
+  "slug": "cell-recovery",
+  "name": "细胞复苏",
+  "direction": "细胞",
+  "difficulty": "入门",
+  "tags": [
+    "细胞培养",
+    "无菌操作",
+    "复苏"
+  ],
+  "estimatedTime": "约 1 小时",
+  "purpose": "将冻存的细胞快速解冻并接种培养，恢复细胞活力与增殖能力，用于后续实验。",
+  "principle": "冻存细胞需在 37℃ 水浴中快速解冻（快融慢冻原则），减少复苏过程中冰晶再结晶对细胞的损伤；解冻后立即稀释并离心换液，去除毒性冻存保护剂。",
+  "steps": [
+    {
+      "title": "预热",
+      "description": "预热培养基至 37℃，超净台消毒通风。"
+    },
+    {
+      "title": "快速解冻",
+      "description": "从液氮/-80℃ 取出冻存管，37℃ 水浴快速摇动，1–2 min 内解冻。"
+    },
+    {
+      "title": "稀释",
+      "description": "将细胞悬液加入含培养基的离心管中稀释 DMSO。"
+    },
+    {
+      "title": "离心",
+      "description": "低速离心（1000 rpm，5 min），弃上清。"
+    },
+    {
+      "title": "重悬接种",
+      "description": "用新鲜培养基重悬，接种到培养瓶。"
+    },
+    {
+      "title": "培养",
+      "description": "37℃、5% CO₂ 培养箱培养，次日换液观察。"
+    }
+  ],
+  "reagents": [
+    {
+      "name": "DMEM 培养基（含 FBS）"
+    },
+    {
+      "name": "PBS 缓冲液"
+    },
+    {
+      "name": "冻存细胞（冻存管）"
+    }
+  ],
+  "instruments": [
+    "水浴锅",
+    "超净工作台",
+    "台式离心机",
+    "倒置显微镜",
+    "CO₂ 培养箱"
+  ],
+  "safetyTips": [
+    "从液氮取出冻存管时注意防冻伤。",
+    "解冻要快速，避免冰晶损伤细胞。",
+    "冻存管解冻过程中如密封不良，注意防止污染。"
+  ],
+  "expectedResults": "细胞在 24 小时内贴壁，形态正常，存活率高，进入正常增殖。",
+  "resultAnalysis": {
+    "normal": {
+      "example": "24 h 内细胞贴壁、形态正常、存活率高，增殖正常，无污染。",
+      "interpretation": "说明解冻及时、DMSO 稀释离心到位、培养条件正常，细胞复苏成功。"
+    },
+    "abnormal": [
+      {
+        "phenomenon": "细胞不贴壁或大量死亡",
+        "cause": "解冻过慢、DMSO 未及时稀释、冻存时细胞状态差。"
+      },
+      {
+        "phenomenon": "复苏后生长缓慢",
+        "cause": "冻存前细胞密度过低、复苏后血清浓度不当。"
+      },
+      {
+        "phenomenon": "复苏后污染",
+        "cause": "冻存管密封不良、水浴锅水渗入、操作污染。"
+      }
+    ]
+  },
+  "relatedExperiments": [
+    {
+      "slug": "cell-cryopreservation",
+      "name": "细胞冻存"
+    },
+    {
+      "slug": "cell-passage",
+      "name": "细胞传代培养"
+    }
+  ],
+  "prerequisites": [
+    "cell-cryopreservation"
+  ],
+  "checklist": {
+    "reagents": [
+      "DMEM 培养基（含 FBS）",
+      "PBS 缓冲液"
+    ],
+    "consumables": [
+      "离心管",
+      "培养瓶",
+      "移液器吸头",
+      "一次性手套"
+    ],
+    "equipment": [
+      "水浴锅（37℃）",
+      "超净工作台",
+      "台式离心机",
+      "CO₂ 培养箱"
+    ],
+    "safety": [
+      "液氮防冻伤",
+      "快速解冻",
+      "无菌操作"
+    ]
+  },
+  "troubleshooting": [
+    {
+      "phenomenon": "细胞不贴壁或大量死亡",
+      "causes": [
+        "解冻过慢",
+        "DMSO 未及时稀释",
+        "冻存时细胞状态差"
+      ],
+      "solutions": [
+        "37℃ 快速解冻",
+        "及时稀释并离心换液",
+        "冻存前用对数期细胞"
+      ]
+    },
+    {
+      "phenomenon": "复苏后生长缓慢",
+      "causes": [
+        "冻存密度过低",
+        "血清浓度不当"
+      ],
+      "solutions": [
+        "提高冻存密度",
+        "使用合适血清浓度"
+      ]
+    },
+    {
+      "phenomenon": "复苏后污染",
+      "causes": [
+        "冻存管密封不良",
+        "水浴锅水渗入",
+        "操作污染"
+      ],
+      "solutions": [
+        "检查管盖",
+        "解冻时保护管口",
+        "规范无菌操作"
+      ]
+    }
+  ],
+  "search_keywords": [
+    "cell recovery",
+    "cell thawing",
+    "thawing",
+    "fusu",
+    "fs"
+  ]
+}

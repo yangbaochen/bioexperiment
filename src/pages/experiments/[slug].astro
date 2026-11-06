@@ -1,0 +1,353 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import {
+  getAllExperiments,
+  getExperimentBySlug,
+  directionBadgeClass,
+  difficultyBadgeClass,
+} from '../../lib/experiments';
+import type { Experiment } from '../../lib/types';
+
+export async function getStaticPaths() {
+  const experiments = getAllExperiments();
+  return experiments.map((experiment) => ({
+    params: { slug: experiment.slug },
+    props: { experiment },
+  }));
+}
+
+interface Props {
+  experiment: Experiment;
+}
+
+const { experiment } = Astro.props;
+
+// 前置实验（slug → 完整实验对象，供「前置知识/技能」模块渲染）
+const prerequisites = experiment.prerequisites
+  .map((slug) => getExperimentBySlug(slug))
+  .filter((e): e is Experiment => Boolean(e));
+---
+
+<Layout title={`${experiment.name} · 生物制药实验流程导航`} description={experiment.purpose}>
+  <nav class="breadcrumb">
+    <a href="/">首页</a>
+    <span> › </span>
+    <span>{experiment.name}</span>
+  </nav>
+
+  <article class="experiment-detail">
+    <header class="detail-header">
+      <div class="card-badges">
+        <span class={`badge ${directionBadgeClass[experiment.direction]}`}>
+          {experiment.direction}
+        </span>
+        <span class={`badge ${difficultyBadgeClass[experiment.difficulty]}`}>
+          {experiment.difficulty}
+        </span>
+      </div>
+      <h1>{experiment.name}</h1>
+      <p class="detail-meta">预计耗时：{experiment.estimatedTime}</p>
+    </header>
+
+    <section class="status-widget" data-slug={experiment.slug}>
+      <span class="status-widget-label">📌 学习状态</span>
+      <div class="status-group" role="group" aria-label="标记学习状态">
+        <button type="button" class="status-btn" data-status="planned">📝 计划做</button>
+        <button type="button" class="status-btn" data-status="done">✅ 已做过</button>
+        <button type="button" class="status-btn" data-status="difficulty">⚠️ 遇到困难</button>
+        <button type="button" class="status-btn status-btn--clear" data-status="">↺ 未标记</button>
+      </div>
+    </section>
+
+    <section class="prerequisites">
+      <h2>前置知识 / 技能</h2>
+      {prerequisites.length > 0 ? (
+        <ul class="prereq-list">
+          {prerequisites.map((prereq) => (
+            <li>
+              <a href={`/experiments/${prereq.slug}/`}>{prereq.name}</a>
+            </li>
+          ))}
+        </ul>
+      ) : (
+        <p class="prereq-empty">无前置要求，可直接开始。</p>
+      )}
+    </section>
+
+    <section>
+      <h2>实验目的</h2>
+      <p>{experiment.purpose}</p>
+    </section>
+
+    <section>
+      <h2>实验原理</h2>
+      <p>{experiment.principle}</p>
+    </section>
+
+    <section>
+      <h2>实验步骤</h2>
+      <ol class="steps">
+        {experiment.steps.map((step, i) => (
+          <li>
+            <div class="step-title">
+              <span class="step-index">{i + 1}</span>
+              {step.title}
+            </div>
+            <p class="step-desc">{step.description}</p>
+            {step.note && <p class="step-note">⚠ {step.note}</p>}
+          </li>
+        ))}
+      </ol>
+    </section>
+
+    <section>
+      <h2>所需试剂</h2>
+      <ul>
+        {experiment.reagents.map((reagent) => (
+          <li>
+            {reagent.name}
+            {reagent.concentration ? `（${reagent.concentration}）` : ''}
+          </li>
+        ))}
+      </ul>
+    </section>
+
+    <section>
+      <h2>所需仪器</h2>
+      <ul>
+        {experiment.instruments.map((item) => (
+          <li>{item}</li>
+        ))}
+      </ul>
+    </section>
+
+    <section>
+      <h2>安全提示</h2>
+      <ul class="safety-list">
+        {experiment.safetyTips.map((tip) => (
+          <li>⚠ {tip}</li>
+        ))}
+      </ul>
+    </section>
+
+    <section>
+      <h2>预期结果</h2>
+      <p>{experiment.expectedResults}</p>
+    </section>
+
+    {
+      experiment.resultAnalysis && (
+        <section class="result-analysis">
+          <h2>结果分析</h2>
+
+          <div class="ra-normal">
+            <h3>✅ 正常结果</h3>
+            <p class="ra-example">{experiment.resultAnalysis.normal.example}</p>
+            <p class="ra-interpretation">
+              <strong>解读</strong>：{experiment.resultAnalysis.normal.interpretation}
+            </p>
+          </div>
+
+          <div class="ra-abnormal">
+            <h3>⚠️ 异常结果</h3>
+            <ul class="ra-list">
+              {experiment.resultAnalysis.abnormal.map((item, i) => (
+                <li>
+                  <div class="ra-abnormal-head">
+                    <span class="ra-index">{i + 1}</span>
+                    <span class="ra-phenomenon">{item.phenomenon}</span>
+                  </div>
+                  <p class="ra-cause">
+                    <strong>原因</strong>：{item.cause}
+                  </p>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </section>
+      )
+    }
+
+    {
+      experiment.relatedExperiments.length > 0 && (
+        <section>
+          <h2>关联实验</h2>
+          <ul>
+            {experiment.relatedExperiments.map((rel) => (
+              <li>
+                <a href={`/experiments/${rel.slug}/`}>{rel.name}</a>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )
+    }
+    {
+      experiment.checklist && (
+        <section class="checklist" id="checklist" data-slug={experiment.slug}>
+          <div class="checklist-header">
+            <h2>实验前检查清单</h2>
+            <button type="button" class="print-btn" onclick="window.print()">
+              🖨 导出 / 打印清单
+            </button>
+          </div>
+          <p class="checklist-hint">勾选已准备好的项目，进度保存在本机浏览器，刷新页面不丢失。</p>
+
+          <div class="checklist-group">
+            <h3>🧪 试剂</h3>
+            {experiment.checklist.reagents.map((item, i) => (
+              <label class="check-item">
+                <input type="checkbox" data-check-id={`reagents-${i}`} />
+                <span>{item}</span>
+              </label>
+            ))}
+          </div>
+
+          <div class="checklist-group">
+            <h3>📦 耗材</h3>
+            {experiment.checklist.consumables.map((item, i) => (
+              <label class="check-item">
+                <input type="checkbox" data-check-id={`consumables-${i}`} />
+                <span>{item}</span>
+              </label>
+            ))}
+          </div>
+
+          <div class="checklist-group">
+            <h3>🔬 仪器</h3>
+            {experiment.checklist.equipment.map((item, i) => (
+              <label class="check-item">
+                <input type="checkbox" data-check-id={`equipment-${i}`} />
+                <span>{item}</span>
+              </label>
+            ))}
+          </div>
+
+          <div class="checklist-group">
+            <h3>🛡 安全提示</h3>
+            {experiment.checklist.safety.map((item, i) => (
+              <label class="check-item">
+                <input type="checkbox" data-check-id={`safety-${i}`} />
+                <span>{item}</span>
+              </label>
+            ))}
+          </div>
+        </section>
+      )
+    }
+
+    {
+      experiment.troubleshooting && experiment.troubleshooting.length > 0 && (
+        <section class="troubleshooting">
+          <h2>常见问题排查（Troubleshooting）</h2>
+          {experiment.troubleshooting.map((item, i) => (
+            <details class="ts-item">
+              <summary>
+                <span class="ts-index">{i + 1}</span>
+                <span class="ts-phenomenon">{item.phenomenon}</span>
+              </summary>
+              <div class="ts-body">
+                <div class="ts-block">
+                  <h4>可能原因</h4>
+                  <ul>
+                    {item.causes.map((cause) => (
+                      <li>{cause}</li>
+                    ))}
+                  </ul>
+                </div>
+                <div class="ts-block">
+                  <h4>解决办法</h4>
+                  <ul>
+                    {item.solutions.map((solution) => (
+                      <li>{solution}</li>
+                    ))}
+                  </ul>
+                </div>
+              </div>
+            </details>
+          ))}
+        </section>
+      )
+    }
+  </article>
+
+  <script>
+    // 实验前检查清单：勾选状态用 localStorage 持久化（刷新不丢失）
+    const checklistEl = document.getElementById('checklist');
+    if (checklistEl) {
+      const slug = checklistEl.dataset.slug || 'unknown';
+      const storageKey = 'exp-checklist:' + slug;
+
+      let checked: Record<string, boolean> = {};
+      try {
+        checked = JSON.parse(localStorage.getItem(storageKey) || '{}');
+      } catch (e) {
+        checked = {};
+      }
+
+      checklistEl
+        .querySelectorAll<HTMLInputElement>('input[type="checkbox"]')
+        .forEach((box) => {
+          const id = box.dataset.checkId;
+          if (!id) return;
+          box.checked = Boolean(checked[id]);
+          box.addEventListener('change', () => {
+            checked[id] = box.checked;
+            try {
+              localStorage.setItem(storageKey, JSON.stringify(checked));
+            } catch (e) {
+              // 隐私模式或存储满时静默忽略
+            }
+          });
+        });
+    }
+
+    // 学习状态：计划做 / 已做过 / 遇到困难，localStorage 持久化（与「我的进度」页共享同一键）
+    const statusWidget = document.querySelector('.status-widget');
+    if (statusWidget) {
+      const expSlug = (statusWidget as HTMLElement).dataset.slug || 'unknown';
+      const STATUS_KEY = 'exp-statuses';
+
+      const readStatuses = (): Record<string, string> => {
+        try {
+          return JSON.parse(localStorage.getItem(STATUS_KEY) || '{}');
+        } catch (e) {
+          return {};
+        }
+      };
+      const writeStatuses = (all: Record<string, string>) => {
+        try {
+          localStorage.setItem(STATUS_KEY, JSON.stringify(all));
+        } catch (e) {
+          // 隐私模式或存储满时静默忽略
+        }
+      };
+
+      const statusButtons =
+        statusWidget.querySelectorAll<HTMLButtonElement>('.status-btn');
+      const refreshStatus = () => {
+        const all = readStatuses();
+        const current = all[expSlug] || '';
+        statusButtons.forEach((btn) => {
+          btn.classList.toggle('is-active', btn.dataset.status === current);
+        });
+      };
+
+      statusButtons.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const status = btn.dataset.status || '';
+          const all = readStatuses();
+          if (status) {
+            all[expSlug] = status;
+          } else {
+            delete all[expSlug];
+          }
+          writeStatuses(all);
+          refreshStatus();
+        });
+      });
+
+      refreshStatus();
+    }
+  </script>
+</Layout>

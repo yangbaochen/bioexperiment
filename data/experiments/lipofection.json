@@ -1,0 +1,179 @@
+{
+  "slug": "lipofection",
+  "name": "细胞脂质体转染",
+  "direction": "综合",
+  "difficulty": "中等",
+  "tags": [
+    "转染",
+    "基因编辑",
+    "细胞培养"
+  ],
+  "estimatedTime": "约 2 天（含转染后培养）",
+  "purpose": "用脂质体包裹质粒 DNA 导入真核细胞，使外源基因（如 Cas9/sgRNA）在细胞内表达，是分子到细胞的关键桥梁。",
+  "principle": "阳离子脂质体与带负电的质粒 DNA 形成脂质体-DNA 复合物，通过内吞作用进入细胞；脂质体保护 DNA 免于降解，复合物在胞内释放质粒，外源基因得以转录表达。",
+  "steps": [
+    {
+      "title": "铺板",
+      "description": "转染前一天将细胞接种于培养板，使转染时汇合度约 70–80%。"
+    },
+    {
+      "title": "配制复合物",
+      "description": "分别用无血清培养基稀释质粒 DNA 与脂质体试剂，混合后室温孵育形成复合物。"
+    },
+    {
+      "title": "转染",
+      "description": "将复合物滴加到细胞，37℃ 培养。"
+    },
+    {
+      "title": "换液",
+      "description": "4–6 h 后换含血清完全培养基。"
+    },
+    {
+      "title": "表达检测",
+      "description": "24–48 h 后检测转染效率（荧光或蛋白表达）。"
+    }
+  ],
+  "reagents": [
+    {
+      "name": "质粒 DNA（如 CRISPR/Cas9 载体）"
+    },
+    {
+      "name": "脂质体转染试剂（如 Lipofectamine）"
+    },
+    {
+      "name": "无血清培养基"
+    },
+    {
+      "name": "完全培养基"
+    },
+    {
+      "name": "待转染细胞"
+    }
+  ],
+  "instruments": [
+    "超净工作台",
+    "CO₂ 培养箱",
+    "倒置荧光显微镜",
+    "微量移液器"
+  ],
+  "safetyTips": [
+    "脂质体试剂有刺激性，戴手套操作。",
+    "无血清条件下配制复合物，避免血清干扰。",
+    "质粒 DNA 需无菌、高纯度、去内毒素。"
+  ],
+  "expectedResults": "转染效率达 60–90%（荧光或蛋白表达检测），细胞形态正常、无明显毒性。",
+  "resultAnalysis": {
+    "normal": {
+      "example": "荧光显微镜下转染阳性细胞比例高（60–90%）、形态正常、无明显死细胞。",
+      "interpretation": "说明质粒质量与 DNA:脂质体比例合适、细胞状态好，外源基因成功导入并表达。"
+    },
+    "abnormal": [
+      {
+        "phenomenon": "转染效率低",
+        "cause": "质粒纯度低、DNA:脂质体比例不当、细胞状态差、汇合度过高或过低。"
+      },
+      {
+        "phenomenon": "细胞大量死亡",
+        "cause": "脂质体毒性、复合物过量、无血清时间过长。"
+      },
+      {
+        "phenomenon": "无表达",
+        "cause": "质粒质量问题、载体启动子与细胞不匹配、转染复合物未形成。"
+      }
+    ]
+  },
+  "relatedExperiments": [
+    {
+      "slug": "crispr-sgrna-design",
+      "name": "CRISPR/Cas9 sgRNA 设计与载体构建"
+    },
+    {
+      "slug": "cell-passage",
+      "name": "细胞传代培养"
+    },
+    {
+      "slug": "single-cell-cloning",
+      "name": "单克隆细胞株筛选与扩大培养"
+    }
+  ],
+  "prerequisites": [
+    "crispr-sgrna-design",
+    "cell-passage"
+  ],
+  "checklist": {
+    "reagents": [
+      "质粒 DNA（去内毒素）",
+      "脂质体转染试剂",
+      "无血清培养基",
+      "完全培养基"
+    ],
+    "consumables": [
+      "培养板",
+      "离心管",
+      "移液器吸头",
+      "一次性手套"
+    ],
+    "equipment": [
+      "超净工作台",
+      "CO₂ 培养箱",
+      "倒置荧光显微镜"
+    ],
+    "safety": [
+      "脂质体试剂戴手套",
+      "无血清配制",
+      "质粒去内毒素"
+    ]
+  },
+  "troubleshooting": [
+    {
+      "phenomenon": "转染效率低",
+      "causes": [
+        "质粒纯度低",
+        "DNA:脂质体比例不当",
+        "细胞状态差",
+        "汇合度不当"
+      ],
+      "solutions": [
+        "重新提取高纯度质粒",
+        "优化 DNA:脂质体比例",
+        "用对数期细胞",
+        "调整汇合度至 70–80%"
+      ]
+    },
+    {
+      "phenomenon": "细胞大量死亡",
+      "causes": [
+        "脂质体毒性",
+        "复合物过量",
+        "无血清时间过长"
+      ],
+      "solutions": [
+        "减少脂质体用量",
+        "降低复合物量",
+        "缩短无血清时间"
+      ]
+    },
+    {
+      "phenomenon": "无表达",
+      "causes": [
+        "质粒质量问题",
+        "启动子与细胞不匹配",
+        "复合物未形成"
+      ],
+      "solutions": [
+        "验证质粒质量",
+        "核对载体与细胞",
+        "按说明书配制复合物"
+      ]
+    }
+  ],
+  "search_keywords": [
+    "lipofection",
+    "transfection",
+    "liposome",
+    "zhuanran",
+    "zr",
+    "zhizhiti",
+    "zzt"
+  ]
+}

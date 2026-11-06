@@ -1,0 +1,191 @@
+{
+  "slug": "ni-nta-affinity",
+  "name": "Ni-NTA 亲和层析纯化蛋白",
+  "direction": "蛋白",
+  "difficulty": "进阶",
+  "tags": [
+    "蛋白纯化",
+    "亲和层析"
+  ],
+  "estimatedTime": "约 1 天",
+  "purpose": "利用 His 标签与 Ni-NTA 的特异性结合，从细胞裂解液中亲和纯化带组氨酸标签的重组蛋白，获得高纯度目的蛋白。",
+  "principle": "重组蛋白 N 端或 C 端融合 6×His 标签，组氨酸残基可与 Ni²⁺-NTA 螯合柱特异结合；用含低浓度咪唑的缓冲液洗去杂蛋白后，再用高浓度咪唑竞争洗脱目的蛋白。",
+  "steps": [
+    {
+      "title": "裂解",
+      "description": "重悬诱导后的菌体，超声或裂解液裂解细胞。"
+    },
+    {
+      "title": "澄清",
+      "description": "高速离心，取可溶上清。"
+    },
+    {
+      "title": "平衡",
+      "description": "用结合缓冲液（含低浓度咪唑）平衡 Ni-NTA 柱。"
+    },
+    {
+      "title": "上样",
+      "description": "上清上柱，His 标签蛋白与 Ni²⁺ 结合。"
+    },
+    {
+      "title": "洗涤",
+      "description": "用含 20–50 mM 咪唑缓冲液洗去非特异结合杂蛋白。"
+    },
+    {
+      "title": "洗脱",
+      "description": "用含 250–500 mM 咪唑缓冲液洗脱目的蛋白。"
+    },
+    {
+      "title": "检测",
+      "description": "SDS-PAGE 检测各组分纯度，测定蛋白浓度。"
+    }
+  ],
+  "reagents": [
+    {
+      "name": "结合缓冲液（含低浓度咪唑）"
+    },
+    {
+      "name": "洗脱缓冲液（高浓度咪唑）"
+    },
+    {
+      "name": "Ni-NTA 填料"
+    },
+    {
+      "name": "裂解缓冲液"
+    },
+    {
+      "name": "蛋白酶抑制剂"
+    }
+  ],
+  "instruments": [
+    "层析柱",
+    "超声破碎仪",
+    "高速离心机",
+    "微量移液器",
+    "SDS-PAGE 装置",
+    "NanoDrop 分光光度计"
+  ],
+  "safetyTips": [
+    "超声破碎时注意噪音防护与样品降温。",
+    "咪唑缓冲液有刺激性，戴手套操作。",
+    "蛋白样品低温操作，防止降解。"
+  ],
+  "expectedResults": "洗脱组分中目的蛋白纯度 >90%，SDS-PAGE 显示单一条带，产量满足后续实验。",
+  "resultAnalysis": {
+    "normal": {
+      "example": "洗脱组分 SDS-PAGE 显示目的蛋白单一条带，纯度 >90%，杂蛋白少；蛋白浓度与产量满足后续实验需求。",
+      "interpretation": "说明 His 标签结合正常、洗涤与洗脱条件合适，获得高纯度重组蛋白，可用于功能研究或结构解析。"
+    },
+    "abnormal": [
+      {
+        "phenomenon": "目的蛋白不结合柱（穿透液中有目的蛋白）",
+        "cause": "His 标签未暴露或降解、柱上 Ni²⁺ 脱落、结合缓冲液咪唑浓度过高。"
+      },
+      {
+        "phenomenon": "洗脱蛋白纯度低（含杂蛋白）",
+        "cause": "洗涤不充分、咪唑浓度梯度不合理。"
+      },
+      {
+        "phenomenon": "目的蛋白沉淀",
+        "cause": "缓冲液 pH 或盐浓度不当、蛋白不稳定。"
+      },
+      {
+        "phenomenon": "洗脱无蛋白",
+        "cause": "表达量低、His 标签未表达、柱未平衡。"
+      }
+    ]
+  },
+  "relatedExperiments": [
+    {
+      "slug": "iptg-induction",
+      "name": "IPTG 诱导蛋白表达"
+    },
+    {
+      "slug": "bca-assay",
+      "name": "BCA 蛋白浓度测定"
+    },
+    {
+      "slug": "sds-page",
+      "name": "SDS-PAGE 蛋白电泳"
+    }
+  ],
+  "prerequisites": [
+    "iptg-induction"
+  ],
+  "checklist": {
+    "reagents": [
+      "结合缓冲液",
+      "洗脱缓冲液",
+      "Ni-NTA 填料",
+      "裂解缓冲液",
+      "蛋白酶抑制剂"
+    ],
+    "consumables": [
+      "层析柱",
+      "离心管",
+      "移液器吸头",
+      "一次性手套"
+    ],
+    "equipment": [
+      "超声破碎仪",
+      "高速离心机",
+      "SDS-PAGE 装置",
+      "NanoDrop 分光光度计"
+    ],
+    "safety": [
+      "超声噪音防护",
+      "咪唑戴手套",
+      "低温操作"
+    ]
+  },
+  "troubleshooting": [
+    {
+      "phenomenon": "目的蛋白不结合柱",
+      "causes": [
+        "His 标签未暴露或降解",
+        "柱上 Ni²⁺ 脱落",
+        "结合缓冲液咪唑浓度过高"
+      ],
+      "solutions": [
+        "改用变性条件纯化或换标签",
+        "重新挂镍再生柱",
+        "降低结合液咪唑浓度"
+      ]
+    },
+    {
+      "phenomenon": "洗脱蛋白纯度低",
+      "causes": [
+        "洗涤不充分",
+        "咪唑浓度梯度不合理"
+      ],
+      "solutions": [
+        "增加洗涤体积",
+        "用梯度咪唑洗脱分离杂蛋白"
+      ]
+    },
+    {
+      "phenomenon": "洗脱无蛋白",
+      "causes": [
+        "表达量低",
+        "His 标签未表达",
+        "柱未平衡"
+      ],
+      "solutions": [
+        "优化诱导条件",
+        "验证表达载体",
+        "重新平衡柱子"
+      ]
+    }
+  ],
+  "search_keywords": [
+    "ni-nta",
+    "ni nta",
+    "his tag",
+    "his-tag",
+    "affinity chromatography",
+    "qinhe cengxi",
+    "qhcx",
+    "danbai chunhua",
+    "dbch"
+  ]
+}
