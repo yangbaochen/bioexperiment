@@ -193,6 +193,12 @@ a:hover {
   text-align: center;
 }
 
+.footer-note {
+  margin-top: 6px;
+  font-size: 0.8rem;
+  opacity: 0.8;
+}
+
 /* ============ 首页 Hero ============ */
 .hero {
   padding: 40px 0 8px;
