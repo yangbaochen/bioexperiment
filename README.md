@@ -34,3 +34,10 @@ npm run preview    # 本地预览构建产物
 ## 技术栈
 
 Astro · TypeScript · Fuse.js（搜索）· Mermaid（依赖图）· Panzoom（拖拽缩放）
+
+## 版权与许可
+
+© 2026 杨宝琛，保留所有权利。
+
+- **代码**（`src/`、`astro.config.mjs` 及构建脚本）：[MIT License](LICENSE)，允许学习借鉴与二次开发，但须保留本版权声明。
+- **实验内容与数据**（`data/experiments/` 中的步骤、试剂配方、原理说明等文字内容）：[CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/)（署名-非商业使用 4.0 国际），转载或引用须注明来源与作者，且不得用于商业用途。

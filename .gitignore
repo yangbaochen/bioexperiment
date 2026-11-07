@@ -20,3 +20,9 @@ pnpm-debug.log*
 
 # macOS
 .DS_Store
+
+# 软著与大创材料（含身份证等敏感信息，禁止提交到代码仓库）
+软著申请/
+.tmp-softzhu/
+dist-v1.0.0.zip
+docs/screenshots/
