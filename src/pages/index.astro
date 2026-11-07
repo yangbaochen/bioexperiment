@@ -36,14 +36,25 @@ const allTags = [...new Set(experiments.flatMap((e) => e.tags))].sort((a, b) =>
         title="清空搜索"
       >✕</button>
     </div>
-    <div class="filter-row">
+    <div class="filter-row filter-row--tags">
       <span class="filter-label">标签</span>
-      <div class="tag-group">
-        {allTags.map((tag) => (
-          <button class="tag-btn" data-tag={tag}>
-            #{tag}
-          </button>
-        ))}
+      <div class="tag-wrap">
+        <div class="tag-group" id="tag-group">
+          {allTags.map((tag) => (
+            <button class="tag-btn" data-tag={tag}>
+              #{tag}
+            </button>
+          ))}
+        </div>
+        <button
+          type="button"
+          id="tag-toggle"
+          class="tag-toggle"
+          hidden
+          aria-expanded="false"
+        >
+          展开 <span class="tag-toggle-icon">▾</span>
+        </button>
       </div>
     </div>
     <div class="filter-row">
@@ -275,5 +286,31 @@ const allTags = [...new Set(experiments.flatMap((e) => e.tags))].sort((a, b) =>
     });
 
     apply();
+
+    // 标签折叠：默认收起 3 行，点按钮展开/收起
+    const tagGroup = document.getElementById('tag-group') as HTMLElement;
+    const tagToggle = document.getElementById('tag-toggle') as HTMLButtonElement;
+    const TAG_GAP = 8; // 与 .tag-group 的 gap 一致
+
+    function setupTagCollapse() {
+      const firstBtn = tagGroup.querySelector<HTMLElement>('.tag-btn');
+      const rowH = (firstBtn?.offsetHeight ?? 29) + TAG_GAP;
+      const threeRowsH = rowH * 3 - TAG_GAP;
+      const fullH = tagGroup.scrollHeight;
+      if (fullH <= threeRowsH + 1) return; // 标签不超过 3 行，无需折叠
+      tagGroup.style.setProperty('--tag-max-h', `${threeRowsH}px`);
+      tagGroup.classList.add('collapsed');
+      tagToggle.hidden = false;
+    }
+
+    tagToggle.addEventListener('click', () => {
+      const collapsed = tagGroup.classList.toggle('collapsed');
+      tagToggle.innerHTML = collapsed
+        ? '展开 <span class="tag-toggle-icon">▾</span>'
+        : '收起 <span class="tag-toggle-icon">▴</span>';
+      tagToggle.setAttribute('aria-expanded', String(!collapsed));
+    });
+
+    requestAnimationFrame(setupTagCollapse);
   </script>
 </Layout>
