@@ -1,0 +1,211 @@
+---
+import Layout from '../layouts/Layout.astro';
+---
+
+<Layout
+  title="留言管理 · 生物制药实验流程导航"
+  description="反馈留言查看（仅管理员）"
+>
+  <section class="admin-page">
+    <h1>留言管理</h1>
+    <p class="lead">输入管理密码查看收到的反馈。</p>
+
+    <div class="admin-gate" id="admin-gate">
+      <label for="admin-pw">管理密码</label>
+      <input id="admin-pw" type="password" placeholder="请输入密码" autocomplete="current-password" />
+      <button id="admin-enter" type="button">查看留言</button>
+      <p class="gate-status" id="gate-status" role="status"></p>
+    </div>
+
+    <div class="admin-list" id="admin-list" hidden>
+      <div class="admin-toolbar">
+        <span id="admin-count"></span>
+        <button id="admin-refresh" type="button">刷新</button>
+        <button id="admin-logout" type="button">退出</button>
+      </div>
+      <ul id="feedback-list"></ul>
+    </div>
+  </section>
+</Layout>
+
+<script>
+  const PW_KEY = 'fb_admin_pw';
+  let pw = sessionStorage.getItem(PW_KEY) || '';
+
+  const gateEl = document.getElementById('admin-gate') as HTMLElement;
+  const listEl = document.getElementById('admin-list') as HTMLElement;
+  const countEl = document.getElementById('admin-count') as HTMLElement;
+  const statusEl = document.getElementById('gate-status') as HTMLElement;
+  const ul = document.getElementById('feedback-list') as HTMLUListElement;
+  const pwInput = document.getElementById('admin-pw') as HTMLInputElement;
+
+  async function load(): Promise<boolean> {
+    if (!pw) return false;
+    try {
+      const res = await fetch('/api/feedback?pw=' + encodeURIComponent(pw));
+      const data = await res.json();
+      if (!data.ok) return false;
+      render(data.list || []);
+      return true;
+    } catch {
+      return false;
+    }
+  }
+
+  function render(list: Array<{ created_at?: string; content?: string; contact?: string; page?: string }>) {
+    gateEl.hidden = true;
+    listEl.hidden = false;
+    countEl.textContent = '共 ' + list.length + ' 条留言';
+    ul.innerHTML = '';
+    if (list.length === 0) {
+      ul.innerHTML = '<li class="fb-empty">还没有收到任何留言</li>';
+      return;
+    }
+    for (const item of list) {
+      const li = document.createElement('li');
+      li.className = 'fb-item';
+
+      const time = document.createElement('time');
+      time.textContent = item.created_at || '';
+
+      const content = document.createElement('p');
+      content.className = 'fb-item-content';
+      content.textContent = item.content || '';
+
+      const meta = document.createElement('p');
+      meta.className = 'fb-item-meta';
+      const parts = [];
+      if (item.contact) parts.push('联系：' + item.contact);
+      if (item.page) parts.push('页面：' + item.page);
+      meta.textContent = parts.join('　');
+
+      li.append(time, content, meta);
+      ul.appendChild(li);
+    }
+  }
+
+  document.getElementById('admin-enter')!.addEventListener('click', async () => {
+    pw = pwInput.value.trim();
+    if (!pw) {
+      statusEl.textContent = '请输入密码';
+      return;
+    }
+    const ok = await load();
+    if (ok) {
+      sessionStorage.setItem(PW_KEY, pw);
+      statusEl.textContent = '';
+    } else {
+      statusEl.textContent = '密码错误或无权限';
+    }
+  });
+
+  pwInput.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter') document.getElementById('admin-enter')!.click();
+  });
+
+  document.getElementById('admin-refresh')!.addEventListener('click', () => {
+    load();
+  });
+
+  document.getElementById('admin-logout')!.addEventListener('click', () => {
+    sessionStorage.removeItem(PW_KEY);
+    pw = '';
+    location.reload();
+  });
+
+  if (pw) load();
+</script>
+
+<style>
+  .admin-page {
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 24px 0 48px;
+  }
+  .admin-page h1 {
+    font-size: 1.8rem;
+    margin: 0 0 8px;
+  }
+  .lead {
+    color: #667;
+    margin: 0 0 24px;
+  }
+  .admin-gate {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    max-width: 360px;
+  }
+  .admin-gate label {
+    font-weight: 600;
+  }
+  .admin-gate input {
+    padding: 10px 12px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    font: inherit;
+  }
+  .admin-gate button,
+  .admin-toolbar button {
+    padding: 8px 16px;
+    border: 1px solid #2563eb;
+    border-radius: 8px;
+    background: #2563eb;
+    color: #fff;
+    cursor: pointer;
+    font-size: 0.9rem;
+  }
+  .admin-toolbar {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 16px;
+  }
+  .admin-toolbar span {
+    flex: 1;
+    color: #555;
+  }
+  .admin-toolbar button {
+    background: #fff;
+    color: #2563eb;
+  }
+  .gate-status {
+    min-height: 1.4em;
+    color: #dc2626;
+  }
+  #feedback-list {
+    list-style: none;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .fb-item {
+    border: 1px solid #e5e7eb;
+    border-radius: 10px;
+    padding: 14px 16px;
+  }
+  .fb-item time {
+    display: block;
+    color: #999;
+    font-size: 0.8rem;
+    margin-bottom: 6px;
+  }
+  .fb-item-content {
+    margin: 0 0 6px;
+    white-space: pre-wrap;
+    word-break: break-word;
+  }
+  .fb-item-meta {
+    margin: 0;
+    color: #777;
+    font-size: 0.85rem;
+  }
+  .fb-empty {
+    color: #999;
+    text-align: center;
+    padding: 24px;
+    border: 1px dashed #ddd;
+    border-radius: 10px;
+  }
+</style>

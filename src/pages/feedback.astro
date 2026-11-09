@@ -1,0 +1,165 @@
+---
+import Layout from '../layouts/Layout.astro';
+---
+
+<Layout
+  title="意见反馈 · 生物制药实验流程导航"
+  description="使用中遇到问题或有改进建议？欢迎留言，帮助我们把实验导航做得更好。"
+>
+  <section class="feedback-page">
+    <h1>意见反馈</h1>
+    <p class="lead">使用中遇到问题、发现错误，或有改进建议？欢迎留言，我会尽快查看并改进。</p>
+
+    <form id="feedback-form" novalidate>
+      <label for="fb-content">你的留言 <span class="req">*</span></label>
+      <textarea
+        id="fb-content"
+        name="content"
+        rows="6"
+        maxlength="2000"
+        placeholder="例如：PCR 的退火温度建议补充说明；或某一步骤的试剂浓度有误…"
+        required
+      ></textarea>
+      <div class="fb-counter"><span id="fb-count">0</span> / 2000</div>
+
+      <label for="fb-contact">联系方式（选填）</label>
+      <input
+        id="fb-contact"
+        name="contact"
+        type="text"
+        maxlength="100"
+        placeholder="QQ / 微信 / 邮箱，方便我回复你"
+      />
+
+      <button type="submit" id="fb-submit">提交反馈</button>
+      <p class="fb-status" id="fb-status" role="status" aria-live="polite"></p>
+    </form>
+  </section>
+</Layout>
+
+<script>
+  const form = document.getElementById('feedback-form') as HTMLFormElement;
+  const statusEl = document.getElementById('fb-status') as HTMLElement;
+  const countEl = document.getElementById('fb-count') as HTMLElement;
+  const contentEl = document.getElementById('fb-content') as HTMLTextAreaElement;
+  const contactEl = document.getElementById('fb-contact') as HTMLInputElement;
+  const submitBtn = document.getElementById('fb-submit') as HTMLButtonElement;
+
+  contentEl.addEventListener('input', () => {
+    countEl.textContent = String(contentEl.value.length);
+  });
+
+  form.addEventListener('submit', async (event) => {
+    event.preventDefault();
+    const content = contentEl.value.trim();
+    if (!content) {
+      statusEl.textContent = '请先填写留言内容';
+      statusEl.className = 'fb-status error';
+      return;
+    }
+
+    submitBtn.disabled = true;
+    statusEl.textContent = '提交中…';
+    statusEl.className = 'fb-status';
+
+    try {
+      const res = await fetch('/api/feedback', {
+        method: 'POST',
+        headers: { 'content-type': 'application/json' },
+        body: JSON.stringify({
+          content,
+          contact: contactEl.value.trim(),
+          page: location.pathname,
+        }),
+      });
+      const data = await res.json();
+      if (data.ok) {
+        statusEl.textContent = '✅ 感谢反馈！已收到你的留言。';
+        statusEl.className = 'fb-status success';
+        form.reset();
+        countEl.textContent = '0';
+      } else {
+        statusEl.textContent = '❌ ' + (data.error || '提交失败，请稍后再试');
+        statusEl.className = 'fb-status error';
+      }
+    } catch {
+      statusEl.textContent = '❌ 网络错误，请稍后再试';
+      statusEl.className = 'fb-status error';
+    } finally {
+      submitBtn.disabled = false;
+    }
+  });
+</script>
+
+<style>
+  .feedback-page {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 24px 0 48px;
+  }
+  .feedback-page h1 {
+    font-size: 1.8rem;
+    margin: 0 0 8px;
+  }
+  .lead {
+    color: #667;
+    margin: 0 0 24px;
+  }
+  #feedback-form {
+    display: flex;
+    flex-direction: column;
+  }
+  #feedback-form label {
+    font-weight: 600;
+    margin-top: 16px;
+    margin-bottom: 6px;
+  }
+  .req {
+    color: #dc2626;
+  }
+  textarea,
+  input[type='text'] {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    font: inherit;
+    font-size: 0.95rem;
+    box-sizing: border-box;
+  }
+  textarea {
+    resize: vertical;
+    min-height: 130px;
+  }
+  .fb-counter {
+    text-align: right;
+    color: #999;
+    font-size: 0.8rem;
+    margin-top: 4px;
+  }
+  #fb-submit {
+    margin-top: 20px;
+    padding: 10px 28px;
+    border: none;
+    border-radius: 8px;
+    background: #2563eb;
+    color: #fff;
+    font-size: 1rem;
+    cursor: pointer;
+    align-self: flex-start;
+  }
+  #fb-submit:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+  }
+  .fb-status {
+    min-height: 1.5em;
+    margin-top: 12px;
+  }
+  .fb-status.success {
+    color: #16a34a;
+  }
+  .fb-status.error {
+    color: #dc2626;
+  }
+</style>
