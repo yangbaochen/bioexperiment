@@ -58,22 +58,34 @@ const directions = [
       </div>
     </div>
 
-    <div class="overall-card">
-      <div class="ring-wrap">
-        <svg class="ring" viewBox="0 0 120 120" aria-hidden="true">
-          <circle class="ring-bg" cx="60" cy="60" r="52" />
-          <circle class="ring-fill" id="ring-fill" cx="60" cy="60" r="52" />
-        </svg>
-        <div class="ring-center">
-          <span class="ring-percent" id="ring-percent">0%</span>
-          <span class="ring-caption">整体完成度</span>
+    <div class="overview-row">
+      <div class="overall-card">
+        <div class="ring-wrap">
+          <svg class="ring" viewBox="0 0 120 120" aria-hidden="true">
+            <circle class="ring-bg" cx="60" cy="60" r="52" />
+            <circle class="ring-fill" id="ring-fill" cx="60" cy="60" r="52" />
+          </svg>
+          <div class="ring-center">
+            <span class="ring-percent" id="ring-percent">0%</span>
+            <span class="ring-caption">整体完成度</span>
+          </div>
+        </div>
+        <div class="overall-text">
+          <p id="overall-desc">已做过 0 / {total} 个实验</p>
+          <p class="overall-hint">
+            进度 = 已做过数量 ÷ 总实验数。计划做 / 遇到困难不计入完成度。
+          </p>
         </div>
       </div>
-      <div class="overall-text">
-        <p id="overall-desc">已做过 0 / {total} 个实验</p>
-        <p class="overall-hint">
-          进度 = 已做过数量 ÷ 总实验数。计划做 / 遇到困难不计入完成度。
-        </p>
+
+      <div class="due-block">
+        <details class="due-collapsible" open>
+          <summary class="due-summary">
+            <span class="due-summary-title">🔔 待复习清单</span>
+            <span class="due-summary-count" id="due-summary-count">0 个</span>
+          </summary>
+          <div class="due-list" id="due-list"></div>
+        </details>
       </div>
     </div>
 
@@ -106,7 +118,71 @@ const directions = [
     </div>
   </section>
 
+  <section class="mastery-dashboard">
+    <div class="mastery-header">
+      <h2>🧠 掌握度与待复习</h2>
+      <button type="button" class="clear-btn" id="clear-mastery-btn">
+        🗑 清空掌握度
+      </button>
+    </div>
+    <p class="mastery-hint">
+      在各实验详情页完成「自测」后，这里会按遗忘曲线展示掌握度。掌握度会随时间自然下降，跌破 60 分即进入「待复习」。
+    </p>
+
+    <div class="mastery-stats">
+      <div class="stat-card">
+        <div class="stat-value" id="mastery-count">0</div>
+        <div class="stat-label">已自测</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-value stat-difficulty" id="due-count">0</div>
+        <div class="stat-label">待复习</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-value stat-done" id="avg-mastery">—</div>
+        <div class="stat-label">平均掌握度</div>
+      </div>
+    </div>
+
+    <div class="mastery-table-wrap">
+      <table class="mastery-table">
+        <thead>
+          <tr>
+            <th>实验</th>
+            <th>方向</th>
+            <th>掌握度</th>
+            <th>状态</th>
+            <th>下次复习</th>
+          </tr>
+        </thead>
+        <tbody id="mastery-tbody"></tbody>
+      </table>
+    </div>
+  </section>
+
   <script define:vars={{ expMeta, total }}>
+    // 遗忘曲线 / 掌握度算法（与 src/lib/spaced-repetition.ts 保持一致；define:vars 脚本会被 Astro 原样内联、无法打包 import，故内联为纯 JS）
+    const DECAY_TAU = 30;
+    const DUE_THRESHOLD = 60;
+    const DAY_MS = 24 * 60 * 60 * 1000;
+
+    const currentMastery = (rec, now = Date.now()) =>
+      Math.max(0, rec.mastery * Math.exp(-(now - rec.lastReviewAt) / DAY_MS / DECAY_TAU));
+
+    const daysUntilDue = (rec, now = Date.now()) => {
+      const cur = currentMastery(rec, now);
+      if (cur <= DUE_THRESHOLD) return 0;
+      const tDue = -DECAY_TAU * Math.log(DUE_THRESHOLD / rec.mastery);
+      return Math.max(0, tDue - (now - rec.lastReviewAt) / DAY_MS);
+    };
+
+    const masteryLevel = (cur, hasRecord) => {
+      if (!hasRecord) return 'unlearned';
+      if (cur >= 80) return 'mastered';
+      if (cur >= DUE_THRESHOLD) return 'reviewing';
+      return 'due';
+    };
+
     const STATUS_KEY = 'exp-statuses';
 
     const readStatuses = () => {
@@ -201,6 +277,117 @@ const directions = [
     document.getElementById('clear-btn')?.addEventListener('click', () => {
       if (window.confirm('确定要清空所有实验的学习进度吗？此操作不可撤销。')) {
         localStorage.removeItem(STATUS_KEY);
+        location.reload();
+      }
+    });
+
+    // ===== 掌握度 + 待复习（读 exp-mastery，按遗忘曲线衰减） =====
+    const MASTERY_KEY = 'exp-mastery';
+    const escapeHtml = (s) =>
+      s.replace(/[&<>"']/g, (c) =>
+        ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c] ?? c,
+      );
+
+    const readMastery = () => {
+      try {
+        return JSON.parse(localStorage.getItem(MASTERY_KEY) || '{}');
+      } catch {
+        return {};
+      }
+    };
+    const masteryMap = readMastery();
+
+    const LEVEL_TEXT = {
+      mastered: '已掌握',
+      reviewing: '复习中',
+      due: '待复习',
+      unlearned: '未学习',
+    };
+    const LEVEL_CLASS = {
+      mastered: 'm-level-mastered',
+      reviewing: 'm-level-reviewing',
+      due: 'm-level-due',
+      unlearned: 'm-level-unlearned',
+    };
+    const PRIORITY = { due: 0, reviewing: 1, mastered: 2, unlearned: 3 };
+
+    const rows = expMeta.map((exp) => {
+      const rec = masteryMap[exp.slug];
+      const hasRecord = Boolean(rec);
+      const cur = hasRecord ? currentMastery(rec) : 0;
+      const level = masteryLevel(cur, hasRecord);
+      const dueDays = hasRecord ? daysUntilDue(rec) : null;
+      return { ...exp, hasRecord, cur, level, dueDays };
+    });
+
+    rows.sort((a, b) => {
+      if (PRIORITY[a.level] !== PRIORITY[b.level]) return PRIORITY[a.level] - PRIORITY[b.level];
+      if (a.level === 'due') return a.cur - b.cur;
+      return b.cur - a.cur;
+    });
+
+    const tested = rows.filter((r) => r.hasRecord);
+    const dueRows = rows.filter((r) => r.level === 'due');
+    setText('mastery-count', String(tested.length));
+    setText('due-count', String(dueRows.length));
+    setText('due-summary-count', `${dueRows.length} 个`);
+    setText(
+      'avg-mastery',
+      tested.length
+        ? String(Math.round(tested.reduce((s, r) => s + r.cur, 0) / tested.length))
+        : '—',
+    );
+
+    const dueList = document.getElementById('due-list');
+    if (dueList) {
+      if (dueRows.length === 0) {
+        dueList.innerHTML =
+          '<p class="mastery-empty">暂无待复习的实验。完成自测后，系统会按遗忘曲线自动提醒你复习。</p>';
+      } else {
+        dueList.innerHTML = dueRows
+          .map(
+            (r) => `
+              <a class="due-item" href="/experiments/${r.slug}/">
+                <span class="due-name">${escapeHtml(r.name)}</span>
+                <span class="due-meta">${r.direction} · 掌握度 ${Math.round(r.cur)}</span>
+                <span class="due-badge">🔔 现在复习</span>
+              </a>
+            `,
+          )
+          .join('');
+      }
+    }
+
+    const tbody = document.getElementById('mastery-tbody');
+    if (tbody) {
+      tbody.innerHTML = rows
+        .map((r) => {
+          const pct = r.hasRecord ? Math.round(r.cur) : 0;
+          const dueText = r.hasRecord
+            ? r.dueDays <= 0
+              ? '待复习'
+              : `${r.dueDays.toFixed(1)} 天后`
+            : '—';
+          return `
+            <tr>
+              <td><a href="/experiments/${r.slug}/">${escapeHtml(r.name)}</a></td>
+              <td>${r.direction}</td>
+              <td>
+                <div class="m-meter"><div class="m-meter-fill" style="width:${pct}%"></div></div>
+                <span class="m-num">${r.hasRecord ? Math.round(r.cur) : '—'}</span>
+              </td>
+              <td><span class="m-badge ${LEVEL_CLASS[r.level]}">${LEVEL_TEXT[r.level]}</span></td>
+              <td class="m-due">${dueText}</td>
+            </tr>
+          `;
+        })
+        .join('');
+    }
+
+    // 清空掌握度（二次确认）
+    document.getElementById('clear-mastery-btn')?.addEventListener('click', () => {
+      if (window.confirm('确定要清空所有实验的掌握度与自测记录吗？此操作不可撤销。')) {
+        localStorage.removeItem(MASTERY_KEY);
         location.reload();
       }
     });

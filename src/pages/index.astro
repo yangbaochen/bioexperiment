@@ -88,6 +88,7 @@ const allTags = [...new Set(experiments.flatMap((e) => e.tags))].sort((a, b) =>
 
   <script>
     import Fuse from 'fuse.js';
+    import { currentMastery, masteryLevel } from '../lib/spaced-repetition';
 
     const searchInput = document.getElementById('search-input') as HTMLInputElement;
     const clearBtn = document.getElementById('clear-search') as HTMLButtonElement;
@@ -312,5 +313,40 @@ const allTags = [...new Set(experiments.flatMap((e) => e.tags))].sort((a, b) =>
     });
 
     requestAnimationFrame(setupTagCollapse);
+
+    // 掌握度徽章：读 localStorage 的 exp-mastery，为有自测记录的卡片填充徽章（无记录保持隐藏）
+    const MASTERY_KEY = 'exp-mastery';
+    const LEVEL_TEXT = {
+      mastered: '已掌握',
+      reviewing: '复习中',
+      due: '待复习',
+      unlearned: '未学习',
+    };
+    const LEVEL_CLASS = {
+      mastered: 'm-level-mastered',
+      reviewing: 'm-level-reviewing',
+      due: 'm-level-due',
+      unlearned: 'm-level-unlearned',
+    };
+
+    const readMastery = () => {
+      try {
+        return JSON.parse(localStorage.getItem(MASTERY_KEY) || '{}');
+      } catch {
+        return {};
+      }
+    };
+    const masteryMap = readMastery();
+
+    document.querySelectorAll<HTMLElement>('.mastery-badge').forEach((badge) => {
+      const slug = badge.dataset.masterySlug || '';
+      const rec = masteryMap[slug];
+      if (!rec) return; // 无自测记录，保持隐藏
+      const cur = currentMastery(rec);
+      const level = masteryLevel(cur, true);
+      badge.hidden = false;
+      badge.classList.add(LEVEL_CLASS[level]);
+      badge.textContent = `${LEVEL_TEXT[level]} · ${Math.round(cur)}`;
+    });
   </script>
 </Layout>

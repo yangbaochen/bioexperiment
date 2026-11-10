@@ -120,3 +120,34 @@ export interface Experiment {
   /** 常见问题排查（可选，无则详情页不显示该模块） */
   troubleshooting?: TroubleshootingItem[];
 }
+
+// ===== 自测 / 掌握度（间隔重复）相关类型 =====
+// 题库数据统一放在 data/quizzes.json，结构为 { [slug]: QuizQuestion[] }。
+// 掌握度数据存于浏览器 localStorage 键 `exp-mastery`，结构为 { [slug]: MasteryRecord }。
+
+/** 自测题（目前仅单选） */
+export interface QuizQuestion {
+  /** 题目类型（预留扩展，当前只支持 'single' 单选） */
+  type: 'single';
+  /** 题目分类，如 原理 / 步骤 / 结果分析 / 安全 / 目的 / 试剂 */
+  category: string;
+  /** 题干 */
+  question: string;
+  /** 选项（2–6 个） */
+  options: string[];
+  /** 正确答案下标（0-based，对应 options） */
+  answer: number;
+  /** 解析（说明为什么对 / 错） */
+  explanation: string;
+}
+
+/** 单个实验的掌握度记录（localStorage 键 `exp-mastery` 的 value） */
+export interface MasteryRecord {
+  /** 峰值掌握度 0–100（最近一次自测后写入） */
+  mastery: number;
+  /** 最近一次自测时间戳（毫秒） */
+  lastReviewAt: number;
+}
+
+/** 掌握度等级（用于 UI 配色 / 文案） */
+export type MasteryLevel = 'mastered' | 'reviewing' | 'due' | 'unlearned';

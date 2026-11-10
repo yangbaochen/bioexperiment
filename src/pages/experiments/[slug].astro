@@ -6,6 +6,7 @@ import {
   directionBadgeClass,
   difficultyBadgeClass,
 } from '../../lib/experiments';
+import { getQuizBySlug } from '../../lib/quizzes';
 import type { Experiment } from '../../lib/types';
 
 export async function getStaticPaths() {
@@ -26,6 +27,9 @@ const { experiment } = Astro.props;
 const prerequisites = experiment.prerequisites
   .map((slug) => getExperimentBySlug(slug))
   .filter((e): e is Experiment => Boolean(e));
+
+// 本实验自测题（空题库时渲染「暂无自测题」占位）
+const quizQuestions = getQuizBySlug(experiment.slug);
 ---
 
 <Layout title={`${experiment.name} · 生物制药实验流程导航`} description={experiment.purpose}>
@@ -168,107 +172,162 @@ const prerequisites = experiment.prerequisites
       )
     }
 
-    {
-      experiment.relatedExperiments.length > 0 && (
-        <section>
-          <h2>关联实验</h2>
-          <ul>
-            {experiment.relatedExperiments.map((rel) => (
-              <li>
-                <a href={`/experiments/${rel.slug}/`}>{rel.name}</a>
-              </li>
-            ))}
-          </ul>
-        </section>
-      )
-    }
-    {
-      experiment.checklist && (
-        <section class="checklist" id="checklist" data-slug={experiment.slug}>
-          <div class="checklist-header">
-            <h2>实验前检查清单</h2>
-            <button type="button" class="print-btn" onclick="window.print()">
-              🖨 导出 / 打印清单
-            </button>
-          </div>
-          <p class="checklist-hint">勾选已准备好的项目，进度保存在本机浏览器，刷新页面不丢失。</p>
-
-          <div class="checklist-group">
-            <h3>🧪 试剂</h3>
-            {experiment.checklist.reagents.map((item, i) => (
-              <label class="check-item">
-                <input type="checkbox" data-check-id={`reagents-${i}`} />
-                <span>{item}</span>
-              </label>
-            ))}
-          </div>
-
-          <div class="checklist-group">
-            <h3>📦 耗材</h3>
-            {experiment.checklist.consumables.map((item, i) => (
-              <label class="check-item">
-                <input type="checkbox" data-check-id={`consumables-${i}`} />
-                <span>{item}</span>
-              </label>
-            ))}
-          </div>
-
-          <div class="checklist-group">
-            <h3>🔬 仪器</h3>
-            {experiment.checklist.equipment.map((item, i) => (
-              <label class="check-item">
-                <input type="checkbox" data-check-id={`equipment-${i}`} />
-                <span>{item}</span>
-              </label>
-            ))}
-          </div>
-
-          <div class="checklist-group">
-            <h3>🛡 安全提示</h3>
-            {experiment.checklist.safety.map((item, i) => (
-              <label class="check-item">
-                <input type="checkbox" data-check-id={`safety-${i}`} />
-                <span>{item}</span>
-              </label>
-            ))}
-          </div>
-        </section>
-      )
-    }
-
-    {
-      experiment.troubleshooting && experiment.troubleshooting.length > 0 && (
-        <section class="troubleshooting">
-          <h2>常见问题排查（Troubleshooting）</h2>
-          {experiment.troubleshooting.map((item, i) => (
-            <details class="ts-item">
-              <summary>
-                <span class="ts-index">{i + 1}</span>
-                <span class="ts-phenomenon">{item.phenomenon}</span>
-              </summary>
-              <div class="ts-body">
-                <div class="ts-block">
-                  <h4>可能原因</h4>
-                  <ul>
-                    {item.causes.map((cause) => (
-                      <li>{cause}</li>
-                    ))}
-                  </ul>
+    <section class="collapsible-group" aria-label="实验辅助工具">
+      {
+        experiment.checklist && (
+          <details class="tool-panel">
+            <summary class="tool-summary">
+              <span class="tool-icon" aria-hidden="true">✅</span>
+              <span class="tool-title">实验前检查清单</span>
+              <span class="tool-meta">
+                {
+                  experiment.checklist.reagents.length +
+                  experiment.checklist.consumables.length +
+                  experiment.checklist.equipment.length +
+                  experiment.checklist.safety.length
+                } 项
+              </span>
+            </summary>
+            <div class="tool-body">
+              <div class="checklist" id="checklist" data-slug={experiment.slug}>
+                <div class="checklist-header">
+                  <button type="button" class="print-btn" onclick="window.print()">
+                    🖨 导出 / 打印清单
+                  </button>
                 </div>
-                <div class="ts-block">
-                  <h4>解决办法</h4>
-                  <ul>
-                    {item.solutions.map((solution) => (
-                      <li>{solution}</li>
-                    ))}
-                  </ul>
+                <p class="checklist-hint">勾选已准备好的项目，进度保存在本机浏览器，刷新页面不丢失。</p>
+
+                <div class="checklist-group">
+                  <h3>🧪 试剂</h3>
+                  {experiment.checklist.reagents.map((item, i) => (
+                    <label class="check-item">
+                      <input type="checkbox" data-check-id={`reagents-${i}`} />
+                      <span>{item}</span>
+                    </label>
+                  ))}
+                </div>
+
+                <div class="checklist-group">
+                  <h3>📦 耗材</h3>
+                  {experiment.checklist.consumables.map((item, i) => (
+                    <label class="check-item">
+                      <input type="checkbox" data-check-id={`consumables-${i}`} />
+                      <span>{item}</span>
+                    </label>
+                  ))}
+                </div>
+
+                <div class="checklist-group">
+                  <h3>🔬 仪器</h3>
+                  {experiment.checklist.equipment.map((item, i) => (
+                    <label class="check-item">
+                      <input type="checkbox" data-check-id={`equipment-${i}`} />
+                      <span>{item}</span>
+                    </label>
+                  ))}
+                </div>
+
+                <div class="checklist-group">
+                  <h3>🛡 安全提示</h3>
+                  {experiment.checklist.safety.map((item, i) => (
+                    <label class="check-item">
+                      <input type="checkbox" data-check-id={`safety-${i}`} />
+                      <span>{item}</span>
+                    </label>
+                  ))}
                 </div>
               </div>
-            </details>
-          ))}
-        </section>
-      )
-    }
+            </div>
+          </details>
+        )
+      }
+
+      <details class="tool-panel">
+        <summary class="tool-summary">
+          <span class="tool-icon" aria-hidden="true">🧠</span>
+          <span class="tool-title">自测</span>
+          <span class="tool-meta">
+            {quizQuestions.length > 0 ? `${quizQuestions.length} 题` : '暂无'}
+          </span>
+        </summary>
+        <div class="tool-body">
+          <div class="quiz-section" id="quiz" data-slug={experiment.slug}>
+            {
+              quizQuestions.length === 0 ? (
+                <p class="quiz-empty">
+                  该实验暂无自测题，题库会陆续补充。自测能帮你量化掌握程度，并按遗忘曲线安排复习。
+                </p>
+              ) : (
+                <div id="quiz-container"></div>
+              )
+            }
+          </div>
+        </div>
+      </details>
+
+      {
+        experiment.troubleshooting && experiment.troubleshooting.length > 0 && (
+          <details class="tool-panel">
+            <summary class="tool-summary">
+              <span class="tool-icon" aria-hidden="true">🔔</span>
+              <span class="tool-title">常见问题排查</span>
+              <span class="tool-meta">{experiment.troubleshooting.length} 项</span>
+            </summary>
+            <div class="tool-body">
+              <div class="troubleshooting">
+                {experiment.troubleshooting.map((item, i) => (
+                  <details class="ts-item">
+                    <summary>
+                      <span class="ts-index">{i + 1}</span>
+                      <span class="ts-phenomenon">{item.phenomenon}</span>
+                    </summary>
+                    <div class="ts-body">
+                      <div class="ts-block">
+                        <h4>可能原因</h4>
+                        <ul>
+                          {item.causes.map((cause) => (
+                            <li>{cause}</li>
+                          ))}
+                        </ul>
+                      </div>
+                      <div class="ts-block">
+                        <h4>解决办法</h4>
+                        <ul>
+                          {item.solutions.map((solution) => (
+                            <li>{solution}</li>
+                          ))}
+                        </ul>
+                      </div>
+                    </div>
+                  </details>
+                ))}
+              </div>
+            </div>
+          </details>
+        )
+      }
+
+      {
+        experiment.relatedExperiments.length > 0 && (
+          <details class="tool-panel">
+            <summary class="tool-summary">
+              <span class="tool-icon" aria-hidden="true">🔗</span>
+              <span class="tool-title">关联实验</span>
+              <span class="tool-meta">{experiment.relatedExperiments.length} 个</span>
+            </summary>
+            <div class="tool-body">
+              <ul class="related-list">
+                {experiment.relatedExperiments.map((rel) => (
+                  <li>
+                    <a href={`/experiments/${rel.slug}/`}>{rel.name}</a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </details>
+        )
+      }
+    </section>
   </article>
 
   <script>
@@ -348,6 +407,137 @@ const prerequisites = experiment.prerequisites
       });
 
       refreshStatus();
+    }
+  </script>
+
+  <script define:vars={{ quizQuestions, slug: experiment.slug }}>
+    // 掌握度更新算法（与 src/lib/spaced-repetition.ts 保持一致；define:vars 脚本会被 Astro 原样内联、无法打包 import，故内联为纯 JS）
+    function updateMastery(rec, correctRate, now = Date.now()) {
+      let mastery;
+      if (!rec || rec.mastery === 0) {
+        mastery = Math.round(correctRate * 100); // 首次：正确率即初始掌握度
+      } else {
+        const raw = rec.mastery + (correctRate - 0.6) * 40;
+        mastery = Math.max(0, Math.min(100, Math.round(raw)));
+      }
+      return { mastery, lastReviewAt: now };
+    }
+
+    // 🧠 自测：逐题即时反馈 + 解析，答完写入掌握度（间隔重复，localStorage 键 exp-mastery）
+    const MASTERY_KEY = 'exp-mastery';
+    const quizContainer = document.getElementById('quiz-container');
+    const quizSection = document.getElementById('quiz');
+
+    if (quizContainer && quizQuestions.length > 0) {
+      const expSlug = slug || quizSection?.dataset.slug || 'unknown';
+
+      const escapeHtml = (s) =>
+        s.replace(/[&<>"']/g, (c) =>
+          ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c] ?? c,
+        );
+
+      const readMastery = () => {
+        try {
+          return JSON.parse(localStorage.getItem(MASTERY_KEY) || '{}');
+        } catch {
+          return {};
+        }
+      };
+      const writeMastery = (all) => {
+        try {
+          localStorage.setItem(MASTERY_KEY, JSON.stringify(all));
+        } catch {
+          // 隐私模式或存储满时静默忽略
+        }
+      };
+
+      let current = 0;
+      let correctCount = 0;
+      let finished = false;
+      const total = quizQuestions.length;
+      const optionLabel = (i) => String.fromCharCode(65 + i); // A/B/C/D…
+
+      function render() {
+        if (finished) {
+          const correctRate = total > 0 ? correctCount / total : 0;
+          const all = readMastery();
+          const before = all[expSlug];
+          const next = updateMastery(before, correctRate);
+          all[expSlug] = next;
+          writeMastery(all);
+
+          quizContainer.innerHTML = `
+            <div class="quiz-result">
+              <div class="quiz-score">${correctCount} / ${total} 题答对</div>
+              <p class="quiz-rate">正确率 ${(correctRate * 100).toFixed(0)}%</p>
+              <p class="quiz-mastery-update">掌握度 ${before?.mastery ?? 0} → ${next.mastery}</p>
+              <button type="button" class="quiz-retry">🔄 重新自测</button>
+            </div>
+          `;
+          quizContainer.querySelector('.quiz-retry')?.addEventListener('click', () => {
+            current = 0;
+            correctCount = 0;
+            finished = false;
+            render();
+          });
+          return;
+        }
+
+        const q = quizQuestions[current];
+        quizContainer.innerHTML = `
+          <div class="quiz-progress">
+            第 ${current + 1} / ${total} 题 · <span class="quiz-cat">${escapeHtml(q.category)}</span>
+          </div>
+          <p class="quiz-question">${escapeHtml(q.question)}</p>
+          <div class="quiz-options">
+            ${q.options
+              .map(
+                (opt, i) =>
+                  `<button type="button" class="quiz-option" data-index="${i}">${optionLabel(i)}. ${escapeHtml(opt)}</button>`,
+              )
+              .join('')}
+          </div>
+          <div class="quiz-feedback" hidden>
+            <p class="quiz-verdict"></p>
+            <p class="quiz-explanation">💡 ${escapeHtml(q.explanation)}</p>
+          </div>
+          <button type="button" class="quiz-next" hidden>
+            ${current + 1 < total ? '下一题 →' : '查看结果'}
+          </button>
+        `;
+
+        const options = Array.from(
+          quizContainer.querySelectorAll('.quiz-option'),
+        );
+        const feedback = quizContainer.querySelector('.quiz-feedback');
+        const verdict = quizContainer.querySelector('.quiz-verdict');
+        const nextBtn = quizContainer.querySelector('.quiz-next');
+
+        options.forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const idx = Number(btn.dataset.index);
+            const correct = idx === q.answer;
+            if (correct) correctCount++;
+            options.forEach((b, i) => {
+              b.disabled = true;
+              if (i === q.answer) b.classList.add('is-correct');
+              else if (i === idx && !correct) b.classList.add('is-wrong');
+            });
+            verdict.textContent = correct ? '✅ 回答正确' : '❌ 回答错误';
+            verdict.className = 'quiz-verdict ' + (correct ? 'ok' : 'no');
+            feedback.hidden = false;
+            nextBtn.hidden = false;
+          });
+        });
+
+        nextBtn.addEventListener('click', () => {
+          current++;
+          if (current >= total) finished = true;
+          render();
+        });
+      }
+
+      render();
     }
   </script>
 </Layout>

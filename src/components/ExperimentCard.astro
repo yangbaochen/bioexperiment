@@ -25,6 +25,7 @@ const { experiment } = Astro.props;
       <span class={`badge ${difficultyBadgeClass[experiment.difficulty]}`}>
         {experiment.difficulty}
       </span>
+      <span class="mastery-badge" data-mastery-slug={experiment.slug} hidden></span>
     </div>
     <h2 class="card-title">{experiment.name}</h2>
     <p class="card-desc">{experiment.purpose}</p>
