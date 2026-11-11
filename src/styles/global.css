@@ -1,8 +1,4 @@
-/* ============================================================
-   全局样式：生物制药实验流程导航
-   主题：渐变科幻蓝（Sci-Fi Blue）
-   纯静态、移动端适配、无重型 UI 框架
-   ============================================================ */
+/* 全局样式：渐变科幻蓝主题 */
 
 :root {
   color-scheme: dark;
@@ -130,7 +126,7 @@ a:hover {
   display: none !important;
 }
 
-/* ============ 头部 ============ */
+/* 头部 */
 .site-header {
   position: sticky;
   top: 0;
@@ -167,7 +163,7 @@ a:hover {
   filter: drop-shadow(0 0 8px rgba(0, 255, 255, 0.5));
 }
 
-/* ============ 导航 ============ */
+/* 导航 */
 .site-nav {
   display: flex;
   gap: 18px;
@@ -183,7 +179,7 @@ a:hover {
   text-shadow: var(--glow-soft);
 }
 
-/* ============ 页脚 ============ */
+/* 页脚 */
 .site-footer {
   margin-top: 48px;
   padding: 24px 0;
@@ -199,7 +195,7 @@ a:hover {
   opacity: 0.8;
 }
 
-/* ============ 首页 Hero ============ */
+/* 首页 Hero */
 .hero {
   padding: 40px 0 8px;
 }
@@ -216,7 +212,7 @@ a:hover {
   color: var(--text-muted);
 }
 
-/* ============ 筛选 / 搜索工具栏 ============ */
+/* 筛选 / 搜索工具栏 */
 .toolbar {
   display: flex;
   flex-direction: column;
@@ -303,7 +299,7 @@ mark.highlight {
   align-items: flex-start;
 }
 
-/* 标签区：标签组 + 展开按钮 */
+/* 标签组 + 展开按钮 */
 .tag-wrap {
   flex: 1;
   min-width: 0;
@@ -351,7 +347,6 @@ mark.highlight {
     inset 0 0 12px rgba(0, 255, 255, 0.2);
 }
 
-/* 标签药丸 */
 .tag-group {
   display: flex;
   gap: 8px;
@@ -391,7 +386,6 @@ mark.highlight {
     inset 0 0 10px rgba(0, 255, 255, 0.2);
 }
 
-/* 标签展开/收起按钮 */
 .tag-toggle {
   align-self: flex-end;
   padding: 2px 12px;
@@ -415,7 +409,7 @@ mark.highlight {
   margin-left: 2px;
 }
 
-/* ============ 卡片网格 ============ */
+/* 卡片网格 */
 .card-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
@@ -536,7 +530,7 @@ mark.highlight {
   padding: 40px 0;
 }
 
-/* ============ 详情页 ============ */
+/* 详情页 */
 .breadcrumb {
   margin: 24px 0 8px;
   font-size: 0.9rem;
@@ -590,7 +584,7 @@ mark.highlight {
   text-shadow: 0 0 10px rgba(0, 255, 255, 0.35);
 }
 
-/* ============ 步骤 ============ */
+/* 步骤 */
 .steps {
   padding-left: 0;
   list-style: none;
@@ -634,7 +628,7 @@ mark.highlight {
   margin-bottom: 6px;
 }
 
-/* ============ 实验前检查清单 ============ */
+/* 实验前检查清单 */
 .checklist-header {
   display: flex;
   align-items: center;
@@ -709,7 +703,7 @@ mark.highlight {
   text-decoration: line-through;
 }
 
-/* ============ 常见问题排查（折叠面板） ============ */
+/* 常见问题排查（折叠面板） */
 .troubleshooting {
   margin-top: 8px;
 }
@@ -801,7 +795,7 @@ mark.highlight {
   margin-bottom: 4px;
 }
 
-/* ============ 结果分析（正常 vs 异常对比） ============ */
+/* 结果分析（正常 vs 异常对比） */
 .result-analysis {
   margin-top: 8px;
 }
@@ -887,7 +881,7 @@ mark.highlight {
   color: #ff9a9a;
 }
 
-/* ============ 前置知识 / 技能模块 ============ */
+/* 前置知识 / 技能模块 */
 .prerequisites {
   margin-bottom: 4px;
 }
@@ -906,7 +900,7 @@ mark.highlight {
   color: var(--text-muted);
 }
 
-/* ============ 学习路径页 ============ */
+/* 学习路径页 */
 .page-header h1 {
   margin: 28px 0 6px;
   font-size: 1.7rem;
@@ -958,7 +952,7 @@ mark.highlight {
   display: block;
 }
 
-/* ============ 学习路径时间轴 ============ */
+/* 学习路径时间轴 */
 .path-group {
   margin-bottom: 28px;
 }
@@ -1050,7 +1044,7 @@ mark.highlight {
   font-size: 0.85rem;
 }
 
-/* ============ 实验依赖图 ============ */
+/* 实验依赖图 */
 .graph-viewport {
   position: relative;
   height: 65vh;
@@ -1105,7 +1099,7 @@ mark.highlight {
   filter: drop-shadow(0 8px 20px rgba(0, 0, 0, 0.65));
 }
 
-/* ============ 科研技能树：依赖图节点状态图例 + 状态配色 ============ */
+/* 依赖图节点状态图例与配色 */
 .graph-legend {
   display: flex;
   flex-wrap: wrap;
@@ -1234,7 +1228,7 @@ mark.highlight {
   text-align: center;
 }
 
-/* ============ 404 页面 ============ */
+/* 404 页面 */
 .notfound {
   text-align: center;
   padding: 64px 0 24px;
@@ -1294,7 +1288,7 @@ mark.highlight {
   color: var(--accent);
 }
 
-/* ============ 响应式（移动端适配） ============ */
+/* 响应式（移动端适配） */
 @media (max-width: 640px) {
   .header-inner {
     flex-wrap: wrap;
@@ -1326,12 +1320,14 @@ mark.highlight {
   }
 }
 
-/* ============ 打印样式：只打印实验前检查清单 ============ */
+/* 打印样式：只打印实验前检查清单 */
 @media print {
   .site-header,
   .site-footer,
   .breadcrumb,
-  .print-btn {
+  .print-btn,
+  .read-progress,
+  .section-nav {
     display: none !important;
   }
 
@@ -1372,7 +1368,7 @@ mark.highlight {
   }
 }
 
-/* ============ 工具箱页 ============ */
+/* 工具箱页 */
 .tools-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
@@ -1545,7 +1541,7 @@ mark.highlight {
   color: var(--text-muted);
 }
 
-/* ===== 学习状态标记（实验详情页） ===== */
+/* 学习状态标记（实验详情页） */
 .status-widget {
   display: flex;
   flex-wrap: wrap;
@@ -1601,7 +1597,7 @@ mark.highlight {
   box-shadow: none;
 }
 
-/* ===== 我的进度看板 ===== */
+/* 我的进度看板 */
 .progress-dashboard {
   display: flex;
   flex-direction: column;
@@ -1835,7 +1831,7 @@ mark.highlight {
   box-shadow: 0 0 14px rgba(239, 68, 68, 0.35);
 }
 
-/* ===== 🧠 自测（实验详情页） ===== */
+/*  自测（实验详情页） */
 .quiz-section {
   margin-top: 8px;
 }
@@ -1982,7 +1978,7 @@ mark.highlight {
   margin: 4px 0 16px;
 }
 
-/* ===== 掌握度 + 待复习（我的进度页） ===== */
+/* 掌握度 + 待复习（我的进度页） */
 .mastery-dashboard {
   display: flex;
   flex-direction: column;
@@ -2235,7 +2231,7 @@ mark.highlight {
   border-color: rgba(148, 163, 184, 0.25);
 }
 
-/* ===== 实验辅助工具（详情页底部折叠面板组） ===== */
+/* 实验辅助工具（详情页底部折叠面板组） */
 .collapsible-group {
   margin-top: 32px;
   display: flex;
@@ -2339,4 +2335,73 @@ mark.highlight {
 
 .related-list li:last-child {
   margin-bottom: 0;
+}
+
+.read-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 3px;
+  width: 0;
+  background: linear-gradient(90deg, var(--primary), var(--accent));
+  z-index: 300;
+  pointer-events: none;
+}
+
+.section-nav {
+  position: sticky;
+  top: 60px;
+  z-index: 9;
+  display: flex;
+  gap: 6px;
+  overflow-x: auto;
+  padding: 10px 0;
+  margin-top: 16px;
+  background: rgba(10, 15, 36, 0.75);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid rgba(0, 255, 255, 0.14);
+  scrollbar-width: none;
+}
+
+.section-nav::-webkit-scrollbar {
+  display: none;
+}
+
+.section-nav a {
+  flex: 0 0 auto;
+  padding: 5px 12px;
+  font-size: 0.82rem;
+  white-space: nowrap;
+  color: var(--text-muted);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  text-decoration: none;
+  transition: color 0.15s, background 0.15s, border-color 0.15s;
+}
+
+.section-nav a:hover {
+  color: var(--text);
+  border-color: var(--border-strong);
+}
+
+.section-nav a.active {
+  color: #04121a;
+  background: var(--primary);
+  border-color: var(--primary);
+  font-weight: 600;
+}
+
+[data-nav] {
+  scroll-margin-top: 120px;
+}
+
+@media (max-width: 640px) {
+  .section-nav {
+    top: 88px;
+  }
+
+  [data-nav] {
+    scroll-margin-top: 140px;
+  }
 }

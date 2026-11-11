@@ -17,7 +17,6 @@ const description =
   </header>
 
   <div class="tools-grid">
-    <!-- 卡片 1：PCR 体系计算器 -->
     <section class="tool-card">
       <h2 class="tool-card-title">🧪 PCR 体系计算器</h2>
       <p class="tool-card-desc">输入总反应体积与反应管数，自动计算单管各组分及预混液（Master Mix），ddH₂O 补齐。</p>
@@ -72,7 +71,6 @@ const description =
       <p class="calc-note">模板 DNA 每管单独加入（不参与预混液），总量 = 每管模板 × 管数。</p>
     </section>
 
-    <!-- 卡片 2：RPM / RCF 换算器 -->
     <section class="tool-card">
       <h2 class="tool-card-title">🧫 离心 RPM / RCF 换算</h2>
       <p class="tool-card-desc">RCF = 1.118 × r × (RPM/1000)²，选择求解目标，输入另外两项自动计算。</p>
@@ -98,7 +96,6 @@ const description =
       <p class="calc-hint" id="cf-hint" hidden>请填写另外两项有效数值（均大于 0）。</p>
     </section>
 
-    <!-- 卡片 3：核酸稀释计算器 -->
     <section class="tool-card">
       <h2 class="tool-card-title">🧬 核酸稀释计算器</h2>
       <p class="tool-card-desc">按 C₁×V₁ = C₂×V₂ 计算，从母液配制目标浓度溶液。</p>
@@ -130,7 +127,6 @@ const description =
       return Number.isFinite(n) ? n.toFixed(2) : '';
     }
 
-    // ===== 卡片 1：PCR 体系计算器 =====
     const pcrVolume = document.getElementById('pcr-volume');
     const pcrTubes = document.getElementById('pcr-tubes');
     const pcrOut = {
@@ -190,7 +186,6 @@ const description =
     pcrTubes.addEventListener('input', calcPcr);
     calcPcr();
 
-    // ===== 卡片 2：RPM / RCF 换算器 =====
     const cfRpm = document.getElementById('cf-rpm');
     const cfRcf = document.getElementById('cf-rcf');
     const cfRadius = document.getElementById('cf-radius');
@@ -253,7 +248,6 @@ const description =
     cfEditable();
     calcCf();
 
-    // ===== 卡片 3：核酸稀释计算器 =====
     const dilC1 = document.getElementById('dil-c1');
     const dilC2 = document.getElementById('dil-c2');
     const dilV2 = document.getElementById('dil-v2');

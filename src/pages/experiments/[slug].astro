@@ -53,7 +53,9 @@ const quizQuestions = getQuizBySlug(experiment.slug);
       <p class="detail-meta">预计耗时：{experiment.estimatedTime}</p>
     </header>
 
-    <section class="status-widget" data-slug={experiment.slug}>
+    <nav class="section-nav" id="section-nav" aria-label="本页章节"></nav>
+
+    <section class="status-widget" id="status" data-nav="学习状态" data-slug={experiment.slug}>
       <span class="status-widget-label">📌 学习状态</span>
       <div class="status-group" role="group" aria-label="标记学习状态">
         <button type="button" class="status-btn" data-status="planned">📝 计划做</button>
@@ -63,7 +65,7 @@ const quizQuestions = getQuizBySlug(experiment.slug);
       </div>
     </section>
 
-    <section class="prerequisites">
+    <section class="prerequisites" id="prerequisites" data-nav="前置知识">
       <h2>前置知识 / 技能</h2>
       {prerequisites.length > 0 ? (
         <ul class="prereq-list">
@@ -78,17 +80,17 @@ const quizQuestions = getQuizBySlug(experiment.slug);
       )}
     </section>
 
-    <section>
+    <section id="purpose" data-nav="实验目的">
       <h2>实验目的</h2>
       <p>{experiment.purpose}</p>
     </section>
 
-    <section>
+    <section id="principle" data-nav="实验原理">
       <h2>实验原理</h2>
       <p>{experiment.principle}</p>
     </section>
 
-    <section>
+    <section id="steps" data-nav="实验步骤">
       <h2>实验步骤</h2>
       <ol class="steps">
         {experiment.steps.map((step, i) => (
@@ -104,7 +106,7 @@ const quizQuestions = getQuizBySlug(experiment.slug);
       </ol>
     </section>
 
-    <section>
+    <section id="reagents" data-nav="所需试剂">
       <h2>所需试剂</h2>
       <ul>
         {experiment.reagents.map((reagent) => (
@@ -116,7 +118,7 @@ const quizQuestions = getQuizBySlug(experiment.slug);
       </ul>
     </section>
 
-    <section>
+    <section id="instruments" data-nav="所需仪器">
       <h2>所需仪器</h2>
       <ul>
         {experiment.instruments.map((item) => (
@@ -125,7 +127,7 @@ const quizQuestions = getQuizBySlug(experiment.slug);
       </ul>
     </section>
 
-    <section>
+    <section id="safety" data-nav="安全提示">
       <h2>安全提示</h2>
       <ul class="safety-list">
         {experiment.safetyTips.map((tip) => (
@@ -134,14 +136,14 @@ const quizQuestions = getQuizBySlug(experiment.slug);
       </ul>
     </section>
 
-    <section>
+    <section id="expected" data-nav="预期结果">
       <h2>预期结果</h2>
       <p>{experiment.expectedResults}</p>
     </section>
 
     {
       experiment.resultAnalysis && (
-        <section class="result-analysis">
+        <section class="result-analysis" id="analysis" data-nav="结果分析">
           <h2>结果分析</h2>
 
           <div class="ra-normal">
@@ -172,7 +174,7 @@ const quizQuestions = getQuizBySlug(experiment.slug);
       )
     }
 
-    <section class="collapsible-group" aria-label="实验辅助工具">
+    <section class="collapsible-group" id="tools" data-nav="辅助工具" aria-label="实验辅助工具">
       {
         experiment.checklist && (
           <details class="tool-panel">
@@ -331,6 +333,50 @@ const quizQuestions = getQuizBySlug(experiment.slug);
   </article>
 
   <script>
+    const sectionNav = document.getElementById('section-nav');
+    const sections = Array.from(
+      document.querySelectorAll('.experiment-detail [data-nav]'),
+    );
+
+    if (sectionNav && sections.length > 1) {
+      sections.forEach((section) => {
+        const link = document.createElement('a');
+        link.href = '#' + section.id;
+        link.textContent = section.dataset.nav || '';
+        sectionNav.appendChild(link);
+      });
+
+      const links = Array.from(sectionNav.querySelectorAll('a'));
+
+      links.forEach((link) => {
+        link.addEventListener('click', (event) => {
+          event.preventDefault();
+          const target = document.querySelector(link.getAttribute('href') || '');
+          target?.scrollIntoView({ behavior: 'smooth' });
+        });
+      });
+
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              links.forEach((link) => {
+                link.classList.toggle(
+                  'active',
+                  link.getAttribute('href') === '#' + entry.target.id,
+                );
+              });
+            }
+          });
+        },
+        { rootMargin: '-140px 0px -60% 0px' },
+      );
+
+      sections.forEach((section) => observer.observe(section));
+    }
+  </script>
+
+  <script>
     // 实验前检查清单：勾选状态用 localStorage 持久化（刷新不丢失）
     const checklistEl = document.getElementById('checklist');
     if (checklistEl) {
@@ -411,7 +457,7 @@ const quizQuestions = getQuizBySlug(experiment.slug);
   </script>
 
   <script define:vars={{ quizQuestions, slug: experiment.slug }}>
-    // 掌握度更新算法（与 src/lib/spaced-repetition.ts 保持一致；define:vars 脚本会被 Astro 原样内联、无法打包 import，故内联为纯 JS）
+    // 掌握度更新算法：与 src/lib/spaced-repetition.ts 保持一致（define:vars 无法 import，故内联）
     function updateMastery(rec, correctRate, now = Date.now()) {
       let mastery;
       if (!rec || rec.mastery === 0) {
@@ -423,7 +469,7 @@ const quizQuestions = getQuizBySlug(experiment.slug);
       return { mastery, lastReviewAt: now };
     }
 
-    // 🧠 自测：逐题即时反馈 + 解析，答完写入掌握度（间隔重复，localStorage 键 exp-mastery）
+    // 自测：逐题即时反馈，答完按正确率更新掌握度（键 exp-mastery）
     const MASTERY_KEY = 'exp-mastery';
     const quizContainer = document.getElementById('quiz-container');
     const quizSection = document.getElementById('quiz');

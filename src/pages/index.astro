@@ -97,7 +97,7 @@ const allTags = [...new Set(experiments.flatMap((e) => e.tags))].sort((a, b) =>
     );
     const emptyState = document.getElementById('empty-state') as HTMLElement;
 
-    // 从卡片 DOM 构建搜索数据（name/purpose 即卡片可见文本，keywords 即 search_keywords）
+    // 从卡片 DOM 提取搜索字段
     const searchData = cards.map((card) => ({
       slug: card.dataset.slug ?? '',
       name: card.querySelector('.card-title')?.textContent ?? '',
@@ -115,7 +115,7 @@ const allTags = [...new Set(experiments.flatMap((e) => e.tags))].sort((a, b) =>
       minMatchCharLength: 1,
     });
 
-    // 保存每张卡片标题/描述的原始文本，用于重置与高亮
+    // 缓存卡片原始文本，用于重置与高亮
     const cardTexts = new Map<HTMLElement, { title: string; desc: string }>();
     for (const card of cards) {
       cardTexts.set(card, {
@@ -203,7 +203,6 @@ const allTags = [...new Set(experiments.flatMap((e) => e.tags))].sort((a, b) =>
         for (const r of searchAll(q)) bySlug.set(r.slug, r);
       }
 
-      // 重置所有卡片文本
       for (const card of cards) {
         const t = cardTexts.get(card)!;
         const titleEl = card.querySelector('.card-title');
@@ -314,7 +313,7 @@ const allTags = [...new Set(experiments.flatMap((e) => e.tags))].sort((a, b) =>
 
     requestAnimationFrame(setupTagCollapse);
 
-    // 掌握度徽章：读 localStorage 的 exp-mastery，为有自测记录的卡片填充徽章（无记录保持隐藏）
+    // 掌握度徽章：读 exp-mastery，有记录的卡片显示徽章
     const MASTERY_KEY = 'exp-mastery';
     const LEVEL_TEXT = {
       mastered: '已掌握',

@@ -161,7 +161,7 @@ const directions = [
   </section>
 
   <script define:vars={{ expMeta, total }}>
-    // 遗忘曲线 / 掌握度算法（与 src/lib/spaced-repetition.ts 保持一致；define:vars 脚本会被 Astro 原样内联、无法打包 import，故内联为纯 JS）
+    // 遗忘曲线算法：与 src/lib/spaced-repetition.ts 保持一致（define:vars 无法 import，故内联）
     const DECAY_TAU = 30;
     const DUE_THRESHOLD = 60;
     const DAY_MS = 24 * 60 * 60 * 1000;
@@ -195,7 +195,6 @@ const directions = [
 
     const statuses = readStatuses();
 
-    // 统计：已做过 / 计划做 / 遇到困难，以及各方向完成数
     let done = 0;
     let planned = 0;
     let difficulty = 0;
@@ -215,7 +214,6 @@ const directions = [
       }
     });
 
-    // 顶部数据大屏
     const setText = (id, value) => {
       const el = document.getElementById(id);
       if (el) el.textContent = value;
@@ -225,7 +223,6 @@ const directions = [
     setText('stat-planned', String(planned));
     setText('stat-difficulty', String(difficulty));
 
-    // 整体完成度环形进度条
     const pct = total > 0 ? (done / total) * 100 : 0;
     const ringFill = document.getElementById('ring-fill');
     if (ringFill) {
@@ -236,7 +233,6 @@ const directions = [
     setText('ring-percent', pct.toFixed(0) + '%');
     setText('overall-desc', `已做过 ${done} / ${total} 个实验`);
 
-    // 按方向完成进度
     document.querySelectorAll('.dir-bar').forEach((bar) => {
       const dir = bar.dataset.direction || '';
       const t = dirTotal[dir] || 0;
@@ -248,7 +244,6 @@ const directions = [
       if (fillEl) fillEl.style.width = p.toFixed(0) + '%';
     });
 
-    // 导出 JSON
     document.getElementById('export-btn')?.addEventListener('click', () => {
       const payload = {
         exportedAt: new Date().toISOString(),
@@ -273,7 +268,6 @@ const directions = [
       URL.revokeObjectURL(url);
     });
 
-    // 清空（二次确认）
     document.getElementById('clear-btn')?.addEventListener('click', () => {
       if (window.confirm('确定要清空所有实验的学习进度吗？此操作不可撤销。')) {
         localStorage.removeItem(STATUS_KEY);
@@ -281,7 +275,6 @@ const directions = [
       }
     });
 
-    // ===== 掌握度 + 待复习（读 exp-mastery，按遗忘曲线衰减） =====
     const MASTERY_KEY = 'exp-mastery';
     const escapeHtml = (s) =>
       s.replace(/[&<>"']/g, (c) =>
@@ -384,7 +377,6 @@ const directions = [
         .join('');
     }
 
-    // 清空掌握度（二次确认）
     document.getElementById('clear-mastery-btn')?.addEventListener('click', () => {
       if (window.confirm('确定要清空所有实验的掌握度与自测记录吗？此操作不可撤销。')) {
         localStorage.removeItem(MASTERY_KEY);

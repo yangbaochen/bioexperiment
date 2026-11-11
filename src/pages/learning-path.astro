@@ -127,7 +127,6 @@ const mermaidDefinition = [
   </section>
 
   <script>
-    // Tab 切换（纯客户端）
     const tabs = document.querySelectorAll<HTMLButtonElement>('.tab-btn');
     const panels = document.querySelectorAll<HTMLElement>('.tab-panel');
     let graphRendered = false;
@@ -237,10 +236,7 @@ const mermaidDefinition = [
       const svg = content?.querySelector('svg');
       if (!svg) return;
       svg.querySelectorAll('g.node').forEach((el) => {
-        // mermaid 渲染出的节点 <g> 不携带 data-id（仅子图/带标题节点才有），
-        // 节点 id 固定为 `{diagramId}-flowchart-{nodeId}-{index}`（已用 jsdom 实测确认），
-        // 其中 nodeId 即 slug 把 - 换成 _（nodeId 不含连字符），末尾是序号。
-        // 故取倒数第二个 - 段即 nodeId。
+        // mermaid 节点 id 形如 {diagramId}-flowchart-{nodeId}-{index}，取倒数第二段即 nodeId（slug 把 - 换成 _）
         const parts = (el.id ?? '').split('-');
         const nodeId = parts.length >= 2 ? parts[parts.length - 2] : '';
         if (!nodeId) return;
@@ -253,7 +249,7 @@ const mermaidDefinition = [
       });
     }
 
-    // 科研技能树：读取 localStorage 学习状态，给依赖图节点上色
+    // 读取学习状态，给依赖图节点上色
     function applyStatusClasses() {
       const content = document.getElementById('graph-content');
       const svg = content?.querySelector('svg');
