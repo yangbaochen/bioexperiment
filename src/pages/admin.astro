@@ -127,7 +127,7 @@ import Layout from '../layouts/Layout.astro';
     margin: 0 0 8px;
   }
   .lead {
-    color: #667;
+    color: var(--text-dim);
     margin: 0 0 24px;
   }
   .admin-gate {
@@ -141,17 +141,17 @@ import Layout from '../layouts/Layout.astro';
   }
   .admin-gate input {
     padding: 10px 12px;
-    border: 1px solid #ccc;
+    border: 1px solid var(--border); background: var(--surface); color: var(--text);
     border-radius: 8px;
     font: inherit;
   }
   .admin-gate button,
   .admin-toolbar button {
     padding: 8px 16px;
-    border: 1px solid #2563eb;
+    border: 1px solid rgb(var(--brand-rgb) / 0.4);
     border-radius: 8px;
-    background: #2563eb;
-    color: #fff;
+    background: rgb(var(--brand-rgb) / 0.16);
+    color: var(--brand);
     cursor: pointer;
     font-size: 0.9rem;
   }
@@ -163,15 +163,16 @@ import Layout from '../layouts/Layout.astro';
   }
   .admin-toolbar span {
     flex: 1;
-    color: #555;
+    color: var(--text-muted);
   }
   .admin-toolbar button {
-    background: #fff;
-    color: #2563eb;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    color: var(--text-muted);
   }
   .gate-status {
     min-height: 1.4em;
-    color: #dc2626;
+    color: var(--danger);
   }
   #feedback-list {
     list-style: none;
@@ -181,13 +182,13 @@ import Layout from '../layouts/Layout.astro';
     gap: 12px;
   }
   .fb-item {
-    border: 1px solid #e5e7eb;
+    border: 1px solid var(--border);
     border-radius: 10px;
     padding: 14px 16px;
   }
   .fb-item time {
     display: block;
-    color: #999;
+    color: var(--text-dim);
     font-size: 0.8rem;
     margin-bottom: 6px;
   }
@@ -198,14 +199,14 @@ import Layout from '../layouts/Layout.astro';
   }
   .fb-item-meta {
     margin: 0;
-    color: #777;
+    color: var(--text-dim);
     font-size: 0.85rem;
   }
   .fb-empty {
-    color: #999;
+    color: var(--text-dim);
     text-align: center;
     padding: 24px;
-    border: 1px dashed #ddd;
+    border: 1px dashed var(--border);
     border-radius: 10px;
   }
 </style>

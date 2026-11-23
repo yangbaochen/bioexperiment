@@ -102,7 +102,7 @@ import Layout from '../layouts/Layout.astro';
     margin: 0 0 8px;
   }
   .lead {
-    color: #667;
+    color: var(--text-dim);
     margin: 0 0 24px;
   }
   #feedback-form {
@@ -115,13 +115,13 @@ import Layout from '../layouts/Layout.astro';
     margin-bottom: 6px;
   }
   .req {
-    color: #dc2626;
+    color: var(--danger);
   }
   textarea,
   input[type='text'] {
     width: 100%;
     padding: 10px 12px;
-    border: 1px solid #ccc;
+    border: 1px solid var(--border); background: var(--surface); color: var(--text);
     border-radius: 8px;
     font: inherit;
     font-size: 0.95rem;
@@ -133,7 +133,7 @@ import Layout from '../layouts/Layout.astro';
   }
   .fb-counter {
     text-align: right;
-    color: #999;
+    color: var(--text-dim);
     font-size: 0.8rem;
     margin-top: 4px;
   }
@@ -142,8 +142,9 @@ import Layout from '../layouts/Layout.astro';
     padding: 10px 28px;
     border: none;
     border-radius: 8px;
-    background: #2563eb;
-    color: #fff;
+    background: rgb(var(--brand-rgb) / 0.16);
+    color: var(--brand);
+    border: 1px solid rgb(var(--brand-rgb) / 0.4);
     font-size: 1rem;
     cursor: pointer;
     align-self: flex-start;
@@ -157,9 +158,9 @@ import Layout from '../layouts/Layout.astro';
     margin-top: 12px;
   }
   .fb-status.success {
-    color: #16a34a;
+    color: var(--success);
   }
   .fb-status.error {
-    color: #dc2626;
+    color: var(--danger);
   }
 </style>

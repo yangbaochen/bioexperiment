@@ -116,6 +116,14 @@
     {
       "slug": "iptg-induction",
       "name": "IPTG 诱导蛋白表达"
+    },
+    {
+      "slug": "colony-pcr",
+      "name": "菌落 PCR 阳性克隆鉴定"
+    },
+    {
+      "slug": "seamless-cloning-gibson-assembly",
+      "name": "无缝克隆（Gibson 组装 / Golden Gate）"
     }
   ],
   "prerequisites": [

@@ -112,6 +112,18 @@
     {
       "slug": "ni-nta-affinity",
       "name": "Ni-NTA 亲和层析纯化蛋白"
+    },
+    {
+      "slug": "protein-concentration-buffer-exchange",
+      "name": "蛋白浓缩与缓冲液置换（超滤 / 透析）"
+    },
+    {
+      "slug": "sec-hplc-purity-analysis",
+      "name": "SEC-HPLC 纯度与聚集体分析"
+    },
+    {
+      "slug": "glycoprotein-glycosylation-analysis",
+      "name": "重组蛋白分泌表达检测与糖基化分析（SDS-PAGE / PNGase F）"
     }
   ],
   "prerequisites": [

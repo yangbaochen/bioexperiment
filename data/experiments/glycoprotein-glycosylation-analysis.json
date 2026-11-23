@@ -1,0 +1,193 @@
+{
+  "slug": "glycoprotein-glycosylation-analysis",
+  "name": "重组蛋白分泌表达检测与糖基化分析（SDS-PAGE / PNGase F）",
+  "direction": "蛋白",
+  "difficulty": "中等",
+  "tags": [
+    "糖基化",
+    "分泌表达",
+    "PNGase F"
+  ],
+  "estimatedTime": "约 1–2 天（SDS-PAGE 半天，Western/PNGase F 各半天）",
+  "purpose": "检测米曲霉中同源表达的重组 α-L-鼠李糖苷酶等目的蛋白的分泌水平与分子量，并用 PNGase F 酶切 N-糖链验证糖基化修饰及其对表观分子量的影响，评估表达产物质量并确证分泌表达盒的工作状态。",
+  "principle": "曲霉源糖苷水解酶（如 α-L-鼠李糖苷酶约 85–90 kDa）普遍发生 N-糖基化修饰：分泌途径内质网中 N-连接寡糖（GlcNAc₂Man₉ 等）转移到天冬酰胺-X-苏/丝（N-X-S/T）共识位点，经高尔基体加工后蛋白表观分子量明显增大且呈弥散条带（糖型异质性）。PNGase F 切割 N-糖链与天冬酰胺之间的糖苷键并将糖基化位点转变为天冬氨酸，去糖基化后 SDS-PAGE 条带下移至理论分子量、弥散收窄，位移量（数 kDa 至 10+ kDa）即 N-糖基化程度的直观量度。分泌表达检测链：发酵上清 → SDS-PAGE 考马斯染色观察目标条带 →（带标签时）Western Blot 特异确认 → 灰度扫描半定量表达水平 → PNGase F 处理对比 → 与酶活数据关联，区分「有蛋白无活性」与「表达不足」两类失败模式。",
+  "steps": [
+    {
+      "title": "样品准备",
+      "description": "取工程株与野生型（对照）发酵上清，测定总蛋白浓度（BCA/Bradford），按等蛋白量（如 10–20 µg/孔）与等体积两种方式上样；必要时超滤浓缩。"
+    },
+    {
+      "title": "SDS-PAGE 电泳",
+      "description": "8%–10% 凝胶（大分子酶适用低浓度胶）跑电泳，考马斯亮蓝染色；对照蛋白 marker 判断目标条带位置（理论分子量 ± 糖基化增量）。"
+    },
+    {
+      "title": "表达对照分析",
+      "description": "与野生型上清谱图对比，工程株中新增/增强的目标条带即为重组表达信号；灰度扫描（ImageJ）半定量表达水平（相对野生型倍数）。"
+    },
+    {
+      "title": "Western Blot 确认（有标签时）",
+      "description": "带 His/Flag 标签的表达盒可用对应抗体做 Western，确认目标条带身份，排除大小相近的宿主背景蛋白误判。"
+    },
+    {
+      "title": "PNGase F 去糖基化反应",
+      "description": "取 10–20 µg 发酵上清（或纯化酶），按试剂盒流程变性缓冲处理（或非变性条件）加 PNGase F，37℃ 反应 1–16 小时，同时设不加酶平行对照。",
+      "note": "糖蛋白变性处理后去糖基化更完全；非变性条件需延长反应时间。"
+    },
+    {
+      "title": "去糖基化对比电泳",
+      "description": "处理与对照样品并排上样跑 SDS-PAGE：糖基化蛋白条带下移（去糖后分子量减小）且弥散收窄，即证明存在 N-糖基化。"
+    },
+    {
+      "title": "结果解读",
+      "description": "记录目标条带表观分子量、去糖后分子量、位移量（≈糖链质量）；对照基因序列中的 N-X-S/T 位点数解释糖基化程度。"
+    },
+    {
+      "title": "酶活关联与结论",
+      "description": "同一批样品测酶活：表达量与酶活同步提升 → 表达增强；蛋白量增加但酶活不成比例 → 糖基化或折叠异常，提示需优化表达条件。"
+    }
+  ],
+  "reagents": [
+    {
+      "name": "工程株与野生型发酵上清"
+    },
+    {
+      "name": "SDS-PAGE 试剂与蛋白 marker"
+    },
+    {
+      "name": "PNGase F 试剂盒（含变性缓冲与去垢剂）"
+    },
+    {
+      "name": "抗体（Western 用，如抗 His）"
+    }
+  ],
+  "instruments": [
+    "垂直电泳槽与转膜系统",
+    "凝胶成像系统",
+    "37℃ 水浴",
+    "ImageJ（灰度分析）"
+  ],
+  "safetyTips": [
+    "考马斯染液含甲醇与乙酸，通风操作并按化学废液回收。",
+    "丙烯酰胺单体（配胶时）具神经毒性，佩戴手套，聚合完全前避免接触。"
+  ],
+  "expectedResults": "工程株上清在理论分子量之上出现新增条带（如 α-L-鼠李糖苷酶 85–90 kDa 理论值，表观 95–105 kDa 弥散带）；PNGase F 处理后条带下移 5–15 kDa 且收窄；表达量灰度较野生型显著提升，酶活同步升高。",
+  "resultAnalysis": {
+    "normal": {
+      "example": "工程株上清 15 µg 上样出现 98 kDa 弥散条带（野生型无此带），灰度占可溶蛋白 22%；PNGase F 处理后同一位置收窄为 88 kDa 单带（位移 10 kDa）；该批酶活较野生型提升 2.1 倍，与灰度倍数一致。",
+      "interpretation": "重组酶成功分泌表达且发生 N-糖基化（约 10 kDa 糖链），表达量与酶活正相关，表达盒工作正常，产物质量良好。"
+    },
+    "abnormal": [
+      {
+        "phenomenon": "工程株无新增条带也无酶活",
+        "cause": "表达盒未工作（启动子不匹配/信号肽剪切失败）或转化子基因型不正确。"
+      },
+      {
+        "phenomenon": "有目标条带但酶活极低",
+        "cause": "糖基化异常或错误折叠形成无活性蛋白（分泌量与活性解耦）。"
+      },
+      {
+        "phenomenon": "PNGase F 处理后条带不下移",
+        "cause": "蛋白无 N-糖基化、O-糖基化为主（PNGase F 无效），或反应条件不足（未变性/时间不够）。"
+      },
+      {
+        "phenomenon": "目标条带为弥散一片无法定量",
+        "cause": "糖型高度异质（高甘露糖型），属曲霉分泌蛋白常见现象，可换梯度胶或去糖后定量。"
+      },
+      {
+        "phenomenon": "上清杂蛋白背景淹没目标带",
+        "cause": "宿主分泌蛋白谱复杂（蛋白酶/淀粉酶），需浓缩或亲和纯化后再检。"
+      }
+    ]
+  },
+  "relatedExperiments": [
+    {
+      "slug": "sds-page",
+      "name": "SDS-PAGE 蛋白电泳"
+    },
+    {
+      "slug": "western-blot",
+      "name": "Western Blot（蛋白质免疫印迹）"
+    },
+    {
+      "slug": "oryzae-recombinant-expression",
+      "name": "米曲霉重组蛋白表达（原生质体转化与筛选）"
+    },
+    {
+      "slug": "rhamnosidase-activity-assay",
+      "name": "α-L-鼠李糖苷酶活力测定（pNP 底物法）"
+    },
+    {
+      "slug": "bca-assay",
+      "name": "BCA 蛋白浓度测定"
+    }
+  ],
+  "prerequisites": [
+    "sds-page",
+    "oryzae-recombinant-expression"
+  ],
+  "checklist": {
+    "reagents": [
+      "发酵上清（工程株+野生型对照，等蛋白量上样）",
+      "PNGase F 与反应缓冲（效期内）",
+      "蛋白 marker 与抗体"
+    ],
+    "consumables": [
+      "预制胶或配胶试剂",
+      "PVDF/NC 膜（Western）",
+      "低蛋白吸附管"
+    ],
+    "equipment": [
+      "电泳与转膜系统",
+      "凝胶成像",
+      "37℃ 水浴"
+    ],
+    "safety": [
+      "丙烯酰胺单体神经毒性防护",
+      "考马斯染液按化学废液回收"
+    ]
+  },
+  "troubleshooting": [
+    {
+      "phenomenon": "目标条带被背景掩盖",
+      "causes": [
+        "上清杂蛋白过多",
+        "上样量不足"
+      ],
+      "solutions": [
+        "超滤浓缩 5–10 倍或亲和纯化后检测",
+        "增加上样量并配合 Western 特异检测"
+      ]
+    },
+    {
+      "phenomenon": "去糖基化反应无效",
+      "causes": [
+        "蛋白未变性、PNGase F 无法接触糖链",
+        "反应时间不足或酶失活"
+      ],
+      "solutions": [
+        "按试剂盒用变性+去垢剂预处理（若有二硫键加 DTT 复性流程）",
+        "延长至过夜反应并设阳性糖蛋白对照（RNase B/胎球蛋白）"
+      ]
+    },
+    {
+      "phenomenon": "表达条带位置异常（远大于理论值）",
+      "causes": [
+        "高度糖基化或蛋白二聚体未完全变性",
+        "表达盒读码框异常（测序复核）"
+      ],
+      "solutions": [
+        "增加煮沸时间与还原剂，去糖基化后再判位置",
+        "复核表达盒构建序列与测序结果"
+      ]
+    }
+  ],
+  "search_keywords": [
+    "glycosylation",
+    "pngase f",
+    "n-linked glycan",
+    "secreted protein",
+    "tangjihua",
+    "tjh",
+    "fenmi biaoda"
+  ]
+}

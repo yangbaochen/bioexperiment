@@ -97,6 +97,14 @@
     {
       "slug": "t4-dna-ligation-transformation",
       "name": "T4 DNA 连接与转化"
+    },
+    {
+      "slug": "lb-medium-preparation",
+      "name": "LB 培养基配制与灭菌"
+    },
+    {
+      "slug": "bacterial-culture-od600",
+      "name": "细菌培养与 OD600 测定"
     }
   ],
   "prerequisites": [],

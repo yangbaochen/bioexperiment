@@ -91,6 +91,18 @@
     {
       "slug": "agarose-gel-electrophoresis",
       "name": "琼脂糖凝胶电泳"
+    },
+    {
+      "slug": "rna-extraction-reverse-transcription",
+      "name": "总 RNA 提取与逆转录（RT）"
+    },
+    {
+      "slug": "seamless-cloning-gibson-assembly",
+      "name": "无缝克隆（Gibson 组装 / Golden Gate）"
+    },
+    {
+      "slug": "qpcr-gene-expression",
+      "name": "qPCR 实时荧光定量（SYBR Green 法）"
     }
   ],
   "prerequisites": [],

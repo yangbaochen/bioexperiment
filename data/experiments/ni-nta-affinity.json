@@ -107,6 +107,22 @@
     {
       "slug": "sds-page",
       "name": "SDS-PAGE 蛋白电泳"
+    },
+    {
+      "slug": "elisa-sandwich-assay",
+      "name": "ELISA（双抗体夹心法检测蛋白）"
+    },
+    {
+      "slug": "protein-concentration-buffer-exchange",
+      "name": "蛋白浓缩与缓冲液置换（超滤 / 透析）"
+    },
+    {
+      "slug": "endotoxin-lal-test",
+      "name": "内毒素检测（鲎试剂动态显色法）"
+    },
+    {
+      "slug": "sec-hplc-purity-analysis",
+      "name": "SEC-HPLC 纯度与聚集体分析"
     }
   ],
   "prerequisites": [

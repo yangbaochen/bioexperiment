@@ -94,6 +94,10 @@
     {
       "slug": "single-cell-cloning",
       "name": "单克隆细胞株筛选与扩大培养"
+    },
+    {
+      "slug": "cell-seeding-density",
+      "name": "细胞铺板与接种密度换算"
     }
   ],
   "prerequisites": [

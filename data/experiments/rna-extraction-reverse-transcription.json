@@ -1,0 +1,222 @@
+{
+  "slug": "rna-extraction-reverse-transcription",
+  "name": "总 RNA 提取与逆转录（RT）",
+  "direction": "分子",
+  "difficulty": "中等",
+  "tags": [
+    "核酸提取",
+    "逆转录",
+    "基因表达"
+  ],
+  "estimatedTime": "约 4–5 小时（提取约 2 小时 + 逆转录约 1 小时，不含细胞准备）",
+  "purpose": "从培养细胞或组织中提取完整、无蛋白与盐污染的总 RNA，并逆转录为 cDNA，为 qPCR、Northern Blot、cDNA 文库构建等基因表达分析实验提供高质量模板。",
+  "principle": "Trizol（苯酚 + 异硫氰酸胍）一步法：胍盐剧烈变性蛋白并灭活 RNase，苯酚-氯仿抽提使样品分为三相，RNA 分布于上层无色水相；收集水相后用异丙醇沉淀 RNA、75% 乙醇洗涤去盐，得到总 RNA。逆转录以 Oligo(dT) 锚定 mRNA 3′ 端 poly(A) 尾、随机六聚体覆盖全部转录本，由逆转录酶以 RNA 为模板合成第一链 cDNA，产物可直接用于 qPCR 扩增。",
+  "steps": [
+    {
+      "title": "样品准备与匀浆",
+      "description": "贴壁细胞用 PBS 洗一次后直接加 Trizol（每 10⁶ 个细胞 1 mL）吹打裂解；组织样品液氮研磨后按 50–100 mg 加 1 mL Trizol 匀浆。",
+      "note": "样品离体后立即裂解，室温放置超过 10 分钟即可能发生 RNA 降解。"
+    },
+    {
+      "title": "相分离",
+      "description": "每 1 mL Trizol 加 0.2 mL 氯仿，盖紧后剧烈振荡 15 秒，室温静置 2–3 分钟，4℃ 12000 g 离心 15 分钟。",
+      "note": "样品呈三层：上层无色水相（RNA）、中间白色蛋白层、下层红色有机相（DNA/蛋白）。"
+    },
+    {
+      "title": "收集水相与沉淀",
+      "description": "小心吸取上层水相（约 500 µL，勿触及中间层）移入新管，加等体积异丙醇混匀，室温沉淀 10 分钟，4℃ 12000 g 离心 10 分钟。"
+    },
+    {
+      "title": "乙醇洗涤",
+      "description": "弃上清，加 1 mL 75% 乙醇（RNase-free 水配制）轻柔重悬，4℃ 7500 g 离心 5 分钟，重复洗涤一次。"
+    },
+    {
+      "title": "晾干与溶解",
+      "description": "室温晾干沉淀 5–10 分钟（勿过度干燥），加 20–50 µL RNase-free 水，55–60℃ 助溶 10 分钟。"
+    },
+    {
+      "title": "RNA 质量检测",
+      "description": "Nanodrop 检测浓度与纯度：A260/280 = 1.8–2.1、A260/230 ≥ 1.8；变性琼脂糖电泳观察 28S/18S rRNA 条带，比值约 2:1 且无明显弥散为完整。",
+      "note": "质量不合格的 RNA 应重新提取，不应勉强进入逆转录。"
+    },
+    {
+      "title": "逆转录体系配制",
+      "description": "取 0.5–2 µg 总 RNA，加 Oligo(dT) 与随机引物、dNTP，65℃ 5 分钟变性去除二级结构后迅速冰浴。"
+    },
+    {
+      "title": "逆转录反应",
+      "description": "加入 5× RT Buffer、逆转录酶与 RNase 抑制剂补齐体系，按 25℃ 10 分钟 → 42–50℃ 30–60 分钟 → 70℃ 15 分钟合成 cDNA；产物 −20℃ 保存，RNA 原液 −80℃ 保存。"
+    }
+  ],
+  "reagents": [
+    {
+      "name": "Trizol 试剂"
+    },
+    {
+      "name": "氯仿"
+    },
+    {
+      "name": "异丙醇"
+    },
+    {
+      "name": "75% 乙醇（RNase-free 水配制）"
+    },
+    {
+      "name": "RNase-free 水"
+    },
+    {
+      "name": "Oligo(dT) 引物 / 随机六聚体引物"
+    },
+    {
+      "name": "5× 逆转录 Buffer 与逆转录酶"
+    },
+    {
+      "name": "dNTP Mix",
+      "concentration": "各 10 mM"
+    },
+    {
+      "name": "RNase 抑制剂"
+    }
+  ],
+  "instruments": [
+    "冷冻离心机（4℃）",
+    "涡旋振荡器 / 组织匀浆器",
+    "超微量分光光度计（Nanodrop）",
+    "PCR 仪或恒温金属浴",
+    "通风橱 / 生物安全柜",
+    "琼脂糖凝胶电泳系统（质检用）"
+  ],
+  "safetyTips": [
+    "Trizol 含苯酚与胍盐，具腐蚀性和毒性，须在通风橱内操作并佩戴手套、护目镜。",
+    "氯仿挥发性强且有毒，避免吸入，操作后及时密封。",
+    "全程防止 RNase 污染：佩戴手套、使用滤芯枪头与 RNase-free 耗材、独立洁净区操作。",
+    "含酚/氯仿废液按危化品废液分类回收，不得倒入下水道。"
+  ],
+  "expectedResults": "RNA 纯度 A260/280 = 1.8–2.1、A260/230 ≥ 1.8；电泳显示 28S/18S rRNA 条带清晰、比值约 2:1、无明显弥散；典型得率 5–20 µg / 10⁶ 细胞。逆转录产物 cDNA 用于 qPCR 时内参基因（如 GAPDH、β-actin）Ct 值稳定、扩增曲线正常。",
+  "resultAnalysis": {
+    "normal": {
+      "example": "10⁶ 个 HeLa 细胞提取得 12 µg RNA（A260/280 = 1.98、A260/230 = 2.05），电泳 28S/18S 比值约 1.9、无弥散；取 1 µg RNA 逆转录后，GAPDH qPCR Ct = 16.5，目的基因扩增曲线正常、熔解峰单一。",
+      "interpretation": "RNA 完整性与纯度均合格，逆转录效率正常，cDNA 可用于基因表达定量分析。"
+    },
+    "abnormal": [
+      {
+        "phenomenon": "A260/280 低于 1.8",
+        "cause": "蛋白或苯酚残留——水相吸取时触及中间蛋白层、离心后上清混入有机相。"
+      },
+      {
+        "phenomenon": "A260/230 低于 1.8",
+        "cause": "胍盐或无机盐残留——75% 乙醇洗涤不充分，或异丙醇沉淀后盐随沉淀共沉。"
+      },
+      {
+        "phenomenon": "电泳条带弥散、28S/18S 比值倒置",
+        "cause": "RNase 污染、样品离体后未及时裂解、反复冻融或匀浆不彻底导致 RNA 降解。"
+      },
+      {
+        "phenomenon": "RNA 得率明显偏低",
+        "cause": "起始材料量不足或状态差、匀浆不完全、水相吸取量过少、沉淀丢失或 RNA 未充分溶解。"
+      },
+      {
+        "phenomenon": "cDNA 内参 qPCR 扩不出或 Ct 异常偏大",
+        "cause": "逆转录失败（酶失活、漏加组分）、RNA 降解、或提取残留的胍盐/苯酚抑制逆转录与聚合酶活性。"
+      },
+      {
+        "phenomenon": "qPCR 出现与 gDNA 一致的信号",
+        "cause": "总 RNA 中残留基因组 DNA——未做 DNase I 处理；可用跨内含子引物设计缓解，或提取后加做 DNase 消化。"
+      }
+    ]
+  },
+  "relatedExperiments": [
+    {
+      "slug": "pcr",
+      "name": "聚合酶链式反应（PCR）"
+    },
+    {
+      "slug": "agarose-gel-electrophoresis",
+      "name": "琼脂糖凝胶电泳"
+    },
+    {
+      "slug": "qpcr-gene-expression",
+      "name": "qPCR 实时荧光定量（SYBR Green 法）"
+    }
+  ],
+  "prerequisites": [],
+  "checklist": {
+    "reagents": [
+      "Trizol 试剂（足量，按样品数 ×1 mL + 余量）",
+      "氯仿、异丙醇",
+      "75% 乙醇（RNase-free 水现配）",
+      "Oligo(dT) / 随机引物、逆转录酶与 Buffer、dNTP、RNase 抑制剂"
+    ],
+    "consumables": [
+      "RNase-free 离心管与滤芯枪头",
+      "无粉手套",
+      "冰盒"
+    ],
+    "equipment": [
+      "冷冻离心机（4℃、12000 g）",
+      "Nanodrop 或等价分光光度计",
+      "PCR 仪 / 恒温金属浴",
+      "通风橱（Trizol 操作）"
+    ],
+    "safety": [
+      "通风橱内操作 Trizol 与氯仿，佩戴手套与护目镜",
+      "酚/氯仿废液分类回收",
+      "全程佩戴手套防 RNase 污染"
+    ]
+  },
+  "troubleshooting": [
+    {
+      "phenomenon": "RNA 降解（条带弥散、28S 亮带消失）",
+      "causes": [
+        "样品离体后未立即裂解，内源性 RNase 降解 RNA",
+        "试剂、耗材或操作引入外源 RNase（汗液、未灭菌水、裸手接触）",
+        "RNA 保存不当（4℃ 长期放置、反复冻融）"
+      ],
+      "solutions": [
+        "样品取材后立即加入 Trizol 匀浆或液氮速冻保存",
+        "全部耗材 RNase-free，操作时全程佩戴手套并勤换，设立独立 RNA 专区",
+        "RNA 溶解后分装保存于 −80℃，避免反复冻融"
+      ]
+    },
+    {
+      "phenomenon": "RNA 得率低",
+      "causes": [
+        "起始材料量不足或细胞状态差",
+        "匀浆不彻底，RNA 未充分释放",
+        "水相吸取量过少或触及蛋白层后弃取",
+        "离心后倾倒上清时沉淀松动丢失"
+      ],
+      "solutions": [
+        "按 Trizol 推荐比例投料，贴壁细胞勿超过 10⁶ 个/mL",
+        "组织充分研磨至无肉眼可见碎块",
+        "吸取水相时留 100–200 µL 不吸，宁少勿污",
+        "沉淀离心后用枪头小心吸弃上清，短离收集管壁残液"
+      ]
+    },
+    {
+      "phenomenon": "A260/280 或 A260/230 比值异常，抑制下游逆转录/qPCR",
+      "causes": [
+        "蛋白/苯酚残留使 A260/280 偏低",
+        "胍盐、无机盐残留使 A260/230 偏低",
+        "异丙醇沉淀时共沉杂质过多"
+      ],
+      "solutions": [
+        "相分离吸取水相时严格避开中间层，必要时重复氯仿抽提一次",
+        "增加 75% 乙醇洗涤次数（洗涤两次以上），离心后充分去除残液",
+        "对 RNA 重新沉淀（加 0.1 体积 3 M NaAc + 2.5 体积乙醇）或改用柱纯化 cleanup"
+      ]
+    }
+  ],
+  "search_keywords": [
+    "trizol",
+    "rna extraction",
+    "total rna",
+    "reverse transcription",
+    "cdna",
+    "rt-pcr",
+    "nizhuanlu",
+    "nzl",
+    "tiqu",
+    "hq"
+  ]
+}

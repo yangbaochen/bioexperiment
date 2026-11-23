@@ -102,6 +102,14 @@
     {
       "slug": "lipofection",
       "name": "细胞脂质体转染"
+    },
+    {
+      "slug": "seamless-cloning-gibson-assembly",
+      "name": "无缝克隆（Gibson 组装 / Golden Gate）"
+    },
+    {
+      "slug": "oryzae-crispr-morphology-engineering",
+      "name": "CRISPR/Cas9 米曲霉基因编辑与形态工程菌株构建（agsB 敲除）"
     }
   ],
   "prerequisites": [

@@ -1,6 +1,6 @@
 // 实验数据模型：与 data/experiments/*.json 一一对应，新增实验只需往该目录加 JSON。
 
-export type Direction = '分子' | '细胞' | '蛋白' | '综合';
+export type Direction = '分子' | '细胞' | '蛋白' | '综合' | '发酵';
 export type Difficulty = '入门' | '中等' | '进阶';
 
 export interface ExperimentStep {

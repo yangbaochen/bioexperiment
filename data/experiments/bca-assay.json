@@ -97,6 +97,14 @@
     {
       "slug": "sds-page",
       "name": "SDS-PAGE 蛋白电泳"
+    },
+    {
+      "slug": "bradford-assay",
+      "name": "Bradford 蛋白浓度测定"
+    },
+    {
+      "slug": "elisa-sandwich-assay",
+      "name": "ELISA（双抗体夹心法检测蛋白）"
     }
   ],
   "prerequisites": [],

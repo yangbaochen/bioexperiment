@@ -24,6 +24,7 @@ export const directionBadgeClass: Record<Experiment['direction'], string> = {
   细胞: 'badge-cell',
   蛋白: 'badge-protein',
   综合: 'badge-synthetic',
+  发酵: 'badge-fermentation',
 };
 
 export const difficultyBadgeClass: Record<Experiment['difficulty'], string> = {

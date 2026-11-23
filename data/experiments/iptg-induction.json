@@ -100,6 +100,14 @@
     {
       "slug": "ni-nta-affinity",
       "name": "Ni-NTA 亲和层析纯化蛋白"
+    },
+    {
+      "slug": "bacterial-culture-od600",
+      "name": "细菌培养与 OD600 测定"
+    },
+    {
+      "slug": "elisa-sandwich-assay",
+      "name": "ELISA（双抗体夹心法检测蛋白）"
     }
   ],
   "prerequisites": [

@@ -1,4 +1,6 @@
-/* 全局样式：渐变科幻蓝主题 */
+/* 全局样式：渐变科幻蓝主题
+   调色入口集中在 --brand-rgb 一行：
+   想回到最初的荧光青，改成 `0 255 255` 即可全局生效。 */
 
 :root {
   color-scheme: dark;
@@ -7,24 +9,41 @@
   --bg: #0a0f24;
   --bg-deep: #102a54;
 
+  /* 品牌：柔化青（保留青色调性，降亮度与饱和，缓解大面积使用的刺眼感） */
+  --brand-rgb: 86 226 224; /* #56e2e0 */
+  --brand: rgb(var(--brand-rgb));
+  --brand-bright: #8ff2ee; /* 高光：图标、数字、渐变端点 */
+  --accent-rgb: 127 208 255; /* 辅助亮蓝 */
+  --accent: rgb(var(--accent-rgb));
+
   /* 毛玻璃卡片 */
-  --surface: rgba(255, 255, 255, 0.05);
+  --surface: rgba(255, 255, 255, 0.045);
   --surface-strong: rgba(13, 26, 56, 0.72);
 
-  /* 文字 */
-  --text: #e0f7fa; /* 主文字：浅青白 */
-  --text-muted: #b0c4de; /* 次级文字：浅蓝灰 */
+  /* 文字：中性冷白，长文阅读不发冷 */
+  --text: #e8eef8;
+  --text-muted: #a9b8cf;
+  --text-dim: #7e90ac;
 
-  /* 边框与强调 */
-  --border: rgba(0, 255, 255, 0.2);
-  --border-strong: rgba(0, 255, 255, 0.45);
-  --primary: #00ffff; /* 高亮青色 */
-  --primary-soft: rgba(0, 255, 255, 0.12);
-  --accent: #7fd0ff; /* 亮蓝辅助 */
+  /* 边框：默认中性冷灰蓝，仅交互态用品牌青，减少满屏描边噪音 */
+  --border: rgb(150 180 220 / 0.16);
+  --border-strong: rgb(var(--brand-rgb) / 0.4);
+  --primary: var(--brand); /* 兼容旧引用 */
+  --primary-soft: rgb(var(--brand-rgb) / 0.1);
+
+  /* 语义色：成功 / 警示 / 危险 / 信息 */
+  --success-rgb: 111 219 164; /* #6fdba4 */
+  --warning-rgb: 242 198 109; /* #f2c66d */
+  --danger-rgb: 255 143 143; /* #ff8f8f */
+  --info-rgb: 127 208 255;
+  --success: rgb(var(--success-rgb));
+  --warning: rgb(var(--warning-rgb));
+  --danger: rgb(var(--danger-rgb));
+  --info: rgb(var(--info-rgb));
 
   --radius: 12px;
-  --glow: 0 0 18px rgba(0, 255, 255, 0.4);
-  --glow-soft: 0 0 10px rgba(0, 255, 255, 0.22);
+  --glow: 0 0 14px rgb(var(--brand-rgb) / 0.22);
+  --glow-soft: 0 0 8px rgb(var(--brand-rgb) / 0.12);
   --shadow-md: 0 8px 28px rgba(0, 0, 0, 0.5);
   --max-width: 1080px;
 }
@@ -78,17 +97,17 @@ body::after {
   z-index: -1;
   pointer-events: none;
   background-image: radial-gradient(
-      rgba(0, 255, 255, 0.05) 1px,
+      rgb(var(--brand-rgb) / 0.05) 1px,
       transparent 1.4px
     ),
     radial-gradient(
       circle at 22% 30%,
-      rgba(127, 208, 255, 0.1),
+      rgb(var(--accent-rgb) / 0.1),
       transparent 42%
     ),
     radial-gradient(
       circle at 78% 68%,
-      rgba(0, 255, 255, 0.08),
+      rgb(var(--brand-rgb) / 0.08),
       transparent 45%
     ),
     radial-gradient(
@@ -100,7 +119,7 @@ body::after {
 }
 
 ::selection {
-  background: rgba(0, 255, 255, 0.3);
+  background: rgb(var(--brand-rgb) / 0.3);
   color: #ffffff;
 }
 
@@ -134,7 +153,7 @@ a:hover {
   background: rgba(10, 15, 36, 0.55);
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
-  border-bottom: 1px solid rgba(0, 255, 255, 0.18);
+  border-bottom: 1px solid rgb(var(--brand-rgb) / 0.18);
 }
 
 .header-inner {
@@ -160,7 +179,7 @@ a:hover {
 
 .brand-logo {
   font-size: 1.4rem;
-  filter: drop-shadow(0 0 8px rgba(0, 255, 255, 0.5));
+  filter: drop-shadow(0 0 8px rgb(var(--brand-rgb) / 0.28));
 }
 
 /* 导航 */
@@ -183,7 +202,7 @@ a:hover {
 .site-footer {
   margin-top: 48px;
   padding: 24px 0;
-  border-top: 1px solid rgba(0, 255, 255, 0.15);
+  border-top: 1px solid rgb(var(--brand-rgb) / 0.15);
   color: var(--text-muted);
   font-size: 0.9rem;
   text-align: center;
@@ -204,7 +223,7 @@ a:hover {
   margin: 0 0 8px;
   font-size: 1.9rem;
   color: var(--text);
-  text-shadow: 0 0 14px rgba(0, 255, 255, 0.45);
+  text-shadow: 0 0 14px rgb(var(--brand-rgb) / 0.25);
 }
 
 .hero p {
@@ -261,7 +280,7 @@ a:hover {
   height: 22px;
   border: none;
   border-radius: 50%;
-  background: rgba(0, 255, 255, 0.16);
+  background: rgb(var(--brand-rgb) / 0.16);
   color: var(--primary);
   font-size: 0.85rem;
   line-height: 1;
@@ -273,18 +292,18 @@ a:hover {
 }
 
 .clear-btn:hover {
-  background: rgba(0, 255, 255, 0.32);
-  box-shadow: 0 0 8px rgba(0, 255, 255, 0.5);
+  background: rgb(var(--brand-rgb) / 0.32);
+  box-shadow: 0 0 8px rgb(var(--brand-rgb) / 0.28);
 }
 
 /* 搜索命中高亮：青色加粗 */
 mark.highlight {
-  background: rgba(0, 255, 255, 0.16);
-  color: #00ffff;
+  background: rgb(var(--brand-rgb) / 0.16);
+  color: var(--brand);
   font-weight: 700;
   padding: 0 2px;
   border-radius: 3px;
-  text-shadow: 0 0 8px rgba(0, 255, 255, 0.6);
+  text-shadow: 0 0 8px rgb(var(--brand-rgb) / 0.33);
 }
 
 .filter-row {
@@ -342,9 +361,9 @@ mark.highlight {
   background: var(--primary-soft);
   border-color: var(--primary);
   color: var(--primary);
-  text-shadow: 0 0 8px rgba(0, 255, 255, 0.8);
-  box-shadow: 0 0 0 1px rgba(0, 255, 255, 0.55), 0 0 14px rgba(0, 255, 255, 0.45),
-    inset 0 0 12px rgba(0, 255, 255, 0.2);
+  text-shadow: 0 0 8px rgb(var(--brand-rgb) / 0.44);
+  box-shadow: 0 0 0 1px rgb(var(--brand-rgb) / 0.3), 0 0 14px rgb(var(--brand-rgb) / 0.25),
+    inset 0 0 12px rgb(var(--brand-rgb) / 0.11);
 }
 
 .tag-group {
@@ -365,7 +384,7 @@ mark.highlight {
   font-size: 0.85rem;
   border: 1px solid var(--border);
   border-radius: 999px;
-  background: rgba(0, 255, 255, 0.06);
+  background: rgb(var(--brand-rgb) / 0.06);
   color: var(--accent);
   cursor: pointer;
   transition: all 0.15s;
@@ -381,9 +400,9 @@ mark.highlight {
   background: var(--primary-soft);
   border-color: var(--primary);
   color: var(--primary);
-  text-shadow: 0 0 8px rgba(0, 255, 255, 0.8);
-  box-shadow: 0 0 0 1px rgba(0, 255, 255, 0.55), 0 0 14px rgba(0, 255, 255, 0.45),
-    inset 0 0 10px rgba(0, 255, 255, 0.2);
+  text-shadow: 0 0 8px rgb(var(--brand-rgb) / 0.44);
+  box-shadow: 0 0 0 1px rgb(var(--brand-rgb) / 0.3), 0 0 14px rgb(var(--brand-rgb) / 0.25),
+    inset 0 0 10px rgb(var(--brand-rgb) / 0.11);
 }
 
 .tag-toggle {
@@ -461,46 +480,53 @@ mark.highlight {
 }
 
 .badge-molecular {
-  background: rgba(0, 200, 255, 0.15);
-  color: #7fd0ff;
-  border-color: rgba(0, 200, 255, 0.3);
+  background: rgb(var(--info-rgb) / 0.14);
+  color: var(--accent);
+  border-color: rgb(var(--info-rgb) / 0.3);
 }
 
 .badge-cell {
-  background: rgba(255, 100, 180, 0.15);
-  color: #ff9ecb;
-  border-color: rgba(255, 100, 180, 0.3);
+  background: rgb(242 143 193 / 0.14);
+  color: #f7a8c9;
+  border-color: rgb(242 143 193 / 0.3);
 }
 
 .badge-protein {
-  background: rgba(255, 180, 60, 0.15);
-  color: #ffcc80;
-  border-color: rgba(255, 180, 60, 0.3);
+  background: rgb(var(--warning-rgb) / 0.15);
+  color: var(--warning);
+  border-color: rgb(var(--warning-rgb) / 0.3);
 }
 
 .badge-synthetic {
-  background: linear-gradient(135deg, rgba(168, 85, 247, 0.28), rgba(99, 102, 241, 0.28));
-  color: #d8b4fe;
-  border-color: rgba(168, 85, 247, 0.5);
-  text-shadow: 0 0 8px rgba(168, 85, 247, 0.6);
+  background: linear-gradient(135deg, rgba(168, 85, 247, 0.22), rgba(99, 102, 241, 0.22));
+  color: #cdb9fc;
+  border-color: rgba(168, 85, 247, 0.4);
+  text-shadow: none;
 }
 
 .badge-beginner {
-  background: rgba(80, 220, 140, 0.15);
-  color: #7fe6a8;
-  border-color: rgba(80, 220, 140, 0.3);
+  background: rgb(var(--success-rgb) / 0.15);
+  color: var(--success);
+  border-color: rgb(var(--success-rgb) / 0.3);
 }
 
 .badge-intermediate {
-  background: rgba(255, 220, 80, 0.15);
-  color: #ffe082;
-  border-color: rgba(255, 220, 80, 0.3);
+  background: rgb(var(--warning-rgb) / 0.15);
+  color: var(--warning);
+  border-color: rgb(var(--warning-rgb) / 0.3);
 }
 
 .badge-advanced {
-  background: rgba(255, 100, 100, 0.15);
-  color: #ff9a9a;
-  border-color: rgba(255, 100, 100, 0.3);
+  background: rgb(var(--danger-rgb) / 0.15);
+  color: var(--danger);
+  border-color: rgb(var(--danger-rgb) / 0.3);
+}
+
+/* 发酵方向：麸曲土金色 */
+.badge-fermentation {
+  background: rgb(212 167 106 / 0.14);
+  color: #d9b078;
+  border-color: rgb(212 167 106 / 0.3);
 }
 
 .card-title {
@@ -567,7 +593,7 @@ mark.highlight {
   margin: 12px 0 6px;
   font-size: 1.7rem;
   color: var(--text);
-  text-shadow: 0 0 14px rgba(0, 255, 255, 0.45);
+  text-shadow: 0 0 14px rgb(var(--brand-rgb) / 0.25);
 }
 
 .detail-meta {
@@ -581,7 +607,7 @@ mark.highlight {
   padding-left: 10px;
   border-left: 4px solid var(--primary);
   color: var(--text);
-  text-shadow: 0 0 10px rgba(0, 255, 255, 0.35);
+  text-shadow: 0 0 10px rgb(var(--brand-rgb) / 0.19);
 }
 
 /* 步骤 */
@@ -610,7 +636,7 @@ mark.highlight {
   color: var(--primary);
   font-size: 0.85rem;
   font-weight: 700;
-  box-shadow: inset 0 0 8px rgba(0, 255, 255, 0.15);
+  box-shadow: inset 0 0 8px rgb(var(--brand-rgb) / 0.08);
 }
 
 .step-desc {
@@ -620,7 +646,7 @@ mark.highlight {
 
 .step-note {
   margin: 6px 0 0 32px;
-  color: #ffcc80;
+  color: var(--warning);
   font-size: 0.9rem;
 }
 
@@ -656,7 +682,7 @@ mark.highlight {
 
 .print-btn:hover {
   box-shadow: var(--glow);
-  background: rgba(0, 255, 255, 0.2);
+  background: rgb(var(--brand-rgb) / 0.2);
 }
 
 .checklist-hint {
@@ -801,9 +827,9 @@ mark.highlight {
 }
 
 .ra-normal {
-  background: rgba(60, 220, 140, 0.07);
-  border: 1px solid rgba(60, 220, 140, 0.25);
-  border-left: 4px solid #34d399;
+  background: rgb(var(--success-rgb) / 0.07);
+  border: 1px solid rgb(var(--success-rgb) / 0.25);
+  border-left: 4px solid var(--success);
   border-radius: 8px;
   padding: 14px 16px;
   margin-bottom: 18px;
@@ -813,7 +839,7 @@ mark.highlight {
 .ra-abnormal h3 {
   margin: 0 0 10px;
   font-size: 1rem;
-  color: #7fe6a8;
+  color: var(--success);
 }
 
 .ra-example {
@@ -828,7 +854,7 @@ mark.highlight {
 }
 
 .ra-interpretation strong {
-  color: #7fe6a8;
+  color: var(--success);
 }
 
 .ra-abnormal .ra-list {
@@ -839,7 +865,7 @@ mark.highlight {
 
 .ra-list li {
   border: 1px solid rgba(255, 100, 100, 0.25);
-  border-left: 4px solid #f87171;
+  border-left: 4px solid var(--danger);
   border-radius: 8px;
   padding: 12px 14px;
   margin-bottom: 10px;
@@ -860,7 +886,7 @@ mark.highlight {
   height: 24px;
   border-radius: 50%;
   background: rgba(255, 100, 100, 0.18);
-  color: #ff9a9a;
+  color: var(--danger);
   font-size: 0.85rem;
   font-weight: 700;
   flex-shrink: 0;
@@ -878,7 +904,7 @@ mark.highlight {
 }
 
 .ra-cause strong {
-  color: #ff9a9a;
+  color: var(--danger);
 }
 
 /* 前置知识 / 技能模块 */
@@ -905,7 +931,7 @@ mark.highlight {
   margin: 28px 0 6px;
   font-size: 1.7rem;
   color: var(--text);
-  text-shadow: 0 0 14px rgba(0, 255, 255, 0.45);
+  text-shadow: 0 0 14px rgb(var(--brand-rgb) / 0.25);
 }
 
 .page-header p {
@@ -964,7 +990,7 @@ mark.highlight {
   margin: 0 0 16px;
   font-size: 1.15rem;
   color: var(--text);
-  text-shadow: 0 0 10px rgba(0, 255, 255, 0.35);
+  text-shadow: 0 0 10px rgb(var(--brand-rgb) / 0.19);
 }
 
 .path-timeline {
@@ -995,7 +1021,7 @@ mark.highlight {
   font-size: 0.85rem;
   font-weight: 700;
   border: 1px solid var(--border-strong);
-  box-shadow: 0 0 10px rgba(0, 255, 255, 0.4);
+  box-shadow: 0 0 10px rgb(var(--brand-rgb) / 0.22);
 }
 
 .path-card {
@@ -1088,7 +1114,7 @@ mark.highlight {
 }
 
 .graph-content g.node:hover {
-  filter: drop-shadow(0 0 6px rgba(0, 255, 255, 0.55));
+  filter: drop-shadow(0 0 6px rgb(var(--brand-rgb) / 0.3));
 }
 
 /* 依赖图节点卡片：圆角 + 细描边 + 底部柔投影（配合 mermaid themeVariables 的 mainBkg/nodeBorder/nodeTextColor） */
@@ -1132,19 +1158,19 @@ mark.highlight {
 }
 
 .legend-done {
-  background: rgba(251, 191, 36, 0.22);
-  border: 1.5px solid #fbbf24;
+  background: rgb(var(--warning-rgb) / 0.22);
+  border: 1.5px solid var(--warning);
   box-shadow: 0 0 8px rgba(251, 191, 36, 0.55);
 }
 
 .legend-planned {
   background: #1e293b;
-  border: 1.5px solid #60a5fa;
+  border: 1.5px solid var(--info);
 }
 
 .legend-difficulty {
-  background: rgba(239, 68, 68, 0.22);
-  border: 1.5px solid #f87171;
+  background: rgb(var(--danger-rgb) / 0.22);
+  border: 1.5px solid var(--danger);
   box-shadow: 0 0 8px rgba(239, 68, 68, 0.55);
 }
 
@@ -1155,8 +1181,8 @@ mark.highlight {
 
 /* 状态着色需 !important 覆盖 mermaid 注入的 `#svgId .node rect{...}` 高特异性规则 */
 .graph-content g.node.status-done rect {
-  fill: rgba(251, 191, 36, 0.22) !important;
-  stroke: #fbbf24 !important;
+  fill: rgb(var(--warning-rgb) / 0.22) !important;
+  stroke: var(--warning) !important;
   stroke-width: 1.5px !important;
   filter: drop-shadow(0 0 12px rgba(251, 191, 36, 0.6)) drop-shadow(0 6px 16px rgba(0, 0, 0, 0.5)) !important;
 }
@@ -1164,14 +1190,14 @@ mark.highlight {
 .graph-content g.node.status-done text { fill: #fde68a !important; }
 
 .graph-content g.node.status-planned rect {
-  stroke: #60a5fa !important;
+  stroke: var(--info) !important;
   stroke-width: 1.5px !important;
-  filter: drop-shadow(0 0 8px rgba(96, 165, 250, 0.45)) drop-shadow(0 6px 16px rgba(0, 0, 0, 0.5)) !important;
+  filter: drop-shadow(0 0 8px rgb(var(--info-rgb) / 0.45)) drop-shadow(0 6px 16px rgba(0, 0, 0, 0.5)) !important;
 }
 
 .graph-content g.node.status-difficulty rect {
-  fill: rgba(239, 68, 68, 0.22) !important;
-  stroke: #f87171 !important;
+  fill: rgb(var(--danger-rgb) / 0.22) !important;
+  stroke: var(--danger) !important;
   stroke-width: 1.5px !important;
   filter: drop-shadow(0 0 12px rgba(239, 68, 68, 0.6)) drop-shadow(0 6px 16px rgba(0, 0, 0, 0.5)) !important;
 }
@@ -1218,7 +1244,7 @@ mark.highlight {
   border-color: var(--primary);
   color: #ffffff;
   background: var(--primary-soft);
-  box-shadow: 0 0 0 1px rgba(0, 255, 255, 0.5), 0 0 12px rgba(0, 255, 255, 0.4);
+  box-shadow: 0 0 0 1px rgb(var(--brand-rgb) / 0.28), 0 0 12px rgb(var(--brand-rgb) / 0.22);
 }
 
 .graph-note {
@@ -1240,18 +1266,18 @@ mark.highlight {
   font-weight: 700;
   line-height: 1;
   letter-spacing: 0.06em;
-  background: linear-gradient(90deg, #00ffff, #7fd0ff, #b79cff);
+  background: linear-gradient(90deg, var(--brand), var(--accent), #b79cff);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
-  filter: drop-shadow(0 0 12px rgba(0, 255, 255, 0.45));
+  filter: drop-shadow(0 0 12px rgb(var(--brand-rgb) / 0.25));
 }
 
 .notfound h1 {
   margin: 12px 0 8px;
   font-size: 1.4rem;
   color: var(--text);
-  text-shadow: 0 0 14px rgba(0, 255, 255, 0.45);
+  text-shadow: 0 0 14px rgb(var(--brand-rgb) / 0.25);
 }
 
 .notfound-text {
@@ -1284,7 +1310,7 @@ mark.highlight {
 
 .notfound-actions a:last-child {
   background: rgba(255, 255, 255, 0.08);
-  border: 1px solid rgba(0, 255, 255, 0.25);
+  border: 1px solid rgb(var(--brand-rgb) / 0.25);
   color: var(--accent);
 }
 
@@ -1399,7 +1425,7 @@ mark.highlight {
   margin: 0;
   font-size: 1.15rem;
   color: var(--text);
-  text-shadow: 0 0 10px rgba(0, 255, 255, 0.4);
+  text-shadow: 0 0 10px rgb(var(--brand-rgb) / 0.22);
 }
 
 .tool-card-desc {
@@ -1444,10 +1470,10 @@ mark.highlight {
 /* 自动计算的目标字段（禁用态） */
 .calc-input:disabled {
   color: var(--primary);
-  background: rgba(0, 255, 255, 0.08);
+  background: rgb(var(--brand-rgb) / 0.08);
   border-color: var(--border-strong);
   cursor: not-allowed;
-  text-shadow: 0 0 8px rgba(0, 255, 255, 0.6);
+  text-shadow: 0 0 8px rgb(var(--brand-rgb) / 0.33);
 }
 
 .calc-seg {
@@ -1478,9 +1504,9 @@ mark.highlight {
   background: var(--primary-soft);
   border-color: var(--primary);
   color: var(--primary);
-  text-shadow: 0 0 8px rgba(0, 255, 255, 0.8);
-  box-shadow: 0 0 0 1px rgba(0, 255, 255, 0.55), 0 0 14px rgba(0, 255, 255, 0.45),
-    inset 0 0 12px rgba(0, 255, 255, 0.2);
+  text-shadow: 0 0 8px rgb(var(--brand-rgb) / 0.44);
+  box-shadow: 0 0 0 1px rgb(var(--brand-rgb) / 0.3), 0 0 14px rgb(var(--brand-rgb) / 0.25),
+    inset 0 0 12px rgb(var(--brand-rgb) / 0.11);
 }
 
 .calc-results {
@@ -1497,7 +1523,7 @@ mark.highlight {
   padding: 7px 12px;
   font-size: 0.9rem;
   background: rgba(10, 15, 36, 0.35);
-  border: 1px solid rgba(0, 255, 255, 0.12);
+  border: 1px solid rgb(var(--brand-rgb) / 0.12);
   border-radius: 8px;
 }
 
@@ -1509,7 +1535,7 @@ mark.highlight {
 .calc-row strong {
   color: var(--primary);
   font-variant-numeric: tabular-nums;
-  text-shadow: 0 0 8px rgba(0, 255, 255, 0.55);
+  text-shadow: 0 0 8px rgb(var(--brand-rgb) / 0.3);
 }
 
 .calc-row--water strong {
@@ -1524,14 +1550,14 @@ mark.highlight {
 .calc-hint {
   margin: 0;
   font-size: 0.85rem;
-  color: #fbbf24;
+  color: var(--warning);
 }
 
 .calc-subtitle {
   margin: 4px 0 0;
   font-size: 0.85rem;
   color: var(--accent);
-  text-shadow: 0 0 8px rgba(0, 255, 255, 0.3);
+  text-shadow: 0 0 8px rgb(var(--brand-rgb) / 0.17);
 }
 
 .calc-note {
@@ -1587,7 +1613,7 @@ mark.highlight {
   border-color: var(--primary);
   background: var(--primary);
   color: #03151f;
-  box-shadow: 0 0 14px rgba(0, 255, 255, 0.5);
+  box-shadow: 0 0 14px rgb(var(--brand-rgb) / 0.28);
 }
 
 .status-btn--clear.is-active {
@@ -1625,7 +1651,7 @@ mark.highlight {
   font-weight: 700;
   line-height: 1.1;
   color: var(--text);
-  text-shadow: 0 0 12px rgba(0, 255, 255, 0.35);
+  text-shadow: 0 0 12px rgb(var(--brand-rgb) / 0.19);
 }
 
 .stat-label {
@@ -1635,17 +1661,17 @@ mark.highlight {
 }
 
 .stat-value.stat-done {
-  color: #7fe6a8;
+  color: var(--success);
   text-shadow: 0 0 12px rgba(126, 230, 168, 0.4);
 }
 
 .stat-value.stat-planned {
-  color: #7fd0ff;
-  text-shadow: 0 0 12px rgba(127, 208, 255, 0.4);
+  color: var(--accent);
+  text-shadow: 0 0 12px rgb(var(--accent-rgb) / 0.22);
 }
 
 .stat-value.stat-difficulty {
-  color: #ff9ecb;
+  color: #f7a8c9;
   text-shadow: 0 0 12px rgba(255, 158, 203, 0.4);
 }
 
@@ -1897,15 +1923,15 @@ mark.highlight {
 }
 
 .quiz-option.is-correct {
-  border-color: #34d399;
-  background: rgba(52, 211, 153, 0.15);
-  color: #7fe6a8;
+  border-color: var(--success);
+  background: rgb(var(--success-rgb) / 0.15);
+  color: var(--success);
 }
 
 .quiz-option.is-wrong {
-  border-color: #f87171;
+  border-color: var(--danger);
   background: rgba(248, 113, 113, 0.15);
-  color: #ff9a9a;
+  color: var(--danger);
 }
 
 .quiz-feedback {
@@ -1922,11 +1948,11 @@ mark.highlight {
 }
 
 .quiz-verdict.ok {
-  color: #7fe6a8;
+  color: var(--success);
 }
 
 .quiz-verdict.no {
-  color: #ff9a9a;
+  color: var(--danger);
 }
 
 .quiz-explanation {
@@ -1952,7 +1978,7 @@ mark.highlight {
 .quiz-next:hover,
 .quiz-retry:hover {
   box-shadow: var(--glow);
-  background: rgba(0, 255, 255, 0.2);
+  background: rgb(var(--brand-rgb) / 0.2);
 }
 
 .quiz-result {
@@ -1964,7 +1990,7 @@ mark.highlight {
   font-size: 2rem;
   font-weight: 700;
   color: var(--text);
-  text-shadow: 0 0 14px rgba(0, 255, 255, 0.4);
+  text-shadow: 0 0 14px rgb(var(--brand-rgb) / 0.22);
 }
 
 .quiz-rate {
@@ -1998,7 +2024,7 @@ mark.highlight {
   margin: 0;
   font-size: 1.3rem;
   color: var(--text);
-  text-shadow: 0 0 12px rgba(0, 255, 255, 0.4);
+  text-shadow: 0 0 12px rgb(var(--brand-rgb) / 0.22);
 }
 
 .mastery-hint {
@@ -2045,8 +2071,8 @@ mark.highlight {
 .due-summary-count {
   padding: 2px 12px;
   border-radius: 999px;
-  background: rgba(255, 183, 77, 0.2);
-  color: #ffcc80;
+  background: rgb(var(--warning-rgb) / 0.2);
+  color: var(--warning);
   font-size: 0.8rem;
   font-weight: 600;
   white-space: nowrap;
@@ -2078,7 +2104,7 @@ mark.highlight {
   gap: 14px;
   flex-wrap: wrap;
   padding: 14px 16px;
-  border: 1px solid rgba(255, 183, 77, 0.35);
+  border: 1px solid rgb(var(--warning-rgb) / 0.35);
   border-radius: var(--radius);
   background: rgba(255, 183, 77, 0.08);
   color: inherit;
@@ -2086,7 +2112,7 @@ mark.highlight {
 }
 
 .due-item:hover {
-  border-color: rgba(255, 183, 77, 0.6);
+  border-color: rgb(var(--warning-rgb) / 0.35);
   box-shadow: 0 0 14px rgba(255, 183, 77, 0.3);
   text-decoration: none;
   color: inherit;
@@ -2106,8 +2132,8 @@ mark.highlight {
   margin-left: auto;
   padding: 4px 12px;
   border-radius: 999px;
-  background: rgba(255, 183, 77, 0.2);
-  color: #ffcc80;
+  background: rgb(var(--warning-rgb) / 0.2);
+  color: var(--warning);
   font-size: 0.8rem;
   font-weight: 600;
   white-space: nowrap;
@@ -2176,7 +2202,7 @@ mark.highlight {
   height: 100%;
   border-radius: 999px;
   background: var(--primary);
-  box-shadow: 0 0 8px rgba(0, 255, 255, 0.5);
+  box-shadow: 0 0 8px rgb(var(--brand-rgb) / 0.28);
 }
 
 .m-num {
@@ -2208,21 +2234,21 @@ mark.highlight {
 
 /* 掌握度等级配色：绿=已掌握 / 黄=复习中 / 橙=待复习 / 灰=未学习 */
 .m-level-mastered {
-  background: rgba(52, 211, 153, 0.15);
-  color: #7fe6a8;
-  border-color: rgba(52, 211, 153, 0.35);
+  background: rgb(var(--success-rgb) / 0.15);
+  color: var(--success);
+  border-color: rgb(var(--success-rgb) / 0.35);
 }
 
 .m-level-reviewing {
-  background: rgba(255, 220, 80, 0.15);
-  color: #ffe082;
-  border-color: rgba(255, 220, 80, 0.35);
+  background: rgb(var(--warning-rgb) / 0.15);
+  color: var(--warning);
+  border-color: rgb(var(--warning-rgb) / 0.35);
 }
 
 .m-level-due {
   background: rgba(255, 183, 77, 0.15);
-  color: #ffcc80;
-  border-color: rgba(255, 183, 77, 0.35);
+  color: var(--warning);
+  border-color: rgb(var(--warning-rgb) / 0.35);
 }
 
 .m-level-unlearned {
@@ -2350,7 +2376,7 @@ mark.highlight {
 
 .section-nav {
   position: sticky;
-  top: 60px;
+  top: var(--header-height, 60px);
   z-index: 9;
   display: flex;
   gap: 6px;
@@ -2360,7 +2386,7 @@ mark.highlight {
   background: rgba(10, 15, 36, 0.75);
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
-  border-bottom: 1px solid rgba(0, 255, 255, 0.14);
+  border-bottom: 1px solid rgb(var(--brand-rgb) / 0.14);
   scrollbar-width: none;
 }
 
@@ -2393,15 +2419,5 @@ mark.highlight {
 }
 
 [data-nav] {
-  scroll-margin-top: 120px;
-}
-
-@media (max-width: 640px) {
-  .section-nav {
-    top: 88px;
-  }
-
-  [data-nav] {
-    scroll-margin-top: 140px;
-  }
+  scroll-margin-top: calc(var(--header-height, 60px) + 60px);
 }

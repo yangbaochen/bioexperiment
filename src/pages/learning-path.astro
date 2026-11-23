@@ -151,15 +151,16 @@ const mermaidDefinition = [
           startOnLoad: false,
           theme: 'dark',
           flowchart: { useMaxWidth: false },
+          // mermaid themeVariables 不支持 CSS 变量，改主题色时需与 global.css 的 --brand-rgb 同步
           themeVariables: {
-            lineColor: '#00ffff',
-            arrowheadColor: '#00ffff',
-            mainBkg: '#1E293B',
-            nodeBorder: 'rgba(147, 197, 253, 0.35)',
-            nodeTextColor: '#E2E8F0',
-            primaryColor: '#1E293B',
-            primaryBorderColor: 'rgba(147, 197, 253, 0.35)',
-            primaryTextColor: '#E2E8F0',
+            lineColor: '#56e2e0',
+            arrowheadColor: '#56e2e0',
+            mainBkg: '#16294d',
+            nodeBorder: 'rgba(150, 180, 220, 0.28)',
+            nodeTextColor: '#e8eef8',
+            primaryColor: '#16294d',
+            primaryBorderColor: 'rgba(150, 180, 220, 0.28)',
+            primaryTextColor: '#e8eef8',
           },
         });
         await mermaid.run({ querySelector: '.mermaid' });

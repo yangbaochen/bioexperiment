@@ -102,6 +102,14 @@
     {
       "slug": "flow-cytometry",
       "name": "流式细胞术检测"
+    },
+    {
+      "slug": "cell-seeding-density",
+      "name": "细胞铺板与接种密度换算"
+    },
+    {
+      "slug": "bioreactor-cell-culture-basics",
+      "name": "细胞大规模培养与生物反应器基础"
     }
   ],
   "prerequisites": [

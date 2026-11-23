@@ -108,6 +108,14 @@
     {
       "slug": "bca-assay",
       "name": "BCA 蛋白浓度测定"
+    },
+    {
+      "slug": "elisa-sandwich-assay",
+      "name": "ELISA（双抗体夹心法检测蛋白）"
+    },
+    {
+      "slug": "glycoprotein-glycosylation-analysis",
+      "name": "重组蛋白分泌表达检测与糖基化分析（SDS-PAGE / PNGase F）"
     }
   ],
   "prerequisites": [

@@ -121,6 +121,10 @@
     {
       "slug": "pcr",
       "name": "聚合酶链式反应（PCR）"
+    },
+    {
+      "slug": "sanger-sequencing-validation",
+      "name": "Sanger 测序与序列比对确认"
     }
   ],
   "prerequisites": [

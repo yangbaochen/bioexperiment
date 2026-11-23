@@ -334,6 +334,7 @@ const quizQuestions = getQuizBySlug(experiment.slug);
 
   <script>
     const sectionNav = document.getElementById('section-nav');
+    const header = document.querySelector('.site-header');
     const sections = Array.from(
       document.querySelectorAll('.experiment-detail [data-nav]'),
     );
@@ -348,6 +349,17 @@ const quizQuestions = getQuizBySlug(experiment.slug);
 
       const links = Array.from(sectionNav.querySelectorAll('a'));
 
+      const syncHeaderHeight = () => {
+        if (header) {
+          document.documentElement.style.setProperty(
+            '--header-height',
+            `${header.offsetHeight}px`,
+          );
+        }
+      };
+      syncHeaderHeight();
+      window.addEventListener('resize', syncHeaderHeight, { passive: true });
+
       links.forEach((link) => {
         link.addEventListener('click', (event) => {
           event.preventDefault();
@@ -356,23 +368,30 @@ const quizQuestions = getQuizBySlug(experiment.slug);
         });
       });
 
-      const observer = new IntersectionObserver(
-        (entries) => {
-          entries.forEach((entry) => {
-            if (entry.isIntersecting) {
-              links.forEach((link) => {
-                link.classList.toggle(
-                  'active',
-                  link.getAttribute('href') === '#' + entry.target.id,
-                );
-              });
+      let ticking = false;
+      const highlight = () => {
+        if (ticking) return;
+        ticking = true;
+        requestAnimationFrame(() => {
+          const top = (header?.offsetHeight ?? 60) + 60;
+          let current = sections[0]?.id;
+          sections.forEach((section) => {
+            if (section.getBoundingClientRect().top <= top) {
+              current = section.id;
             }
           });
-        },
-        { rootMargin: '-140px 0px -60% 0px' },
-      );
+          links.forEach((link) => {
+            link.classList.toggle(
+              'active',
+              link.getAttribute('href') === '#' + current,
+            );
+          });
+          ticking = false;
+        });
+      };
 
-      sections.forEach((section) => observer.observe(section));
+      window.addEventListener('scroll', highlight, { passive: true });
+      highlight();
     }
   </script>
 

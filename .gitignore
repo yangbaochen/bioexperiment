@@ -26,3 +26,7 @@ pnpm-debug.log*
 .tmp-softzhu/
 dist-v1.0.0.zip
 docs/screenshots/
+
+# 本地临时备份/调试脚本
+.tmp-theme-backup/
+.tmp-*/

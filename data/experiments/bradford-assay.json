@@ -1,0 +1,176 @@
+{
+  "slug": "bradford-assay",
+  "name": "Bradford 蛋白浓度测定",
+  "direction": "蛋白",
+  "difficulty": "入门",
+  "tags": [
+    "蛋白定量",
+    "比色法",
+    "标准曲线"
+  ],
+  "estimatedTime": "约 30–45 分钟",
+  "purpose": "用考马斯亮蓝 G-250 比色法快速测定蛋白样品浓度，与 BCA 法互为方法学补充，用于酶液、纯化组分与细胞裂解物的蛋白定量。",
+  "principle": "考马斯亮蓝 G-250 在酸性条件下以红色阳离子形式存在（λmax ≈ 470 nm）；与蛋白质结合（主要结合精氨酸与芳香族残基）后转为蓝色阴离子（λmax = 595 nm）。结合态染料在 595 nm 的吸光度与蛋白浓度在约 0–1 mg/mL 范围内近似线性，以 BSA 标准品建立标准曲线即可定量未知样品。",
+  "steps": [
+    {
+      "title": "标准品配制",
+      "description": "用 BSA 储液配制 0–1 mg/mL 梯度标准（如 0、0.125、0.25、0.5、0.75、1.0 mg/mL）。"
+    },
+    {
+      "title": "样品稀释",
+      "description": "将待测样品适当稀释，使其浓度落在标准曲线中段（约 0.2–0.8 mg/mL）。"
+    },
+    {
+      "title": "加样反应",
+      "description": "96 孔板每孔加 5 µL 样品（或标准品）+ 250 µL Bradford 染液，设 3 个复孔；试管法则按 20 µL + 1 mL。",
+      "note": "加样后避免振荡起泡，气泡干扰吸光度读数。"
+    },
+    {
+      "title": "孵育显色",
+      "description": "室温反应 5–10 分钟，全程在 1 小时内完成读数。"
+    },
+    {
+      "title": "读取吸光度",
+      "description": "酶标仪或分光光度计测定 595 nm 吸光度，以试剂空白调零。"
+    },
+    {
+      "title": "标准曲线与回归",
+      "description": "以标准品浓度对 A595 作线性回归，要求 R² > 0.99。"
+    },
+    {
+      "title": "计算浓度",
+      "description": "将样品 A595 代入回归方程，乘以稀释倍数得原始浓度。"
+    }
+  ],
+  "reagents": [
+    {
+      "name": "Bradford 染液（考马斯亮蓝 G-250）"
+    },
+    {
+      "name": "BSA 标准品",
+      "concentration": "2 mg/mL 储液"
+    },
+    {
+      "name": "待测蛋白样品"
+    },
+    {
+      "name": "去离子水 / 缓冲液"
+    }
+  ],
+  "instruments": [
+    "酶标仪 / 分光光度计（595 nm）",
+    "96 孔板或比色皿",
+    "微量移液器",
+    "涡旋振荡器"
+  ],
+  "safetyTips": [
+    "Bradford 染液含甲醇与磷酸，操作佩戴手套与护目镜。",
+    "染液废液按实验室化学废液分类回收。"
+  ],
+  "expectedResults": "标准曲线 R² > 0.99 且线性良好；样品 3 复孔 CV < 5%；测定值与样品实际浓度吻合（可接受 ±10%）。对同一样品，BSA 定标与 Bradford 的结果可能与 BCA 存在系统性差异，属方法固有特性。",
+  "resultAnalysis": {
+    "normal": {
+      "example": "BSA 标准曲线 y = 0.62x + 0.03（R² = 0.997）；样品 1:10 稀释后 A595 = 0.35，代入得 0.52 mg/mL，乘稀释倍数为 5.2 mg/mL；3 复孔 CV 3.1%。",
+      "interpretation": "显色稳定、曲线合格、重复性好，定量结果可信，可直接用于酶比活计算与上样量换算。"
+    },
+    "abnormal": [
+      {
+        "phenomenon": "高浓度标准点偏离直线（曲线下弯）",
+        "cause": "超过染料与蛋白结合的线性范围（>1 mg/mL）。"
+      },
+      {
+        "phenomenon": "样品测得浓度与 BCA 差异显著",
+        "cause": "Bradford 对不同蛋白的响应差异大（氨基酸组成不同），BSA 定标对免疫球蛋白等可偏差达 ±50%。"
+      },
+      {
+        "phenomenon": "样品含去垢剂时结果异常",
+        "cause": "SDS、Triton X-100 等去垢剂强烈干扰 Bradford 显色。"
+      },
+      {
+        "phenomenon": "吸光度随时间漂移",
+        "cause": "反应后放置过久，蛋白-染料复合物缓慢聚集或沉淀。"
+      }
+    ]
+  },
+  "relatedExperiments": [
+    {
+      "slug": "bca-assay",
+      "name": "BCA 蛋白浓度测定"
+    },
+    {
+      "slug": "oryzae-crude-enzyme-extraction",
+      "name": "米曲霉粗酶液制备（盐水浸提）"
+    },
+    {
+      "slug": "ni-nta-affinity",
+      "name": "Ni-NTA 亲和层析纯化蛋白"
+    }
+  ],
+  "prerequisites": [],
+  "checklist": {
+    "reagents": [
+      "Bradford 染液（室温平衡、用前颠倒混匀）",
+      "BSA 标准储液（2 mg/mL）",
+      "待测样品（融化后混匀）"
+    ],
+    "consumables": [
+      "96 孔板 / 比色皿",
+      "移液器吸头",
+      "稀释用离心管"
+    ],
+    "equipment": [
+      "酶标仪 / 分光光度计（595 nm）",
+      "移液器",
+      "计时器"
+    ],
+    "safety": [
+      "佩戴手套与护目镜操作染液",
+      "废液按化学废液回收"
+    ]
+  },
+  "troubleshooting": [
+    {
+      "phenomenon": "标准曲线线性差（R² < 0.98）",
+      "causes": [
+        "标准品配制梯度误差大",
+        "染液批间差异或过期",
+        "加样体积不一致"
+      ],
+      "solutions": [
+        "用同一支储液梯度稀释，移液器校准后操作",
+        "更换新鲜染液，每次测定同步做标准曲线",
+        "固定加样顺序与体积，设复孔取均值"
+      ]
+    },
+    {
+      "phenomenon": "样品测定值超出线性范围",
+      "causes": [
+        "样品浓度过高未稀释",
+        "样品稀释倍数估计失误"
+      ],
+      "solutions": [
+        "重新稀释样品，使读数落在曲线中段",
+        "对未知样品先做 2–3 个数量级预稀释摸范围"
+      ]
+    },
+    {
+      "phenomenon": "含去垢剂样品显色异常",
+      "causes": [
+        "SDS、Triton 等去垢剂与染料相互作用"
+      ],
+      "solutions": [
+        "改用 BCA 法（耐受低浓度去垢剂）或对样品透析/沉淀去除去垢剂后再测"
+      ]
+    }
+  ],
+  "search_keywords": [
+    "bradford",
+    "coomassie",
+    "protein assay",
+    "kaomasi",
+    "kms",
+    "danbai dingliang",
+    "dbdl",
+    "db"
+  ]
+}

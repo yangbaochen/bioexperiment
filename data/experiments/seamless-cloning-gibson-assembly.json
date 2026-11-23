@@ -1,0 +1,204 @@
+{
+  "slug": "seamless-cloning-gibson-assembly",
+  "name": "无缝克隆（Gibson 组装 / Golden Gate）",
+  "direction": "分子",
+  "difficulty": "中等",
+  "tags": [
+    "分子克隆",
+    "无缝克隆",
+    "Gibson组装"
+  ],
+  "estimatedTime": "约 1 天（引物设计与片段准备 2–3 小时，组装 1 小时，转化与鉴定过夜）",
+  "purpose": "不依赖限制性内切酶位点，通过末端同源重组或 Type IIS 酶循环切割连接，将一个或多个 PCR 片段与载体无缝拼接，用于快速构建表达载体、多点突变与多片段组装，是现代分子克隆的主流方法。",
+  "principle": "Gibson 组装：片段两端设计 15–40 bp 重叠区，外切酶从 5′ 端 chew-back 暴露出互补单链，退火配对后由聚合酶补平缺口、连接酶封口，一次反应完成多片段拼接，接口处不留任何冗余碱基。Golden Gate：利用 Type IIS 限制酶（BsaI / BsmBI）在识别位点外侧切割，产生的 4 bp 突出端由设计者自定义，切割后识别位点消失，载体与片段按预设粘端循环连接，实现一管多片段定向组装。两者的共同优势是无疤痕（scarless）、不受载体酶切位点限制、可多片段并行组装。",
+  "steps": [
+    {
+      "title": "载体线性化",
+      "description": "选择骨架载体，用单酶切或反向 PCR 线性化；酶切完成后跑胶确认完全线性化并凝胶回收，防止未切开环状载体造成高背景。",
+      "note": "未线性化完全的载体是无缝克隆假阳性的头号来源，务必回收纯化。"
+    },
+    {
+      "title": "引物设计（重叠区）",
+      "description": "为每个插入片段设计引物：3′ 端约 20 bp 特异结合片段，5′ 端加 15–25 bp 与相邻片段/载体的重叠序列；多片段组装时每个接口的重叠区熔解温度应接近（约 48–60℃）且避免发夹与二聚体。"
+    },
+    {
+      "title": "目的片段 PCR 扩增",
+      "description": "用高保真聚合酶扩增插入片段与（若用 PCR 线性化的）载体；产物跑胶确认单一条带并凝胶回收，记录各片段浓度。",
+      "note": "必须使用高保真聚合酶，普通 Taq 的 A 尾与错误率都会影响组装质量。"
+    },
+    {
+      "title": "组装反应",
+      "description": "按摩尔比 载体:片段 = 1:2–1:3 计算各组分用量（50℃ Gibson 1 小时；Golden Gate 37℃ 切割与 16℃ 连接循环 20–30 次后 60℃ 灭活酶）。"
+    },
+    {
+      "title": "转化与涂板",
+      "description": "组装产物转化感受态大肠杆菌（取 2–5 µL），恢复培养后涂布对应抗性平板，37℃ 过夜培养。"
+    },
+    {
+      "title": "菌落鉴定",
+      "description": "按菌落 PCR 流程挑克隆鉴定：无缝克隆推荐用「载体引物 + 插入引物」组合，预期阳性率通常显著高于传统酶连（60–90%）。"
+    },
+    {
+      "title": "测序确认",
+      "description": "挑取 2–3 个阳性克隆提质粒送 Sanger 测序，重点核对组装接口与重叠区序列完全正确。"
+    },
+    {
+      "title": "失败复盘",
+      "description": "若无阳性克隆，按 troubleshooting 检查重叠区设计、载体背景与片段浓度三个环节后重做。"
+    }
+  ],
+  "reagents": [
+    {
+      "name": "Gibson Assembly Master Mix（或 Golden Gate 的 T4 连接酶 + BsaI/BsmBI）"
+    },
+    {
+      "name": "线性化载体（酶切或 PCR 产物）"
+    },
+    {
+      "name": "高保真聚合酶 PCR 扩增的目的片段"
+    },
+    {
+      "name": "感受态大肠杆菌与对应抗性平板"
+    }
+  ],
+  "instruments": [
+    "PCR 仪",
+    "琼脂糖凝胶电泳系统",
+    "凝胶回收试剂盒",
+    "恒温水浴 / 温浴模块（50℃）"
+  ],
+  "safetyTips": [
+    "常规分子克隆生物安全规范：含抗性基因的重组菌与废平板高压灭菌后废弃。",
+    "操作凝胶与核酸染料佩戴手套，废液按化学废液回收。"
+  ],
+  "expectedResults": "抗性平板过夜长出数十至数百菌落；菌落 PCR 阳性率 60–90%；测序确认组装接口序列与设计完全一致，无移码、无碱基错配。",
+  "resultAnalysis": {
+    "normal": {
+      "example": "单片段组装 5 kb 载体 + 1.2 kb 插入：平板长出约 120 个菌落，随机挑 8 个做菌落 PCR，6 个扩出 1.2 kb 预期条带（阳性率 75%），测序均正确。",
+      "interpretation": "重叠区设计合理、载体线性化彻底、摩尔比合适，组装一次成功，可直接取阳性克隆提质粒用于下游。"
+    },
+    "abnormal": [
+      {
+        "phenomenon": "平板大量菌落但菌落 PCR 全部为空载体条带",
+        "cause": "载体未被完全线性化，残留环状载体转化效率远高于组装产物。"
+      },
+      {
+        "phenomenon": "组装产物转化后无菌落",
+        "cause": "重叠区熔解温度过低或存在二级结构、片段浓度比例失衡、感受态效率低。"
+      },
+      {
+        "phenomenon": "菌落 PCR 阳性但测序在接口处出现错配或缺失",
+        "cause": "重叠区设计过短（<15 bp）、外切 chew-back 过度、或 PCR 引物 5′ 端重叠区合成错误。"
+      },
+      {
+        "phenomenon": "多片段组装出现片段错排或缺失",
+        "cause": "各接口重叠区存在交叉同源（重复序列），导致错配组装。"
+      },
+      {
+        "phenomenon": "Golden Gate 反应连不上",
+        "cause": "4 bp 突出端设计不互配、Type IIS 酶失活、或载体保留了会自连的平端结构。"
+      }
+    ]
+  },
+  "relatedExperiments": [
+    {
+      "slug": "pcr",
+      "name": "聚合酶链式反应（PCR）"
+    },
+    {
+      "slug": "restriction-enzyme-digestion",
+      "name": "限制性内切酶酶切"
+    },
+    {
+      "slug": "t4-dna-ligation-transformation",
+      "name": "T4 DNA 连接与转化"
+    },
+    {
+      "slug": "colony-pcr",
+      "name": "菌落 PCR 阳性克隆鉴定"
+    },
+    {
+      "slug": "sanger-sequencing-validation",
+      "name": "Sanger 测序与序列比对确认"
+    },
+    {
+      "slug": "oryzae-recombinant-expression",
+      "name": "米曲霉重组蛋白表达（原生质体转化与筛选）"
+    },
+    {
+      "slug": "oryzae-crispr-morphology-engineering",
+      "name": "CRISPR/Cas9 米曲霉基因编辑与形态工程菌株构建（agsB 敲除）"
+    }
+  ],
+  "prerequisites": [
+    "pcr",
+    "t4-dna-ligation-transformation"
+  ],
+  "checklist": {
+    "reagents": [
+      "Gibson mix / 连接酶 + Type IIS 酶（确认未失活、未反复冻融）",
+      "线性化载体（胶回收产物）",
+      "高保真 PCR 扩增片段"
+    ],
+    "consumables": [
+      "0.2 mL PCR 管",
+      "抗性平板",
+      "设计软件记录的重叠区序列表"
+    ],
+    "equipment": [
+      "PCR 仪 / 水浴",
+      "电泳与凝胶回收系统",
+      "离心机"
+    ],
+    "safety": [
+      "重组菌与抗性平板高压灭菌废弃",
+      "含染料凝胶按化学废弃物处理"
+    ]
+  },
+  "troubleshooting": [
+    {
+      "phenomenon": "背景高（大量空载体克隆）",
+      "causes": [
+        "载体酶切不完全或 PCR 线性化模板质粒残留",
+        "载体去磷酸化缺失（酶连路线）"
+      ],
+      "solutions": [
+        "延长酶切时间并胶回收线性化载体；PCR 线性化载体需用 DpnI 消化模板质粒后再回收",
+        "酶连路线对载体 5′ 磷酸去磷酸化（无缝组装路线本身不依赖该步骤）"
+      ]
+    },
+    {
+      "phenomenon": "组装效率低 / 无克隆",
+      "causes": [
+        "重叠区 Tm 过低（<45℃）或过短",
+        "插入与载体摩尔比失衡（应 1:2–1:3）",
+        "片段纯度差（胶回收带盐或乙醇残留）"
+      ],
+      "solutions": [
+        "重新设计 20–30 bp、Tm 约 55℃ 的重叠区",
+        "用摩尔质量换算调整各组分投入量（ng = pmol × bp × 0.66）",
+        "回收产物充分晾干去除乙醇后再组装"
+      ]
+    },
+    {
+      "phenomenon": "接口处测序出现突变",
+      "causes": [
+        "引物 5′ 重叠区合成错误（引物质量）",
+        "重叠区含发夹结构导致错配修复异常"
+      ],
+      "solutions": [
+        "换引物重新合成并测序多个克隆取正确者",
+        "重新设计避开二级结构的重叠区"
+      ]
+    }
+  ],
+  "search_keywords": [
+    "gibson assembly",
+    "golden gate",
+    "seamless cloning",
+    "in-fusion",
+    "wufeng kelong",
+    "wfkl",
+    "mianlianjie"
+  ]
+}
