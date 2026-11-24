@@ -3,8 +3,15 @@ import Layout from '../layouts/Layout.astro';
 import ExperimentCard from '../components/ExperimentCard.astro';
 import { getAllExperiments } from '../lib/experiments';
 
-const experiments = getAllExperiments();
-const allTags = [...new Set(experiments.flatMap((e) => e.tags))].sort((a, b) =>
+const allExperiments = getAllExperiments();
+
+// 首页按难度低→高分组；组内沿用 getAllExperiments 的原有顺序（slug 字母序）
+const DIFFICULTY_ORDER = ['入门', '中等', '进阶'] as const;
+const experiments = DIFFICULTY_ORDER.flatMap((level) =>
+  allExperiments.filter((e) => e.difficulty === level),
+);
+
+const allTags = [...new Set(allExperiments.flatMap((e) => e.tags))].sort((a, b) =>
   a.localeCompare(b, 'zh-CN'),
 );
 ---
