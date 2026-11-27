@@ -1,14 +1,17 @@
 // 留言反馈 API（Cloudflare Pages Functions）
 // POST /api/feedback            —— 提交留言
-// GET  /api/feedback?pw=<密码>  —— 读取留言（仅管理页）
+// GET  /api/feedback            —— 读取留言（需请求头 Authorization: Bearer <ADMIN_PASSWORD>）
+//
+// 安全约定：
+// 1. 管理密码只从 Cloudflare 环境变量 ADMIN_PASSWORD 读取，代码里不保留任何默认值。
+//    未配置时管理接口一律拒绝（fail closed），避免「忘了配」退化成公开可读。
+// 2. 不再接受 ?pw= 查询参数：URL 会进访问日志、浏览器历史与 Referer，等于把密码写进日志。
+// 3. 密码比较走定长比较，避免通过响应时间逐字符试探。
 
 interface FeedbackEnv {
   DB: D1Database;
   ADMIN_PASSWORD?: string;
 }
-
-// 管理页默认密码；可在 Cloudflare Dashboard 设环境变量 ADMIN_PASSWORD 覆盖
-const DEFAULT_PASSWORD = 'bio2026';
 
 function json(data: unknown, status = 200): Response {
   return new Response(JSON.stringify(data), {
@@ -22,6 +25,23 @@ function json(data: unknown, status = 200): Response {
 
 function clientIp(request: Request): string {
   return request.headers.get('cf-connecting-ip') || 'unknown';
+}
+
+/** 定长比较，避免时序侧信道 */
+function safeEqual(a: string, b: string): boolean {
+  if (a.length !== b.length) return false;
+  let diff = 0;
+  for (let i = 0; i < a.length; i += 1) {
+    diff |= a.charCodeAt(i) ^ b.charCodeAt(i);
+  }
+  return diff === 0;
+}
+
+/** 从 Authorization: Bearer <pw> 中取出密码；不接受查询参数 */
+function readPassword(request: Request): string {
+  const header = request.headers.get('authorization') ?? '';
+  const match = /^Bearer\s+(.+)$/i.exec(header.trim());
+  return match ? match[1].trim() : '';
 }
 
 export const onRequestPost: PagesFunction<FeedbackEnv> = async ({ request, env }) => {
@@ -63,10 +83,17 @@ export const onRequestPost: PagesFunction<FeedbackEnv> = async ({ request, env }
 };
 
 export const onRequestGet: PagesFunction<FeedbackEnv> = async ({ request, env }) => {
-  const url = new URL(request.url);
-  const pw = url.searchParams.get('pw') ?? '';
-  if (pw !== (env.ADMIN_PASSWORD || DEFAULT_PASSWORD)) {
-    return json({ ok: false, error: '无权限' }, 403);
+  const expected = (env.ADMIN_PASSWORD ?? '').trim();
+  if (!expected) {
+    return json(
+      { ok: false, error: '未配置管理密码：请在 Cloudflare 项目设置里添加环境变量 ADMIN_PASSWORD 后重新部署' },
+      503,
+    );
+  }
+
+  const pw = readPassword(request);
+  if (!pw || !safeEqual(pw, expected)) {
+    return json({ ok: false, error: '密码错误或无权限' }, 403);
   }
 
   const { results } = await env.DB.prepare(

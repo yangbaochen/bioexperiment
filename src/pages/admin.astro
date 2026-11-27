@@ -39,16 +39,20 @@ import Layout from '../layouts/Layout.astro';
   const ul = document.getElementById('feedback-list') as HTMLUListElement;
   const pwInput = document.getElementById('admin-pw') as HTMLInputElement;
 
-  async function load(): Promise<boolean> {
-    if (!pw) return false;
+  async function load(): Promise<{ ok: boolean; error?: string }> {
+    if (!pw) return { ok: false };
     try {
-      const res = await fetch('/api/feedback?pw=' + encodeURIComponent(pw));
+      // 密码走请求头，不再拼进 URL（避免留在访问日志 / 浏览器历史里）
+      const res = await fetch('/api/feedback', {
+        headers: { Authorization: 'Bearer ' + pw },
+        cache: 'no-store',
+      });
       const data = await res.json();
-      if (!data.ok) return false;
+      if (!data.ok) return { ok: false, error: data.error as string | undefined };
       render(data.list || []);
-      return true;
+      return { ok: true };
     } catch {
-      return false;
+      return { ok: false, error: '网络错误，请稍后重试' };
     }
   }
 
@@ -90,12 +94,13 @@ import Layout from '../layouts/Layout.astro';
       statusEl.textContent = '请输入密码';
       return;
     }
-    const ok = await load();
-    if (ok) {
+    statusEl.textContent = '正在验证…';
+    const result = await load();
+    if (result.ok) {
       sessionStorage.setItem(PW_KEY, pw);
       statusEl.textContent = '';
     } else {
-      statusEl.textContent = '密码错误或无权限';
+      statusEl.textContent = result.error || '密码错误或无权限';
     }
   });
 
@@ -113,7 +118,12 @@ import Layout from '../layouts/Layout.astro';
     location.reload();
   });
 
-  if (pw) load();
+  // 带着上次会话的密码自动尝试一次；失败时把原因显示出来（例如未配置环境变量）
+  if (pw) {
+    load().then((result) => {
+      if (!result.ok && result.error) statusEl.textContent = result.error;
+    });
+  }
 </script>
 
 <style>
