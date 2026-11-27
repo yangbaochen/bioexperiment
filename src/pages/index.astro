@@ -35,19 +35,27 @@ const beginnerCount = allExperiments.filter((e) => e.difficulty === '入门').le
   <div class="metric-strip">
     <div class="metric">
       <p class="metric-label">实验总数</p>
-      <div class="metric-value">{totalCount}<span class="metric-unit">个</span></div>
+      <div class="metric-value">
+        <span class="metric-num" data-count={totalCount}>{totalCount}</span><span class="metric-unit">个</span>
+      </div>
     </div>
     <div class="metric">
       <p class="metric-label">覆盖方向</p>
-      <div class="metric-value">{directionCount}<span class="metric-unit">个</span></div>
+      <div class="metric-value">
+        <span class="metric-num" data-count={directionCount}>{directionCount}</span><span class="metric-unit">个</span>
+      </div>
     </div>
     <div class="metric">
       <p class="metric-label">入门实验</p>
-      <div class="metric-value">{beginnerCount}<span class="metric-unit">个</span></div>
+      <div class="metric-value">
+        <span class="metric-num" data-count={beginnerCount}>{beginnerCount}</span><span class="metric-unit">个</span>
+      </div>
     </div>
     <div class="metric">
       <p class="metric-label">我已掌握</p>
-      <div class="metric-value is-brand" id="metric-mastered">0<span class="metric-unit">个</span></div>
+      <div class="metric-value is-brand">
+        <span class="metric-num" id="metric-mastered" data-count="0">0</span><span class="metric-unit">个</span>
+      </div>
     </div>
   </div>
 
@@ -385,8 +393,48 @@ const beginnerCount = allExperiments.filter((e) => e.difficulty === '入门').le
       const masteredCount = Object.values(masteryMap).filter(
         (rec) => rec && currentMastery(rec as any) >= 80,
       ).length;
-      metricMastered.innerHTML = `${masteredCount}<span class="metric-unit">个</span>`;
+      metricMastered.dataset.count = String(masteredCount);
     }
+
+    // 数据条数字滚动：进入页面时从 0 走到目标值，只跑一次，约 0.7s 收尾
+    function initMetricCountUp() {
+      const nums = Array.from(document.querySelectorAll<HTMLElement>('.metric-num'));
+      if (nums.length === 0) return;
+
+      const items = nums.map((el) => ({
+        el,
+        to: Number(el.dataset.count ?? el.textContent ?? 0) || 0,
+      }));
+
+      const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (reduce) {
+        for (const it of items) it.el.textContent = String(it.to);
+        return;
+      }
+
+      // 起点置 0（在首帧绘制前完成，不会出现「先显终值再跳回 0」的闪动）
+      for (const it of items) it.el.textContent = '0';
+
+      const DURATION = 700;
+      const startTime = performance.now();
+      const easeOutCubic = (p: number) => 1 - Math.pow(1 - p, 3);
+
+      const tick = (now: number) => {
+        const p = Math.min(1, (now - startTime) / DURATION);
+        const k = easeOutCubic(p);
+        for (const it of items) {
+          it.el.textContent = String(Math.round(it.to * k));
+        }
+        if (p < 1) {
+          requestAnimationFrame(tick);
+        } else {
+          for (const it of items) it.el.textContent = String(it.to);
+        }
+      };
+      requestAnimationFrame(tick);
+    }
+
+    initMetricCountUp();
 
     document.querySelectorAll<HTMLElement>('.mastery-badge').forEach((badge) => {
       const slug = badge.dataset.masterySlug || '';

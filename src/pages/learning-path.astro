@@ -53,6 +53,16 @@ const mermaidDefinition = [
   ...edges,
   ...isolated.map((e) => `  ${idOf(e.slug)}("${e.name}")`),
 ].join('\n');
+
+// 供浏览器端做「前置链路高亮」：slug → { 名称, 有效前置 slug 列表 }
+const validSlugs = new Set(experiments.map((e) => e.slug));
+const graphData: Record<string, { name: string; prereq: string[] }> = {};
+for (const exp of experiments) {
+  graphData[exp.slug] = {
+    name: exp.name,
+    prereq: exp.prerequisites.filter((s) => validSlugs.has(s)),
+  };
+}
 ---
 
 <Layout
@@ -113,7 +123,7 @@ const mermaidDefinition = [
       <span class="legend-item"><span class="legend-swatch legend-difficulty"></span>遇到困难</span>
       <span class="legend-item"><span class="legend-swatch legend-unmarked"></span>未标记</span>
     </div>
-    <div class="graph-viewport" id="graph-viewport">
+    <div class="graph-viewport" id="graph-viewport" data-graph={JSON.stringify(graphData)}>
       <div class="graph-content" id="graph-content">
         <div class="mermaid">{mermaidDefinition}</div>
       </div>
@@ -122,8 +132,18 @@ const mermaidDefinition = [
         <button type="button" class="graph-ctrl" id="graph-zoom-out" title="缩小" aria-label="缩小">－</button>
         <button type="button" class="graph-ctrl" id="graph-reset" title="重置视图" aria-label="重置视图">↺</button>
       </div>
+      <div class="graph-trace" id="graph-trace" hidden>
+        <div class="graph-trace-info">
+          <span class="graph-trace-name" id="graph-trace-name"></span>
+          <span class="graph-trace-meta" id="graph-trace-meta"></span>
+        </div>
+        <a class="graph-trace-link" id="graph-trace-link" href="#">查看详情 →</a>
+        <button type="button" class="graph-trace-close" id="graph-trace-close" aria-label="取消高亮" title="取消高亮">✕</button>
+      </div>
     </div>
-    <p class="graph-note">滚轮缩放 · 拖拽平移 · 双指缩放 · 点击节点进入详情页；右上角按钮可放大 / 缩小 / 重置。</p>
+    <p class="graph-note">
+      滚轮缩放 · 拖拽平移 · 点击节点高亮它的前置链路（再点一次取消）· 双击节点或点「查看详情」进入详情页。
+    </p>
   </section>
 
   <script>
@@ -135,6 +155,18 @@ const mermaidDefinition = [
     let pointerMoved = false;
     let downX = 0;
     let downY = 0;
+    // 前置链路高亮状态
+    let traceSlug: string | null = null;
+    const nodeEls = new Map<string, SVGGElement>();
+    const edgeEls: Array<{ from: string; to: string; el: SVGPathElement }> = [];
+    let graphMeta: Record<string, { name: string; prereq: string[] }> = {};
+
+    // mermaid 节点 id 形如 {diagramId}-flowchart-{nodeId}-{index}，取倒数第二段即 nodeId（slug 把 - 换成 _）
+    function slugOfNode(el: Element): string {
+      const parts = (el.id ?? '').split('-');
+      const nodeId = parts.length >= 2 ? parts[parts.length - 2] : '';
+      return nodeId ? nodeId.replace(/_/g, '-') : '';
+    }
 
     // 懒加载 mermaid + panzoom：只有首次点击「实验依赖图」时才动态引入，避免首屏下载 1MB+ 依赖
     async function renderGraph() {
@@ -236,25 +268,152 @@ const mermaidDefinition = [
           pointerMoved = true;
         }
       });
+
+      // 点击空白处取消高亮（拖拽、点节点、点按钮都不算）
+      viewport.addEventListener('pointerup', (e) => {
+        if (pointerMoved) return;
+        const target = e.target as Element | null;
+        if (target?.closest('g.node, .graph-controls, .graph-trace')) return;
+        clearTrace();
+      });
     }
 
-    // 给依赖图节点绑定跳转：点击节点进入对应实验详情页
+    // 给依赖图节点绑定交互：单击高亮前置链路、再点一次取消、双击进详情
     function attachNodeLinks() {
+      const viewport = document.getElementById('graph-viewport');
       const content = document.getElementById('graph-content');
       const svg = content?.querySelector('svg');
       if (!svg) return;
+
+      try {
+        graphMeta = JSON.parse(viewport?.dataset.graph || '{}');
+      } catch {
+        graphMeta = {};
+      }
+
       svg.querySelectorAll('g.node').forEach((el) => {
-        // mermaid 节点 id 形如 {diagramId}-flowchart-{nodeId}-{index}，取倒数第二段即 nodeId（slug 把 - 换成 _）
-        const parts = (el.id ?? '').split('-');
-        const nodeId = parts.length >= 2 ? parts[parts.length - 2] : '';
-        if (!nodeId) return;
-        const slug = nodeId.replace(/_/g, '-');
+        const slug = slugOfNode(el);
+        if (!slug) return;
+        nodeEls.set(slug, el as SVGGElement);
         el.addEventListener('pointerup', (e) => {
           if (e.button !== 0) return;
           if (pointerMoved) return;
+          selectNode(traceSlug === slug ? null : slug);
+        });
+        el.addEventListener('dblclick', () => {
           window.location.href = `/experiments/${slug}/`;
         });
       });
+
+      indexEdges(svg);
+    }
+
+    // 建立「哪条线连哪两个节点」的索引：mermaid 边 id 形如 {diagramId}-L_{from}_{to}_{n}
+    function indexEdges(svg: SVGElement) {
+      const nodeIds = [...nodeEls.keys()].map((s) => s.replace(/-/g, '_'));
+      const pool = new Set(nodeIds);
+      svg.querySelectorAll<SVGPathElement>('path.flowchart-link').forEach((path) => {
+        const id = path.id ?? '';
+        const at = id.indexOf('-L_');
+        if (at < 0) return;
+        const m = id.slice(at + 3).match(/^(.*)_(\d+)$/);
+        if (!m) return;
+        const body = m[1];
+        // 节点 id 自身含下划线，取「最长匹配」消除歧义
+        let best: { from: string; to: string } | null = null;
+        for (const nid of nodeIds) {
+          if (!body.startsWith(nid + '_')) continue;
+          const rest = body.slice(nid.length + 1);
+          if (!pool.has(rest)) continue;
+          if (!best || nid.length > best.from.length) best = { from: nid, to: rest };
+        }
+        if (!best) return;
+        edgeEls.push({
+          from: best.from.replace(/_/g, '-'),
+          to: best.to.replace(/_/g, '-'),
+          el: path,
+        });
+      });
+    }
+
+    // 高亮某个实验的上游链路：距被点节点越远层数越大，按层从上游到下游错峰点亮
+    function selectNode(slug: string | null) {
+      if (!slug) {
+        clearTrace();
+        return;
+      }
+      const content = document.getElementById('graph-content');
+      const meta = graphMeta[slug];
+      if (!content || !meta) return;
+
+      const depth = new Map<string, number>();
+      const stack: Array<[string, number]> = [[slug, 0]];
+      while (stack.length > 0) {
+        const [cur, d] = stack.pop()!;
+        const seen = depth.get(cur);
+        if (seen !== undefined && seen >= d) continue;
+        depth.set(cur, d);
+        for (const p of graphMeta[cur]?.prereq ?? []) stack.push([p, d + 1]);
+      }
+      const maxDepth = Math.max(...depth.values());
+      const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const step = reduce ? 0 : 110;
+      const delayOf = (d: number) => (maxDepth - d) * step;
+
+      resetTraceVisuals();
+      traceSlug = slug;
+
+      nodeEls.forEach((el, s) => {
+        const d = depth.get(s);
+        if (d === undefined) {
+          el.style.transitionDelay = '0ms';
+          el.classList.add('path-dim');
+          el.classList.remove('path-active', 'trace-target');
+          return;
+        }
+        el.style.transitionDelay = `${delayOf(d)}ms`;
+        el.classList.add('path-active');
+        el.classList.remove('path-dim');
+        el.classList.toggle('trace-target', s === slug);
+      });
+
+      for (const edge of edgeEls) {
+        const dt = depth.get(edge.to);
+        const onPath = dt !== undefined && depth.has(edge.from);
+        edge.el.style.transitionDelay = onPath ? `${delayOf(dt!)}ms` : '0ms';
+        edge.el.classList.toggle('path-active', onPath);
+        edge.el.classList.toggle('path-dim', !onPath);
+      }
+
+      const bar = document.getElementById('graph-trace');
+      const nameEl = document.getElementById('graph-trace-name');
+      const metaEl = document.getElementById('graph-trace-meta');
+      const linkEl = document.getElementById('graph-trace-link') as HTMLAnchorElement | null;
+      const count = depth.size - 1;
+      if (nameEl) nameEl.textContent = meta.name;
+      if (metaEl) {
+        metaEl.textContent = count > 0 ? `前置链路 ${count} 个实验` : '无前置实验，可直接开始';
+      }
+      if (linkEl) linkEl.href = `/experiments/${slug}/`;
+      if (bar) bar.hidden = false;
+    }
+
+    function resetTraceVisuals() {
+      nodeEls.forEach((el) => {
+        el.style.transitionDelay = '0ms';
+        el.classList.remove('path-active', 'path-dim', 'trace-target');
+      });
+      for (const edge of edgeEls) {
+        edge.el.style.transitionDelay = '0ms';
+        edge.el.classList.remove('path-active', 'path-dim');
+      }
+    }
+
+    function clearTrace() {
+      traceSlug = null;
+      resetTraceVisuals();
+      const bar = document.getElementById('graph-trace');
+      if (bar) bar.hidden = true;
     }
 
     // 读取学习状态，给依赖图节点上色
@@ -269,10 +428,8 @@ const mermaidDefinition = [
         statuses = {};
       }
       svg.querySelectorAll('g.node').forEach((el) => {
-        const parts = (el.id ?? '').split('-');
-        const nodeId = parts.length >= 2 ? parts[parts.length - 2] : '';
-        if (!nodeId) return;
-        const slug = nodeId.replace(/_/g, '-');
+        const slug = slugOfNode(el);
+        if (!slug) return;
         const status = statuses[slug] || 'unmarked';
         const cls =
           status === 'done' ? 'status-done'
@@ -301,5 +458,7 @@ const mermaidDefinition = [
         }
       });
     });
+
+    document.getElementById('graph-trace-close')?.addEventListener('click', () => clearTrace());
   </script>
 </Layout>

@@ -491,6 +491,12 @@ a:hover {
   color: var(--brand);
 }
 
+/* 数字滚动：等宽数字，滚动过程中位宽稳定；不预留固定宽度，避免「5 个」与「52 个」间距不一致 */
+.metric-num {
+  display: inline-block;
+  font-variant-numeric: tabular-nums;
+}
+
 .metric-unit {
   margin-left: 3px;
   font-size: 0.75rem;
@@ -1411,7 +1417,7 @@ mark.highlight {
 
 .graph-content g.node {
   cursor: pointer;
-  transition: filter 0.15s ease;
+  transition: filter 0.15s ease, opacity 0.22s ease;
 }
 
 .graph-content g.node:hover {
@@ -1510,6 +1516,124 @@ mark.highlight {
 }
 .graph-content g.node.status-unmarked span { color: #4d5b6e !important; }
 .graph-content g.node.status-unmarked text { fill: #4d5b6e !important; }
+
+/* 前置链路高亮：链上节点与连线换品牌色描边，链路外的整体压暗 */
+.graph-content g.node.path-dim {
+  opacity: 0.16;
+}
+
+.graph-content path.flowchart-link {
+  transition: opacity 0.22s ease, stroke 0.22s ease, stroke-width 0.22s ease;
+}
+
+.graph-content path.flowchart-link.path-dim {
+  opacity: 0.1;
+}
+
+.graph-content g.node.path-active rect {
+  stroke: var(--brand) !important;
+  stroke-width: 2px !important;
+}
+
+.graph-content g.node.trace-target rect {
+  stroke-width: 2.6px !important;
+  filter: drop-shadow(0 3px 10px rgb(var(--brand-rgb) / 0.28)) !important;
+}
+
+.graph-content path.flowchart-link.path-active {
+  stroke: var(--brand) !important;
+  stroke-width: 2px !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .graph-content g.node,
+  .graph-content path.flowchart-link {
+    transition: none;
+  }
+}
+
+/* 依赖图：前置链路信息条 */
+.graph-trace {
+  position: absolute;
+  left: 12px;
+  bottom: 12px;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  max-width: calc(100% - 24px);
+  padding: 8px 10px 8px 12px;
+  background: var(--surface-strong);
+  border: 1px solid var(--border-strong);
+  border-radius: 10px;
+  box-shadow: 0 8px 20px -12px rgba(17, 32, 56, 0.4);
+}
+
+.graph-trace[hidden] {
+  display: none;
+}
+
+.graph-trace-info {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  min-width: 0;
+}
+
+.graph-trace-name {
+  max-width: 42ch;
+  overflow: hidden;
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: var(--text);
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.graph-trace-meta {
+  font-size: 0.76rem;
+  color: var(--text-dim);
+}
+
+.graph-trace-link {
+  flex: 0 0 auto;
+  padding: 5px 10px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--brand);
+  background: var(--primary-soft);
+  border: 1px solid var(--border-strong);
+  border-radius: 7px;
+  text-decoration: none;
+  transition: border-color 0.15s, background 0.15s;
+}
+
+.graph-trace-link:hover {
+  border-color: var(--brand);
+  text-decoration: none;
+}
+
+.graph-trace-close {
+  flex: 0 0 auto;
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--text-dim);
+  font-size: 0.8rem;
+  line-height: 1;
+  cursor: pointer;
+  transition: color 0.15s, background 0.15s, border-color 0.15s;
+}
+
+.graph-trace-close:hover {
+  color: var(--text);
+  background: rgba(23, 39, 64, 0.06);
+  border-color: var(--border);
+}
 
 .graph-controls {
   position: absolute;
