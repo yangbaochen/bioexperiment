@@ -97,6 +97,14 @@
     {
       "slug": "cell-passage",
       "name": "细胞传代培养"
+    },
+    {
+      "slug": "cell-counting-viability",
+      "name": "细胞计数与活力检测（台盼蓝染色）"
+    },
+    {
+      "slug": "complete-medium-preparation",
+      "name": "完全培养基配制与无菌操作基础"
     }
   ],
   "prerequisites": [

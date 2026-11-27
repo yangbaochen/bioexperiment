@@ -124,6 +124,10 @@
     {
       "slug": "seamless-cloning-gibson-assembly",
       "name": "无缝克隆（Gibson 组装 / Golden Gate）"
+    },
+    {
+      "slug": "lb-medium-preparation",
+      "name": "LB 培养基配制与灭菌"
     }
   ],
   "prerequisites": [

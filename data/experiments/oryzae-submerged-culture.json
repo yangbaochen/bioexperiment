@@ -117,6 +117,18 @@
     {
       "slug": "oryzae-crude-enzyme-extraction",
       "name": "米曲霉粗酶液制备（盐水浸提）"
+    },
+    {
+      "slug": "beta-glucosidase-activity-assay",
+      "name": "β-D-葡萄糖苷酶活力测定（pNP 底物法）"
+    },
+    {
+      "slug": "bioprocess-optimization-doe",
+      "name": "发酵与水解条件优化（单因素 + 响应面法）"
+    },
+    {
+      "slug": "oryzae-crispr-morphology-engineering",
+      "name": "CRISPR/Cas9 米曲霉基因编辑与形态工程菌株构建（agsB 敲除）"
     }
   ],
   "prerequisites": [

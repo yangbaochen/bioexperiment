@@ -124,6 +124,10 @@
     {
       "slug": "oryzae-submerged-culture",
       "name": "米曲霉液体深层培养与产酶发酵（摇瓶）"
+    },
+    {
+      "slug": "oryzae-amylase-protease-activity",
+      "name": "米曲霉α-淀粉酶与中性蛋白酶活力测定"
     }
   ],
   "prerequisites": [

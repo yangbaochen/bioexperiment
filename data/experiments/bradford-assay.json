@@ -104,6 +104,14 @@
     {
       "slug": "ni-nta-affinity",
       "name": "Ni-NTA 亲和层析纯化蛋白"
+    },
+    {
+      "slug": "elisa-sandwich-assay",
+      "name": "ELISA（双抗体夹心法检测蛋白）"
+    },
+    {
+      "slug": "oryzae-amylase-protease-activity",
+      "name": "米曲霉α-淀粉酶与中性蛋白酶活力测定"
     }
   ],
   "prerequisites": [],

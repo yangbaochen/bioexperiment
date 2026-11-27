@@ -113,6 +113,14 @@
     {
       "slug": "rhamnosidase-activity-assay",
       "name": "α-L-鼠李糖苷酶活力测定（pNP 底物法）"
+    },
+    {
+      "slug": "bradford-assay",
+      "name": "Bradford 蛋白浓度测定"
+    },
+    {
+      "slug": "oryzae-submerged-culture",
+      "name": "米曲霉液体深层培养与产酶发酵（摇瓶）"
     }
   ],
   "prerequisites": [

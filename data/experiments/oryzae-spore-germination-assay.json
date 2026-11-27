@@ -100,6 +100,10 @@
     {
       "slug": "oryzae-solid-state-fermentation",
       "name": "米曲霉固体发酵制曲（麸曲培养）"
+    },
+    {
+      "slug": "oryzae-pellet-morphology-quantification",
+      "name": "米曲霉菌球形态观察与定量分析（形态工程表型评价）"
     }
   ],
   "prerequisites": [

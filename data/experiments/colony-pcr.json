@@ -130,6 +130,14 @@
     {
       "slug": "seamless-cloning-gibson-assembly",
       "name": "无缝克隆（Gibson 组装 / Golden Gate）"
+    },
+    {
+      "slug": "lb-medium-preparation",
+      "name": "LB 培养基配制与灭菌"
+    },
+    {
+      "slug": "oryzae-recombinant-expression",
+      "name": "米曲霉重组蛋白表达（原生质体转化与筛选）"
     }
   ],
   "prerequisites": [

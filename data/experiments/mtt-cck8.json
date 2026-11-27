@@ -110,6 +110,10 @@
     {
       "slug": "bioreactor-cell-culture-basics",
       "name": "细胞大规模培养与生物反应器基础"
+    },
+    {
+      "slug": "cell-counting-viability",
+      "name": "细胞计数与活力检测（台盼蓝染色）"
     }
   ],
   "prerequisites": [

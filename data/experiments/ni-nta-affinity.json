@@ -123,6 +123,10 @@
     {
       "slug": "sec-hplc-purity-analysis",
       "name": "SEC-HPLC 纯度与聚集体分析"
+    },
+    {
+      "slug": "bradford-assay",
+      "name": "Bradford 蛋白浓度测定"
     }
   ],
   "prerequisites": [

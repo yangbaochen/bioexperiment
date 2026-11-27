@@ -124,6 +124,10 @@
     {
       "slug": "glycoprotein-glycosylation-analysis",
       "name": "重组蛋白分泌表达检测与糖基化分析（SDS-PAGE / PNGase F）"
+    },
+    {
+      "slug": "bca-assay",
+      "name": "BCA 蛋白浓度测定"
     }
   ],
   "prerequisites": [

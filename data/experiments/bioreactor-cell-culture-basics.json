@@ -127,6 +127,10 @@
     {
       "slug": "bioprocess-optimization-doe",
       "name": "发酵与水解条件优化（单因素 + 响应面法）"
+    },
+    {
+      "slug": "cell-seeding-density",
+      "name": "细胞铺板与接种密度换算"
     }
   ],
   "prerequisites": [

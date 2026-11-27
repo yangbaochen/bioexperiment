@@ -103,6 +103,18 @@
     {
       "slug": "qpcr-gene-expression",
       "name": "qPCR 实时荧光定量（SYBR Green 法）"
+    },
+    {
+      "slug": "knockout-validation",
+      "name": "基因敲除/敲入效果鉴定"
+    },
+    {
+      "slug": "plasmid-extraction",
+      "name": "质粒 DNA 提取（碱裂解法）"
+    },
+    {
+      "slug": "sanger-sequencing-validation",
+      "name": "Sanger 测序与序列比对确认"
     }
   ],
   "prerequisites": [],

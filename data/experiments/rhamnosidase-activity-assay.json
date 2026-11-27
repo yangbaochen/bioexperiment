@@ -122,6 +122,22 @@
     {
       "slug": "bca-assay",
       "name": "BCA 蛋白浓度测定"
+    },
+    {
+      "slug": "bioprocess-optimization-doe",
+      "name": "发酵与水解条件优化（单因素 + 响应面法）"
+    },
+    {
+      "slug": "flavonoid-hplc-quantification",
+      "name": "黄酮 HPLC 定量分析与转化率测定（柚皮苷 / 普鲁宁 / 柚皮素）"
+    },
+    {
+      "slug": "glycoprotein-glycosylation-analysis",
+      "name": "重组蛋白分泌表达检测与糖基化分析（SDS-PAGE / PNGase F）"
+    },
+    {
+      "slug": "naringin-enzymatic-biotransformation",
+      "name": "柚皮苷酶法生物转化制备柚皮素（粗酶 / 全细胞催化）"
     }
   ],
   "prerequisites": [

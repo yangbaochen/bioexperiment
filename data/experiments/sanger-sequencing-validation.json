@@ -111,6 +111,14 @@
     {
       "slug": "restriction-enzyme-digestion",
       "name": "限制性内切酶酶切"
+    },
+    {
+      "slug": "oryzae-crispr-morphology-engineering",
+      "name": "CRISPR/Cas9 米曲霉基因编辑与形态工程菌株构建（agsB 敲除）"
+    },
+    {
+      "slug": "seamless-cloning-gibson-assembly",
+      "name": "无缝克隆（Gibson 组装 / Golden Gate）"
     }
   ],
   "prerequisites": [

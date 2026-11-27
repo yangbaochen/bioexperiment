@@ -92,6 +92,26 @@
     {
       "slug": "pcr",
       "name": "聚合酶链式反应（PCR）"
+    },
+    {
+      "slug": "colony-pcr",
+      "name": "菌落 PCR 阳性克隆鉴定"
+    },
+    {
+      "slug": "dna-gel-extraction",
+      "name": "DNA 凝胶回收与纯化"
+    },
+    {
+      "slug": "knockout-validation",
+      "name": "基因敲除/敲入效果鉴定"
+    },
+    {
+      "slug": "plasmid-extraction",
+      "name": "质粒 DNA 提取（碱裂解法）"
+    },
+    {
+      "slug": "rna-extraction-reverse-transcription",
+      "name": "总 RNA 提取与逆转录（RT）"
     }
   ],
   "prerequisites": [

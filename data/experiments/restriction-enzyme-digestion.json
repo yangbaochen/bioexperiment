@@ -93,6 +93,22 @@
     {
       "slug": "dna-gel-extraction",
       "name": "DNA 凝胶回收与纯化"
+    },
+    {
+      "slug": "colony-pcr",
+      "name": "菌落 PCR 阳性克隆鉴定"
+    },
+    {
+      "slug": "crispr-sgrna-design",
+      "name": "CRISPR/Cas9 sgRNA 设计与载体构建"
+    },
+    {
+      "slug": "sanger-sequencing-validation",
+      "name": "Sanger 测序与序列比对确认"
+    },
+    {
+      "slug": "seamless-cloning-gibson-assembly",
+      "name": "无缝克隆（Gibson 组装 / Golden Gate）"
     }
   ],
   "prerequisites": [

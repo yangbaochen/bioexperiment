@@ -110,6 +110,10 @@
     {
       "slug": "oryzae-crispr-morphology-engineering",
       "name": "CRISPR/Cas9 米曲霉基因编辑与形态工程菌株构建（agsB 敲除）"
+    },
+    {
+      "slug": "qpcr-gene-expression",
+      "name": "qPCR 实时荧光定量（SYBR Green 法）"
     }
   ],
   "prerequisites": [
