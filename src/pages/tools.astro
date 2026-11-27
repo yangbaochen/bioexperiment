@@ -3,7 +3,7 @@ import Layout from '../layouts/Layout.astro';
 
 const title = '科研工具箱 · 生物制药实验流程导航';
 const description =
-  '纯前端科研计算器：PCR 体系计算、离心 RPM/RCF 换算、核酸稀释计算，边输入边计算。';
+  '纯前端科研计算器：PCR 体系、离心 RPM/RCF 换算、核酸稀释、细胞计数与活力、核酸质量与摩尔换算，边输入边计算。';
 ---
 
 <Layout title={title} description={description}>
@@ -13,67 +13,91 @@ const description =
 
   <header class="page-header">
     <h1>科研工具箱</h1>
-    <p>三个常用实验计算器，全部在浏览器本地实时计算，无需联网。</p>
+    <p>五个常用实验计算器，全部在浏览器本地实时计算，无需联网。</p>
   </header>
 
   <div class="tools-grid">
-    <section class="tool-card">
-      <h2 class="tool-card-title">🧪 PCR 体系计算器</h2>
-      <p class="tool-card-desc">输入总反应体积与反应管数，自动计算单管各组分及预混液（Master Mix），ddH₂O 补齐。</p>
+    <!-- PCR 体系（横跨整行，单管 / 预混液左右对照） -->
+    <section class="tool-card tool-card--wide" id="pcr">
+      <header class="tool-head">
+        <span class="tool-icon" aria-hidden="true">🧪</span>
+        <div class="tool-head-text">
+          <h2 class="tool-card-title">PCR 体系计算器</h2>
+          <p class="tool-card-desc">
+            输入总反应体积与反应管数，自动计算单管各组分与预混液（Master Mix），ddH₂O 补齐。
+          </p>
+        </div>
+      </header>
 
-      <div class="calc-field">
-        <label for="pcr-volume">总反应体积（μL）</label>
-        <input
-          id="pcr-volume"
-          class="calc-input"
-          type="number"
-          min="1"
-          step="0.1"
-          inputmode="decimal"
-          placeholder="如 20 或 50"
-          value="20"
-        />
+      <div class="tool-fields tool-fields--2">
+        <div class="calc-field">
+          <label for="pcr-volume">总反应体积（μL）</label>
+          <input
+            id="pcr-volume"
+            class="calc-input"
+            type="number"
+            min="1"
+            step="0.1"
+            inputmode="decimal"
+            placeholder="如 20 或 50"
+            value="20"
+          />
+        </div>
+        <div class="calc-field">
+          <label for="pcr-tubes">反应管数（样品数）</label>
+          <input
+            id="pcr-tubes"
+            class="calc-input"
+            type="number"
+            min="1"
+            step="1"
+            inputmode="numeric"
+            placeholder="如 10"
+            value="10"
+          />
+        </div>
       </div>
 
-      <div class="calc-field">
-        <label for="pcr-tubes">反应管数（样品数）</label>
-        <input
-          id="pcr-tubes"
-          class="calc-input"
-          type="number"
-          min="1"
-          step="1"
-          inputmode="numeric"
-          placeholder="如 10"
-          value="10"
-        />
+      <div class="tool-split">
+        <div class="tool-pane">
+          <p class="calc-pane-title">单管体系<span class="calc-pane-tag">每管</span></p>
+          <div class="calc-results" role="group" aria-label="单管各组分体积">
+            <div class="calc-row"><span class="calc-name">10× Buffer</span><strong id="pcr-buffer">--</strong><span class="calc-unit">μL</span></div>
+            <div class="calc-row"><span class="calc-name">dNTP（10 mM）</span><strong id="pcr-dntp">--</strong><span class="calc-unit">μL</span></div>
+            <div class="calc-row"><span class="calc-name">引物 F（10 μM）</span><strong id="pcr-primer-f">--</strong><span class="calc-unit">μL</span></div>
+            <div class="calc-row"><span class="calc-name">引物 R（10 μM）</span><strong id="pcr-primer-r">--</strong><span class="calc-unit">μL</span></div>
+            <div class="calc-row"><span class="calc-name">模板 DNA</span><strong id="pcr-template">--</strong><span class="calc-unit">μL</span></div>
+            <div class="calc-row"><span class="calc-name">Taq DNA 聚合酶</span><strong id="pcr-taq">--</strong><span class="calc-unit">μL</span></div>
+            <div class="calc-row calc-row--water"><span class="calc-name">ddH₂O（补至）</span><strong id="pcr-water">--</strong><span class="calc-unit">μL</span></div>
+          </div>
+        </div>
+
+        <div class="tool-pane">
+          <p class="calc-pane-title">预混液 Master Mix<span class="calc-pane-tag">管数 × 1.1</span></p>
+          <div class="calc-results" role="group" aria-label="预混液各组分总体积">
+            <div class="calc-row"><span class="calc-name">10× Buffer</span><strong id="pcr-mix-buffer">--</strong><span class="calc-unit">μL</span></div>
+            <div class="calc-row"><span class="calc-name">dNTP（10 mM）</span><strong id="pcr-mix-dntp">--</strong><span class="calc-unit">μL</span></div>
+            <div class="calc-row"><span class="calc-name">引物 F（10 μM）</span><strong id="pcr-mix-primer-f">--</strong><span class="calc-unit">μL</span></div>
+            <div class="calc-row"><span class="calc-name">引物 R（10 μM）</span><strong id="pcr-mix-primer-r">--</strong><span class="calc-unit">μL</span></div>
+            <div class="calc-row"><span class="calc-name">Taq DNA 聚合酶</span><strong id="pcr-mix-taq">--</strong><span class="calc-unit">μL</span></div>
+            <div class="calc-row calc-row--water"><span class="calc-name">ddH₂O</span><strong id="pcr-mix-water">--</strong><span class="calc-unit">μL</span></div>
+            <div class="calc-row calc-row--key"><span class="calc-name">预混液总量</span><strong id="pcr-mix-total">--</strong><span class="calc-unit">μL</span></div>
+          </div>
+        </div>
       </div>
 
-      <div class="calc-results" role="group" aria-label="单管各组分体积">
-        <div class="calc-row"><span>10× Buffer</span><strong id="pcr-buffer">--</strong><span class="calc-unit">μL</span></div>
-        <div class="calc-row"><span>dNTP（10 mM）</span><strong id="pcr-dntp">--</strong><span class="calc-unit">μL</span></div>
-        <div class="calc-row"><span>引物 F（10 μM）</span><strong id="pcr-primer-f">--</strong><span class="calc-unit">μL</span></div>
-        <div class="calc-row"><span>引物 R（10 μM）</span><strong id="pcr-primer-r">--</strong><span class="calc-unit">μL</span></div>
-        <div class="calc-row"><span>模板 DNA</span><strong id="pcr-template">--</strong><span class="calc-unit">μL</span></div>
-        <div class="calc-row"><span>Taq DNA 聚合酶</span><strong id="pcr-taq">--</strong><span class="calc-unit">μL</span></div>
-        <div class="calc-row calc-row--water"><span>ddH₂O（补至）</span><strong id="pcr-water">--</strong><span class="calc-unit">μL</span></div>
-      </div>
-
-      <div class="calc-subtitle">预混液 Master Mix（不含模板，按 N × 1.1 余量）</div>
-      <div class="calc-results" role="group" aria-label="预混液各组分总体积">
-        <div class="calc-row"><span>10× Buffer</span><strong id="pcr-mix-buffer">--</strong><span class="calc-unit">μL</span></div>
-        <div class="calc-row"><span>dNTP（10 mM）</span><strong id="pcr-mix-dntp">--</strong><span class="calc-unit">μL</span></div>
-        <div class="calc-row"><span>引物 F（10 μM）</span><strong id="pcr-mix-primer-f">--</strong><span class="calc-unit">μL</span></div>
-        <div class="calc-row"><span>引物 R（10 μM）</span><strong id="pcr-mix-primer-r">--</strong><span class="calc-unit">μL</span></div>
-        <div class="calc-row"><span>Taq DNA 聚合酶</span><strong id="pcr-mix-taq">--</strong><span class="calc-unit">μL</span></div>
-        <div class="calc-row calc-row--water"><span>ddH₂O</span><strong id="pcr-mix-water">--</strong><span class="calc-unit">μL</span></div>
-      </div>
       <p class="calc-note">模板 DNA 每管单独加入（不参与预混液），总量 = 每管模板 × 管数。</p>
     </section>
 
-    <section class="tool-card">
-      <h2 class="tool-card-title">🧫 离心 RPM / RCF 换算</h2>
-      <p class="tool-card-desc">RCF = 1.118 × r × (RPM/1000)²，选择求解目标，输入另外两项自动计算。</p>
+    <!-- 离心换算 -->
+    <section class="tool-card" id="centrifuge">
+      <header class="tool-head">
+        <span class="tool-icon" aria-hidden="true">🧫</span>
+        <div class="tool-head-text">
+          <h2 class="tool-card-title">离心 RPM / RCF 换算</h2>
+          <p class="tool-card-desc">RCF = 1.118 × r × (RPM/1000)²，选求解目标，填另外两项自动计算。</p>
+        </div>
+      </header>
 
       <div class="calc-seg" role="tablist" aria-label="求解目标">
         <button class="seg-btn active" data-solve="rcf" role="tab" aria-selected="true">求 RCF</button>
@@ -81,71 +105,169 @@ const description =
         <button class="seg-btn" data-solve="radius" role="tab" aria-selected="false">求半径</button>
       </div>
 
-      <div class="calc-field">
-        <label for="cf-rpm">转速 RPM（r/min）</label>
-        <input id="cf-rpm" class="calc-input" type="number" min="0" step="1" inputmode="decimal" placeholder="如 12000" value="12000" />
-      </div>
-      <div class="calc-field">
-        <label for="cf-rcf">相对离心力 RCF（×g）</label>
-        <input id="cf-rcf" class="calc-input" type="number" min="0" step="0.01" inputmode="decimal" placeholder="自动计算" />
-      </div>
-      <div class="calc-field">
-        <label for="cf-radius">转子半径 r（cm）</label>
-        <input id="cf-radius" class="calc-input" type="number" min="0.1" step="0.1" inputmode="decimal" placeholder="如 10" value="10" />
+      <div class="tool-fields tool-fields--2">
+        <div class="calc-field">
+          <label for="cf-rpm">转速 RPM（r/min）</label>
+          <input id="cf-rpm" class="calc-input" type="number" min="0" step="1" inputmode="decimal" placeholder="如 12000" value="12000" />
+        </div>
+        <div class="calc-field">
+          <label for="cf-rcf">相对离心力 RCF（×g）</label>
+          <input id="cf-rcf" class="calc-input" type="number" min="0" step="0.01" inputmode="decimal" placeholder="自动计算" />
+        </div>
+        <div class="calc-field calc-field--full">
+          <label for="cf-radius">转子半径 r（cm）</label>
+          <input id="cf-radius" class="calc-input" type="number" min="0.1" step="0.1" inputmode="decimal" placeholder="如 10" value="10" />
+        </div>
       </div>
       <p class="calc-hint" id="cf-hint" hidden>请填写另外两项有效数值（均大于 0）。</p>
+      <p class="calc-note">半径取转子中心到管底的距离，台式高速离心机常见 8–15 cm；不填半径时无法换算。</p>
     </section>
 
-    <section class="tool-card">
-      <h2 class="tool-card-title">🧬 核酸稀释计算器</h2>
-      <p class="tool-card-desc">按 C₁×V₁ = C₂×V₂ 计算，从母液配制目标浓度溶液。</p>
+    <!-- 核酸稀释 -->
+    <section class="tool-card" id="dilution">
+      <header class="tool-head">
+        <span class="tool-icon" aria-hidden="true">🧬</span>
+        <div class="tool-head-text">
+          <h2 class="tool-card-title">核酸稀释计算器</h2>
+          <p class="tool-card-desc">按 C₁ × V₁ = C₂ × V₂ 计算，从母液配制目标浓度溶液。</p>
+        </div>
+      </header>
 
-      <div class="calc-field">
-        <label for="dil-c1">母液浓度 C₁（ng/μL）</label>
-        <input id="dil-c1" class="calc-input" type="number" min="0" step="0.01" inputmode="decimal" placeholder="如 100" value="100" />
-      </div>
-      <div class="calc-field">
-        <label for="dil-c2">目标浓度 C₂（ng/μL）</label>
-        <input id="dil-c2" class="calc-input" type="number" min="0" step="0.01" inputmode="decimal" placeholder="如 20" value="20" />
-      </div>
-      <div class="calc-field">
-        <label for="dil-v2">目标终体积 V₂（μL）</label>
-        <input id="dil-v2" class="calc-input" type="number" min="0" step="0.1" inputmode="decimal" placeholder="如 50" value="50" />
+      <div class="tool-fields tool-fields--2">
+        <div class="calc-field">
+          <label for="dil-c1">母液浓度 C₁（ng/μL）</label>
+          <input id="dil-c1" class="calc-input" type="number" min="0" step="0.01" inputmode="decimal" placeholder="如 100" value="100" />
+        </div>
+        <div class="calc-field">
+          <label for="dil-c2">目标浓度 C₂（ng/μL）</label>
+          <input id="dil-c2" class="calc-input" type="number" min="0" step="0.01" inputmode="decimal" placeholder="如 20" value="20" />
+        </div>
+        <div class="calc-field calc-field--full">
+          <label for="dil-v2">目标终体积 V₂（μL）</label>
+          <input id="dil-v2" class="calc-input" type="number" min="0" step="0.1" inputmode="decimal" placeholder="如 50" value="50" />
+        </div>
       </div>
 
       <div class="calc-results" role="group" aria-label="稀释结果">
-        <div class="calc-row"><span>需取母液</span><strong id="dil-v1">--</strong><span class="calc-unit">μL</span></div>
-        <div class="calc-row"><span>需补稀释液</span><strong id="dil-diluent">--</strong><span class="calc-unit">μL</span></div>
+        <div class="calc-row calc-row--key"><span class="calc-name">需取母液 V₁</span><strong id="dil-v1">--</strong><span class="calc-unit">μL</span></div>
+        <div class="calc-row"><span class="calc-name">需补稀释液</span><strong id="dil-diluent">--</strong><span class="calc-unit">μL</span></div>
       </div>
       <p class="calc-hint" id="dil-hint" hidden></p>
+      <p class="calc-note">稀释液一般用 ddH₂O 或 TE 缓冲液；母液浓度低于目标浓度时无法靠稀释实现。</p>
+    </section>
+
+    <!-- 细胞计数与活力 -->
+    <section class="tool-card" id="cell-count">
+      <header class="tool-head">
+        <span class="tool-icon" aria-hidden="true">🔬</span>
+        <div class="tool-head-text">
+          <h2 class="tool-card-title">细胞计数与活力</h2>
+          <p class="tool-card-desc">血球计数板四大格计数，换算细胞浓度；填活/总细胞数可算活率。</p>
+        </div>
+      </header>
+
+      <div class="tool-fields tool-fields--2">
+        <div class="calc-field">
+          <label for="cc-count">四大格细胞总数（个）</label>
+          <input id="cc-count" class="calc-input" type="number" min="0" step="1" inputmode="numeric" placeholder="如 200" value="200" />
+        </div>
+        <div class="calc-field">
+          <label for="cc-dilution">稀释倍数</label>
+          <input id="cc-dilution" class="calc-input" type="number" min="1" step="1" inputmode="numeric" placeholder="如 1" value="1" />
+        </div>
+        <div class="calc-field">
+          <label for="cc-live">活细胞数（可选）</label>
+          <input id="cc-live" class="calc-input" type="number" min="0" step="1" inputmode="numeric" placeholder="如 180" value="180" />
+        </div>
+        <div class="calc-field">
+          <label for="cc-total">总细胞数（可选）</label>
+          <input id="cc-total" class="calc-input" type="number" min="0" step="1" inputmode="numeric" placeholder="如 200" value="200" />
+        </div>
+      </div>
+
+      <div class="calc-results calc-results--wide" role="group" aria-label="细胞计数结果">
+        <div class="calc-row calc-row--key"><span class="calc-name">细胞浓度</span><strong id="cc-conc">--</strong><span class="calc-unit">个/mL</span></div>
+        <div class="calc-row"><span class="calc-name">活细胞浓度</span><strong id="cc-live-conc">--</strong><span class="calc-unit">个/mL</span></div>
+        <div class="calc-row"><span class="calc-name">活率</span><strong id="cc-viability">--</strong><span class="calc-unit">%</span></div>
+      </div>
+      <p class="calc-hint" id="cc-hint" hidden></p>
+      <p class="calc-note">每大格体积 0.1 mm³ = 1×10⁻⁴ mL；浓度 = 四大格总数 ÷ 4 × 10⁴ × 稀释倍数。</p>
+    </section>
+
+    <!-- 核酸质量 / 摩尔换算 -->
+    <section class="tool-card" id="molar">
+      <header class="tool-head">
+        <span class="tool-icon" aria-hidden="true">⚖️</span>
+        <div class="tool-head-text">
+          <h2 class="tool-card-title">核酸质量 / 摩尔换算</h2>
+          <p class="tool-card-desc">双链 DNA 按 1 bp ≈ 660 g/mol，把质量换算成摩尔数与拷贝数。</p>
+        </div>
+      </header>
+
+      <div class="tool-fields tool-fields--2">
+        <div class="calc-field">
+          <label for="md-bp">片段长度（bp）</label>
+          <input id="md-bp" class="calc-input" type="number" min="1" step="1" inputmode="numeric" placeholder="如 1000" value="1000" />
+        </div>
+        <div class="calc-field">
+          <label for="md-mass">质量（ng）</label>
+          <input id="md-mass" class="calc-input" type="number" min="0" step="0.1" inputmode="decimal" placeholder="如 100" value="100" />
+        </div>
+        <div class="calc-field">
+          <label for="md-volume">体积（μL）</label>
+          <input id="md-volume" class="calc-input" type="number" min="0.1" step="0.1" inputmode="decimal" placeholder="如 100" value="100" />
+        </div>
+      </div>
+
+      <div class="calc-results calc-results--wide" role="group" aria-label="换算结果">
+        <div class="calc-row calc-row--key"><span class="calc-name">摩尔数</span><strong id="md-pmol">--</strong><span class="calc-unit">pmol</span></div>
+        <div class="calc-row"><span class="calc-name">摩尔浓度</span><strong id="md-nm">--</strong><span class="calc-unit">nM</span></div>
+        <div class="calc-row"><span class="calc-name">拷贝数</span><strong id="md-copies">--</strong><span class="calc-unit">个</span></div>
+      </div>
+      <p class="calc-hint" id="md-hint" hidden></p>
+      <p class="calc-note">0.66 系数适用于双链 DNA；单链 DNA 用 0.33、RNA 用 0.35（每 nt 的 ng/pmol 系数）。</p>
     </section>
   </div>
 
   <script>
-    // 数值格式化：保留两位小数，非法值返回空字符串
-    function fmt(n) {
-      return Number.isFinite(n) ? n.toFixed(2) : '';
+    // 数值格式化
+    const SUP = { '-': '⁻', 0: '⁰', 1: '¹', 2: '²', 3: '³', 4: '⁴', 5: '⁵', 6: '⁶', 7: '⁷', 8: '⁸', 9: '⁹' };
+    const sup = (s) => s.replace(/[-0-9]/g, (c) => SUP[c] ?? c);
+
+    // 两位小数
+    const fixed2 = (n) => (Number.isFinite(n) ? n.toFixed(2) : '--');
+    // 科学计数法（用于细胞浓度、拷贝数等大数）
+    function sci(n) {
+      if (!Number.isFinite(n) || n <= 0) return '--';
+      const e = Math.floor(Math.log10(n));
+      const m = n / 10 ** e;
+      return `${m.toFixed(2)}×10${sup(String(e))}`;
     }
 
-    const pcrVolume = document.getElementById('pcr-volume');
-    const pcrTubes = document.getElementById('pcr-tubes');
+    const $ = (id) => document.getElementById(id);
+
+    // ---------- PCR ----------
+    const pcrVolume = $('pcr-volume') as HTMLInputElement;
+    const pcrTubes = $('pcr-tubes') as HTMLInputElement;
     const pcrOut = {
-      buffer: document.getElementById('pcr-buffer'),
-      dntp: document.getElementById('pcr-dntp'),
-      primerF: document.getElementById('pcr-primer-f'),
-      primerR: document.getElementById('pcr-primer-r'),
-      template: document.getElementById('pcr-template'),
-      taq: document.getElementById('pcr-taq'),
-      water: document.getElementById('pcr-water'),
+      buffer: $('pcr-buffer'),
+      dntp: $('pcr-dntp'),
+      primerF: $('pcr-primer-f'),
+      primerR: $('pcr-primer-r'),
+      template: $('pcr-template'),
+      taq: $('pcr-taq'),
+      water: $('pcr-water'),
     };
     const pcrMixOut = {
-      buffer: document.getElementById('pcr-mix-buffer'),
-      dntp: document.getElementById('pcr-mix-dntp'),
-      primerF: document.getElementById('pcr-mix-primer-f'),
-      primerR: document.getElementById('pcr-mix-primer-r'),
-      taq: document.getElementById('pcr-mix-taq'),
-      water: document.getElementById('pcr-mix-water'),
+      buffer: $('pcr-mix-buffer'),
+      dntp: $('pcr-mix-dntp'),
+      primerF: $('pcr-mix-primer-f'),
+      primerR: $('pcr-mix-primer-r'),
+      taq: $('pcr-mix-taq'),
+      water: $('pcr-mix-water'),
+      total: $('pcr-mix-total'),
     };
+
     function calcPcr() {
       const vol = Number.parseFloat(pcrVolume.value);
       const tubes = Number.parseFloat(pcrTubes.value);
@@ -181,16 +303,19 @@ const description =
       pcrMixOut.primerR.textContent = (primerR * f).toFixed(2);
       pcrMixOut.taq.textContent = (taq * f).toFixed(2);
       pcrMixOut.water.textContent = (water * f).toFixed(2);
+      // 预混液总量 = 单管体积去掉模板后 × 余量系数
+      pcrMixOut.total.textContent = ((vol - template) * f).toFixed(2);
     }
     pcrVolume.addEventListener('input', calcPcr);
     pcrTubes.addEventListener('input', calcPcr);
     calcPcr();
 
-    const cfRpm = document.getElementById('cf-rpm');
-    const cfRcf = document.getElementById('cf-rcf');
-    const cfRadius = document.getElementById('cf-radius');
-    const cfHint = document.getElementById('cf-hint');
-    const segBtns = document.querySelectorAll('.seg-btn');
+    // ---------- 离心换算 ----------
+    const cfRpm = $('cf-rpm') as HTMLInputElement;
+    const cfRcf = $('cf-rcf') as HTMLInputElement;
+    const cfRadius = $('cf-radius') as HTMLInputElement;
+    const cfHint = $('cf-hint') as HTMLElement;
+    const segBtns = document.querySelectorAll<HTMLButtonElement>('.seg-btn');
     let solveFor = 'rcf';
 
     function segActive() {
@@ -235,11 +360,11 @@ const description =
     }
     segBtns.forEach((b) =>
       b.addEventListener('click', () => {
-        solveFor = b.dataset.solve;
+        solveFor = b.dataset.solve ?? 'rcf';
         segActive();
         cfEditable();
         calcCf();
-      })
+      }),
     );
     cfRpm.addEventListener('input', calcCf);
     cfRcf.addEventListener('input', calcCf);
@@ -248,12 +373,14 @@ const description =
     cfEditable();
     calcCf();
 
-    const dilC1 = document.getElementById('dil-c1');
-    const dilC2 = document.getElementById('dil-c2');
-    const dilV2 = document.getElementById('dil-v2');
-    const dilV1 = document.getElementById('dil-v1');
-    const dilDiluent = document.getElementById('dil-diluent');
-    const dilHint = document.getElementById('dil-hint');
+    // ---------- 核酸稀释 ----------
+    const dilC1 = $('dil-c1') as HTMLInputElement;
+    const dilC2 = $('dil-c2') as HTMLInputElement;
+    const dilV2 = $('dil-v2') as HTMLInputElement;
+    const dilV1 = $('dil-v1') as HTMLElement;
+    const dilDiluent = $('dil-diluent') as HTMLElement;
+    const dilHint = $('dil-hint') as HTMLElement;
+
     function calcDil() {
       const c1 = Number.parseFloat(dilC1.value);
       const c2 = Number.parseFloat(dilC2.value);
@@ -280,5 +407,92 @@ const description =
     dilC2.addEventListener('input', calcDil);
     dilV2.addEventListener('input', calcDil);
     calcDil();
+
+    // ---------- 细胞计数与活力 ----------
+    const ccCount = $('cc-count') as HTMLInputElement;
+    const ccDilution = $('cc-dilution') as HTMLInputElement;
+    const ccLive = $('cc-live') as HTMLInputElement;
+    const ccTotal = $('cc-total') as HTMLInputElement;
+    const ccConc = $('cc-conc') as HTMLElement;
+    const ccLiveConc = $('cc-live-conc') as HTMLElement;
+    const ccViability = $('cc-viability') as HTMLElement;
+    const ccHint = $('cc-hint') as HTMLElement;
+
+    function calcCellCount() {
+      const n = Number.parseFloat(ccCount.value);
+      const d = Number.parseFloat(ccDilution.value);
+      const live = Number.parseFloat(ccLive.value);
+      const total = Number.parseFloat(ccTotal.value);
+      ccHint.hidden = true;
+
+      if (!Number.isFinite(n) || n <= 0) {
+        ccConc.textContent = '--';
+        ccLiveConc.textContent = '--';
+        ccViability.textContent = '--';
+        return;
+      }
+      const dilution = Number.isFinite(d) && d > 0 ? d : 1;
+      // 每大格 1×10⁻⁴ mL，四大格取平均后换算到每 mL
+      const conc = (n / 4) * 1e4 * dilution;
+      ccConc.textContent = sci(conc);
+
+      if (!Number.isFinite(live) || !Number.isFinite(total) || total <= 0 || live < 0) {
+        ccLiveConc.textContent = '--';
+        ccViability.textContent = '--';
+        return;
+      }
+      if (live > total) {
+        ccLiveConc.textContent = '--';
+        ccViability.textContent = '--';
+        ccHint.textContent = '活细胞数不能大于总细胞数。';
+        ccHint.hidden = false;
+        return;
+      }
+      const rate = (live / total) * 100;
+      ccViability.textContent = rate.toFixed(1);
+      ccLiveConc.textContent = sci((conc * rate) / 100);
+    }
+    [ccCount, ccDilution, ccLive, ccTotal].forEach((el) =>
+      el.addEventListener('input', calcCellCount),
+    );
+    calcCellCount();
+
+    // ---------- 核酸质量 / 摩尔换算 ----------
+    const mdBp = $('md-bp') as HTMLInputElement;
+    const mdMass = $('md-mass') as HTMLInputElement;
+    const mdVolume = $('md-volume') as HTMLInputElement;
+    const mdPmol = $('md-pmol') as HTMLElement;
+    const mdNm = $('md-nm') as HTMLElement;
+    const mdCopies = $('md-copies') as HTMLElement;
+    const mdHint = $('md-hint') as HTMLElement;
+
+    function calcMolar() {
+      const bp = Number.parseFloat(mdBp.value);
+      const mass = Number.parseFloat(mdMass.value);
+      const vol = Number.parseFloat(mdVolume.value);
+      mdHint.hidden = true;
+
+      if (!Number.isFinite(bp) || bp <= 0 || !Number.isFinite(mass) || mass <= 0) {
+        mdPmol.textContent = '--';
+        mdNm.textContent = '--';
+        mdCopies.textContent = '--';
+        return;
+      }
+      // dsDNA：1 bp ≈ 660 g/mol → 1 pmol × 1 bp = 0.66 ng
+      const pmol = mass / (0.66 * bp);
+      mdPmol.textContent = pmol < 0.01 ? pmol.toExponential(2) : pmol.toFixed(3);
+      mdCopies.textContent = sci(pmol * 6.022e11);
+
+      if (!Number.isFinite(vol) || vol <= 0) {
+        mdNm.textContent = '--';
+        mdHint.textContent = '填写体积后可换算摩尔浓度。';
+        mdHint.hidden = false;
+        return;
+      }
+      // 1 pmol/μL = 1 μM = 1000 nM
+      mdNm.textContent = ((pmol / vol) * 1000).toFixed(2);
+    }
+    [mdBp, mdMass, mdVolume].forEach((el) => el.addEventListener('input', calcMolar));
+    calcMolar();
   </script>
 </Layout>
