@@ -14,6 +14,10 @@ const experiments = DIFFICULTY_ORDER.flatMap((level) =>
 const allTags = [...new Set(allExperiments.flatMap((e) => e.tags))].sort((a, b) =>
   a.localeCompare(b, 'zh-CN'),
 );
+
+const totalCount = allExperiments.length;
+const directionCount = new Set(allExperiments.map((e) => e.direction)).size;
+const beginnerCount = allExperiments.filter((e) => e.difficulty === '入门').length;
 ---
 
 <Layout
@@ -21,9 +25,31 @@ const allTags = [...new Set(allExperiments.flatMap((e) => e.tags))].sort((a, b) 
   description="从分子到蛋白，快速找到要做的实验，了解目的、原理与步骤。"
 >
   <section class="hero">
-    <h1>实验流程导航</h1>
-    <p>从分子到蛋白，快速找到要做的实验，了解目的、原理与步骤。</p>
+    <div class="hero-copy">
+      <p class="hero-kicker">生物制药 · 实验库</p>
+      <h1>实验流程导航</h1>
+      <p>从分子到蛋白，快速找到要做的实验，了解目的、原理与步骤。</p>
+    </div>
   </section>
+
+  <div class="metric-strip">
+    <div class="metric">
+      <p class="metric-label">实验总数</p>
+      <div class="metric-value">{totalCount}<span class="metric-unit">个</span></div>
+    </div>
+    <div class="metric">
+      <p class="metric-label">覆盖方向</p>
+      <div class="metric-value">{directionCount}<span class="metric-unit">个</span></div>
+    </div>
+    <div class="metric">
+      <p class="metric-label">入门实验</p>
+      <div class="metric-value">{beginnerCount}<span class="metric-unit">个</span></div>
+    </div>
+    <div class="metric">
+      <p class="metric-label">我已掌握</p>
+      <div class="metric-value is-brand" id="metric-mastered">0<span class="metric-unit">个</span></div>
+    </div>
+  </div>
 
   <div class="toolbar">
     <div class="search-wrap">
@@ -84,6 +110,11 @@ const allTags = [...new Set(allExperiments.flatMap((e) => e.tags))].sort((a, b) 
         <button class="filter-btn" data-value="进阶">进阶</button>
       </div>
     </div>
+  </div>
+
+  <div class="result-bar">
+    <span id="result-count">共 <strong>{totalCount}</strong> 个实验</span>
+    <span>按难度排序 · 入门 → 进阶</span>
   </div>
 
   <div class="card-grid">
@@ -247,6 +278,9 @@ const allTags = [...new Set(allExperiments.flatMap((e) => e.tags))].sort((a, b) 
         }
       }
       emptyState.hidden = visible > 0;
+
+      const resultCount = document.getElementById('result-count');
+      if (resultCount) resultCount.innerHTML = `共 <strong>${visible}</strong> 个实验`;
     }
 
     searchInput.addEventListener('input', () => {
@@ -295,7 +329,7 @@ const allTags = [...new Set(allExperiments.flatMap((e) => e.tags))].sort((a, b) 
 
     apply();
 
-    // 标签折叠：默认收起 3 行，点按钮展开/收起
+    // 标签折叠：默认收起 2 行，点按钮展开/收起（保持工具栏克制）
     const tagGroup = document.getElementById('tag-group') as HTMLElement;
     const tagToggle = document.getElementById('tag-toggle') as HTMLButtonElement;
     const TAG_GAP = 8; // 与 .tag-group 的 gap 一致
@@ -303,10 +337,10 @@ const allTags = [...new Set(allExperiments.flatMap((e) => e.tags))].sort((a, b) 
     function setupTagCollapse() {
       const firstBtn = tagGroup.querySelector<HTMLElement>('.tag-btn');
       const rowH = (firstBtn?.offsetHeight ?? 29) + TAG_GAP;
-      const threeRowsH = rowH * 3 - TAG_GAP;
+      const twoRowsH = rowH * 2 - TAG_GAP;
       const fullH = tagGroup.scrollHeight;
-      if (fullH <= threeRowsH + 1) return; // 标签不超过 3 行，无需折叠
-      tagGroup.style.setProperty('--tag-max-h', `${threeRowsH}px`);
+      if (fullH <= twoRowsH + 1) return; // 标签不超过 2 行，无需折叠
+      tagGroup.style.setProperty('--tag-max-h', `${twoRowsH}px`);
       tagGroup.classList.add('collapsed');
       tagToggle.hidden = false;
     }
@@ -344,6 +378,15 @@ const allTags = [...new Set(allExperiments.flatMap((e) => e.tags))].sort((a, b) 
       }
     };
     const masteryMap = readMastery();
+
+    // 首屏数据条：已掌握（掌握度 ≥ 80）数量
+    const metricMastered = document.getElementById('metric-mastered');
+    if (metricMastered) {
+      const masteredCount = Object.values(masteryMap).filter(
+        (rec) => rec && currentMastery(rec as any) >= 80,
+      ).length;
+      metricMastered.innerHTML = `${masteredCount}<span class="metric-unit">个</span>`;
+    }
 
     document.querySelectorAll<HTMLElement>('.mastery-badge').forEach((badge) => {
       const slug = badge.dataset.masterySlug || '';

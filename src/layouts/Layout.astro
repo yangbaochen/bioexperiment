@@ -1,5 +1,6 @@
 ---
 import '../styles/global.css';
+import { getAllExperiments } from '../lib/experiments';
 
 interface Props {
   title: string;
@@ -10,6 +11,25 @@ const { title, description } = Astro.props;
 const metaDescription =
   description ??
   '面向生物制药学生的实验流程导航：按方向与难度筛选实验，查看步骤、试剂、仪器、安全提示、结果分析与学习路径。';
+
+const path = Astro.url.pathname.replace(/\/$/, '') || '/';
+const isActive = (href: string) => {
+  const target = href.replace(/\/$/, '') || '/';
+  if (target === '/') return path === '/';
+  return path === target || path.startsWith(`${target}/`) || path.startsWith(`${target}?`);
+};
+
+const experiments = getAllExperiments();
+const total = experiments.length;
+const directionCount = new Set(experiments.map((e) => e.direction)).size;
+
+const navMain = [
+  { href: '/', icon: '◈', label: '首页' },
+  { href: '/learning-path/', icon: '◎', label: '学习路径' },
+  { href: '/tools/', icon: '◇', label: '工具箱' },
+  { href: '/progress/', icon: '▤', label: '我的进度' },
+];
+const navOther = [{ href: '/feedback/', icon: '✉', label: '意见反馈' }];
 ---
 
 <!doctype html>
@@ -36,39 +56,79 @@ const metaDescription =
   </head>
   <body>
     <div class="read-progress" id="read-progress" aria-hidden="true"></div>
-    <header class="site-header">
-      <div class="container header-inner">
+
+    <div class="app-shell">
+      <aside class="sidebar">
         <a href="/" class="brand">
           <span class="brand-logo">🧬</span>
-          <span class="brand-name">生物制药实验流程导航</span>
+          <span class="brand-name">
+            生物制药
+            <small>实验流程导航</small>
+          </span>
         </a>
-        <nav class="site-nav">
-          <a href="/">首页</a>
-          <a href="/learning-path/">学习路径</a>
-          <a href="/tools/">工具箱</a>
-          <a href="/progress/">我的进度</a>
-          <a href="/feedback/">意见反馈</a>
+
+        <nav class="side-nav" aria-label="主导航">
+          <p class="side-nav-label">主线</p>
+          {
+            navMain.map((item) => (
+              <a
+                href={item.href}
+                class:list={['side-link', { 'is-active': isActive(item.href) }]}
+                aria-current={isActive(item.href) ? 'page' : undefined}
+              >
+                <span class="side-link-icon" aria-hidden="true">{item.icon}</span>
+                {item.label}
+              </a>
+            ))
+          }
+          <p class="side-nav-label">其他</p>
+          {
+            navOther.map((item) => (
+              <a
+                href={item.href}
+                class:list={['side-link', { 'is-active': isActive(item.href) }]}
+                aria-current={isActive(item.href) ? 'page' : undefined}
+              >
+                <span class="side-link-icon" aria-hidden="true">{item.icon}</span>
+                {item.label}
+              </a>
+            ))
+          }
         </nav>
-      </div>
-    </header>
 
-    <main class="container">
-      <slot />
-    </main>
+        <div class="side-card">
+          <p class="side-card-label">实验库</p>
+          <div class="side-metric">
+            <span class="side-metric-num">{total}</span>
+            <span class="side-metric-unit">个实验</span>
+          </div>
+          <p class="side-metric-sub">{directionCount} 个方向 · 3 个难度层</p>
+        </div>
 
-    <footer class="site-footer">
-      <div class="container">
-        <p>© 2026 杨宝琛 · 生物制药实验流程导航 · <a href="/feedback/">意见反馈</a></p>
-        <p class="footer-note">内容仅供学习参考，具体操作请以实验室标准操作规程（SOP）和指导教师要求为准。</p>
+        <p class="side-note">进度与自测记录只保存于本机浏览器，不上传。</p>
+      </aside>
+
+      <div class="main-area">
+        <main class="container">
+          <slot />
+        </main>
+
+        <footer class="site-footer">
+          <div class="container">
+            <p>© 2026 杨宝琛 · 生物制药实验流程导航 · <a href="/feedback/">意见反馈</a></p>
+            <p class="footer-note">
+              内容仅供学习参考，具体操作请以实验室标准操作规程（SOP）和指导教师要求为准。
+            </p>
+          </div>
+        </footer>
       </div>
-    </footer>
+    </div>
 
     <script>
       const progressBar = document.getElementById('read-progress');
       if (progressBar) {
         const update = () => {
-          const scrollable =
-            document.documentElement.scrollHeight - window.innerHeight;
+          const scrollable = document.documentElement.scrollHeight - window.innerHeight;
           const ratio = scrollable > 0 ? window.scrollY / scrollable : 0;
           progressBar.style.width = `${(ratio * 100).toFixed(2)}%`;
         };

@@ -14,11 +14,11 @@ const expMeta = experiments.map((e) => ({
 
 // 方向固定顺序 + 进度条颜色（与首页筛选/徽章色一致）
 const directions = [
-  { key: '分子', color: '#7fd0ff', icon: '🧬' },
-  { key: '细胞', color: '#f7a8c9', icon: '🧫' },
-  { key: '蛋白', color: '#f2c66d', icon: '🥚' },
-  { key: '综合', color: '#a78bfa', icon: '⚗️' },
-  { key: '发酵', color: '#d4a76a', icon: '🌾' },
+  { key: '分子', color: '#3b7fd4', icon: '🧬' },
+  { key: '细胞', color: '#c25488', icon: '🧫' },
+  { key: '蛋白', color: '#c08a18', icon: '🥚' },
+  { key: '综合', color: '#7b5cd6', icon: '⚗️' },
+  { key: '发酵', color: '#9c7028', icon: '🌾' },
 ];
 ---
 
@@ -33,7 +33,7 @@ const directions = [
   </nav>
 
   <header class="page-header">
-    <h1>📊 我的学习进度</h1>
+    <h1>我的学习进度</h1>
     <p>
       统计你在本机浏览器中标记的实验状态（数据仅保存在本机，不会上传）。
     </p>
@@ -102,7 +102,7 @@ const directions = [
             <div
               class="bar-fill"
               data-fill-for={d.key}
-              style={`width:0%;background:${d.color};box-shadow:0 0 10px ${d.color}`}
+              style={`width:0%;background:linear-gradient(90deg, ${d.color}cc, ${d.color})`}
             ></div>
           </div>
         </div>
@@ -113,7 +113,7 @@ const directions = [
       <button type="button" class="export-btn" id="export-btn">
         ⬇ 导出我的进度（JSON）
       </button>
-      <button type="button" class="clear-btn" id="clear-btn">
+      <button type="button" class="clear-all-btn" id="clear-btn">
         🗑 清空我的进度
       </button>
     </div>
@@ -122,7 +122,7 @@ const directions = [
   <section class="mastery-dashboard">
     <div class="mastery-header">
       <h2>🧠 掌握度与待复习</h2>
-      <button type="button" class="clear-btn" id="clear-mastery-btn">
+      <button type="button" class="clear-all-btn" id="clear-mastery-btn">
         🗑 清空掌握度
       </button>
     </div>

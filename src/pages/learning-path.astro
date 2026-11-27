@@ -149,18 +149,25 @@ const mermaidDefinition = [
         const createPanZoom = panzoomMod.default;
         mermaid.initialize({
           startOnLoad: false,
-          theme: 'dark',
+          theme: 'base',
           flowchart: { useMaxWidth: false },
           // mermaid themeVariables 不支持 CSS 变量，改主题色时需与 global.css 的 --brand-rgb 同步
           themeVariables: {
-            lineColor: '#56e2e0',
-            arrowheadColor: '#56e2e0',
-            mainBkg: '#16294d',
-            nodeBorder: 'rgba(150, 180, 220, 0.28)',
-            nodeTextColor: '#e8eef8',
-            primaryColor: '#16294d',
-            primaryBorderColor: 'rgba(150, 180, 220, 0.28)',
-            primaryTextColor: '#e8eef8',
+            background: '#ffffff',
+            fontFamily:
+              '-apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif',
+            fontSize: '14px',
+            lineColor: '#9fb4c9',
+            arrowheadColor: '#9fb4c9',
+            mainBkg: '#ffffff',
+            nodeBorder: 'rgba(23, 39, 64, 0.16)',
+            nodeTextColor: '#16202f',
+            primaryColor: '#ffffff',
+            primaryBorderColor: 'rgba(23, 39, 64, 0.16)',
+            primaryTextColor: '#16202f',
+            tertiaryColor: '#f7f9fd',
+            textColor: '#16202f',
+            edgeLabelBackground: '#ffffff',
           },
         });
         await mermaid.run({ querySelector: '.mermaid' });
