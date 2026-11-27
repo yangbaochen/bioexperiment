@@ -4,13 +4,18 @@
   "version": "0.1.0",
   "private": true,
   "engines": {
-    "node": ">=22.0.0"
+    "node": ">=22.23.4"
   },
   "scripts": {
-    "dev": "astro dev",
-    "build": "astro build",
-    "preview": "astro preview",
-    "astro": "astro",
+    "dev": "node scripts/run-astro.mjs dev",
+    "build": "node scripts/run-astro.mjs build",
+    "preview": "node scripts/run-astro.mjs preview",
+    "astro": "node scripts/run-astro.mjs",
+    "visual": "node scripts/visual-check.mjs",
+    "cf:login": "wrangler login",
+    "cf:whoami": "wrangler whoami",
+    "secret:list": "wrangler pages secret list --project-name bioexperiment",
+    "secret:put": "node scripts/set-secret.mjs",
     "postinstall": "node scripts/patch-vite.mjs"
   },
   "dependencies": {
@@ -18,5 +23,8 @@
     "fuse.js": "^7.5.0",
     "mermaid": "^12.3.0",
     "panzoom": "^9.4.4"
+  },
+  "devDependencies": {
+    "wrangler": "^4.168.0"
   }
 }
