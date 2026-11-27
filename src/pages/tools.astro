@@ -95,7 +95,7 @@ const description =
         <span class="tool-icon" aria-hidden="true">🧫</span>
         <div class="tool-head-text">
           <h2 class="tool-card-title">离心 RPM / RCF 换算</h2>
-          <p class="tool-card-desc">RCF = 1.118 × r × (RPM/1000)²，选求解目标，填另外两项自动计算。</p>
+          <p class="tool-card-desc">RCF = 1.118 × 10⁻⁵ × r × RPM²（r 单位 cm），选求解目标，填另外两项自动计算。</p>
         </div>
       </header>
 
@@ -120,6 +120,38 @@ const description =
         </div>
       </div>
       <p class="calc-hint" id="cf-hint" hidden>请填写另外两项有效数值（均大于 0）。</p>
+
+      <div class="calc-presets">
+        <p class="calc-presets-title">常用离心条件 <span>点选后按上方半径换算本机转速</span></p>
+        <div class="preset-grid">
+          <button type="button" class="preset-btn" data-rcf="300" data-note="4 ℃，5 min">
+            <span class="preset-name">细胞收集</span>
+            <span class="preset-val">300 ×g</span>
+          </button>
+          <button type="button" class="preset-btn" data-rcf="1500" data-note="室温，10 min">
+            <span class="preset-name">血清分离</span>
+            <span class="preset-val">1 500 ×g</span>
+          </button>
+          <button type="button" class="preset-btn" data-rcf="5000" data-note="4 ℃，10 min">
+            <span class="preset-name">菌体收集</span>
+            <span class="preset-val">5 000 ×g</span>
+          </button>
+          <button type="button" class="preset-btn" data-rcf="8000" data-note="4 ℃，10 min">
+            <span class="preset-name">细菌沉淀</span>
+            <span class="preset-val">8 000 ×g</span>
+          </button>
+          <button type="button" class="preset-btn" data-rcf="12000" data-note="室温，10 min">
+            <span class="preset-name">质粒提取</span>
+            <span class="preset-val">12 000 ×g</span>
+          </button>
+          <button type="button" class="preset-btn" data-rcf="14000" data-note="4 ℃，20 min">
+            <span class="preset-name">蛋白沉淀</span>
+            <span class="preset-val">14 000 ×g</span>
+          </button>
+        </div>
+        <p class="calc-note calc-presets-note" id="cf-preset-note" hidden></p>
+      </div>
+
       <p class="calc-note">半径取转子中心到管底的距离，台式高速离心机常见 8–15 cm；不填半径时无法换算。</p>
     </section>
 
@@ -151,8 +183,32 @@ const description =
       <div class="calc-results" role="group" aria-label="稀释结果">
         <div class="calc-row calc-row--key"><span class="calc-name">需取母液 V₁</span><strong id="dil-v1">--</strong><span class="calc-unit">μL</span></div>
         <div class="calc-row"><span class="calc-name">需补稀释液</span><strong id="dil-diluent">--</strong><span class="calc-unit">μL</span></div>
+        <div class="calc-row"><span class="calc-name">稀释倍数</span><strong id="dil-fold">--</strong><span class="calc-unit">×</span></div>
       </div>
       <p class="calc-hint" id="dil-hint" hidden></p>
+
+      <div class="calc-presets">
+        <p class="calc-presets-title">常用稀释倍数 <span>点选后按母液浓度换算目标浓度</span></p>
+        <div class="preset-grid preset-grid--4">
+          <button type="button" class="preset-btn" data-fold="2">
+            <span class="preset-name">2×</span>
+            <span class="preset-val">1 : 1</span>
+          </button>
+          <button type="button" class="preset-btn" data-fold="5">
+            <span class="preset-name">5×</span>
+            <span class="preset-val">1 : 4</span>
+          </button>
+          <button type="button" class="preset-btn" data-fold="10">
+            <span class="preset-name">10×</span>
+            <span class="preset-val">1 : 9</span>
+          </button>
+          <button type="button" class="preset-btn" data-fold="20">
+            <span class="preset-name">20×</span>
+            <span class="preset-val">1 : 19</span>
+          </button>
+        </div>
+      </div>
+
       <p class="calc-note">稀释液一般用 ddH₂O 或 TE 缓冲液；母液浓度低于目标浓度时无法靠稀释实现。</p>
     </section>
 
@@ -315,7 +371,7 @@ const description =
     const cfRcf = $('cf-rcf') as HTMLInputElement;
     const cfRadius = $('cf-radius') as HTMLInputElement;
     const cfHint = $('cf-hint') as HTMLElement;
-    const segBtns = document.querySelectorAll<HTMLButtonElement>('.seg-btn');
+    const segBtns = document.querySelectorAll<HTMLButtonElement>('#centrifuge .seg-btn');
     let solveFor = 'rcf';
 
     function segActive() {
@@ -337,21 +393,21 @@ const description =
       cfHint.hidden = true;
       if (solveFor === 'rcf') {
         if (Number.isFinite(rpm) && Number.isFinite(r) && rpm > 0 && r > 0) {
-          cfRcf.value = (1.118 * r * (rpm / 1000) ** 2).toFixed(2);
+          cfRcf.value = (11.18 * r * (rpm / 1000) ** 2).toFixed(2);
         } else {
           cfRcf.value = '';
           cfHint.hidden = false;
         }
       } else if (solveFor === 'rpm') {
         if (Number.isFinite(rcf) && Number.isFinite(r) && rcf > 0 && r > 0) {
-          cfRpm.value = (1000 * Math.sqrt(rcf / (1.118 * r))).toFixed(2);
+          cfRpm.value = (1000 * Math.sqrt(rcf / (11.18 * r))).toFixed(2);
         } else {
           cfRpm.value = '';
           cfHint.hidden = false;
         }
       } else {
         if (Number.isFinite(rpm) && Number.isFinite(rcf) && rpm > 0 && rcf > 0) {
-          cfRadius.value = (rcf / (1.118 * (rpm / 1000) ** 2)).toFixed(2);
+          cfRadius.value = (rcf / (11.18 * (rpm / 1000) ** 2)).toFixed(2);
         } else {
           cfRadius.value = '';
           cfHint.hidden = false;
@@ -373,12 +429,53 @@ const description =
     cfEditable();
     calcCf();
 
+    // 常用离心条件：文献按 ×g 给条件，但离心机要设转速 → 点选后切到「求 RPM」
+    const presetBtns = document.querySelectorAll<HTMLButtonElement>('#centrifuge .preset-btn');
+    const cfPresetNote = $('cf-preset-note') as HTMLElement;
+
+    function clearPresets() {
+      presetBtns.forEach((b) => {
+        b.classList.remove('active');
+        b.setAttribute('aria-pressed', 'false');
+      });
+      cfPresetNote.hidden = true;
+    }
+
+    presetBtns.forEach((b) =>
+      b.addEventListener('click', () => {
+        const rcf = b.dataset.rcf ?? '';
+        solveFor = 'rpm';
+        segActive();
+        cfEditable();
+        cfRcf.value = rcf;
+        calcCf();
+        presetBtns.forEach((x) => {
+          const on = x === b;
+          x.classList.toggle('active', on);
+          x.setAttribute('aria-pressed', String(on));
+        });
+        const name = b.querySelector('.preset-name')?.textContent ?? '';
+        const val = b.querySelector('.preset-val')?.textContent ?? '';
+        const note = b.dataset.note ?? '';
+        cfPresetNote.textContent = `${name} ${val}${note ? `（${note}）` : ''} → 本机转速 ${cfRpm.value || '--'} r/min`;
+        cfPresetNote.hidden = false;
+      }),
+    );
+
+    // 手动改任一数值即取消快捷条件的高亮，避免显示的推荐条件与输入不一致
+    [cfRpm, cfRcf, cfRadius].forEach((el) =>
+      el.addEventListener('input', () => {
+        if (!cfPresetNote.hidden) clearPresets();
+      }),
+    );
+
     // ---------- 核酸稀释 ----------
     const dilC1 = $('dil-c1') as HTMLInputElement;
     const dilC2 = $('dil-c2') as HTMLInputElement;
     const dilV2 = $('dil-v2') as HTMLInputElement;
     const dilV1 = $('dil-v1') as HTMLElement;
     const dilDiluent = $('dil-diluent') as HTMLElement;
+    const dilFold = $('dil-fold') as HTMLElement;
     const dilHint = $('dil-hint') as HTMLElement;
 
     function calcDil() {
@@ -388,12 +485,14 @@ const description =
       if (!Number.isFinite(c1) || !Number.isFinite(c2) || !Number.isFinite(v2) || c1 <= 0 || c2 < 0 || v2 <= 0) {
         dilV1.textContent = '--';
         dilDiluent.textContent = '--';
+        dilFold.textContent = '--';
         dilHint.hidden = true;
         return;
       }
       const v1 = (c2 * v2) / c1;
       const diluent = v2 - v1;
       dilV1.textContent = v1.toFixed(2);
+      dilFold.textContent = c2 > 0 ? (c1 / c2).toFixed(2) : '--';
       if (diluent < 0) {
         dilDiluent.textContent = '--';
         dilHint.textContent = '母液浓度低于目标浓度，无法用稀释实现（需浓缩或更换母液）。';
@@ -407,6 +506,35 @@ const description =
     dilC2.addEventListener('input', calcDil);
     dilV2.addEventListener('input', calcDil);
     calcDil();
+
+    // 常用稀释倍数：按母液浓度反推目标浓度
+    const dilPresetBtns = document.querySelectorAll<HTMLButtonElement>('#dilution .preset-btn');
+    dilPresetBtns.forEach((b) =>
+      b.addEventListener('click', () => {
+        const c1 = Number.parseFloat(dilC1.value);
+        const fold = Number.parseFloat(b.dataset.fold ?? '');
+        if (!Number.isFinite(c1) || c1 <= 0 || !Number.isFinite(fold) || fold <= 0) {
+          dilHint.textContent = '请先填写大于 0 的母液浓度 C₁。';
+          dilHint.hidden = false;
+          return;
+        }
+        dilC2.value = (c1 / fold).toFixed(2);
+        calcDil();
+        dilPresetBtns.forEach((x) => {
+          const on = x === b;
+          x.classList.toggle('active', on);
+          x.setAttribute('aria-pressed', String(on));
+        });
+      }),
+    );
+    [dilC1, dilC2].forEach((el) =>
+      el.addEventListener('input', () =>
+        dilPresetBtns.forEach((b) => {
+          b.classList.remove('active');
+          b.setAttribute('aria-pressed', 'false');
+        }),
+      ),
+    );
 
     // ---------- 细胞计数与活力 ----------
     const ccCount = $('cc-count') as HTMLInputElement;
