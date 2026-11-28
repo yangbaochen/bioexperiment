@@ -95,50 +95,67 @@ const prereqLabel = (exp: Experiment) => {
     </ol>
   </section>
 
+  <p class="stage-fold-tip">阶段默认收起，点阶段标题栏展开，再点一次收起。</p>
+
   {
     stages.map((stage, i) => (
-      <section class="path-group" id={`topic-stage-${i + 1}`}>
+      <section class="path-group" id={`topic-stage-${i + 1}`} data-stage={i + 1}>
         <div class="stage-head">
-          <div class="stage-head-top">
-            <span class="stage-num">阶段 {String(i + 1).padStart(2, '0')}</span>
-            <h2 class="path-group-title">{stage.name}</h2>
-            <span class="stage-progress" data-topic-stage-progress={i}>
-              0 / {stage.steps.length} 已完成
-            </span>
-          </div>
+          <h2 class="stage-heading">
+            <button
+              type="button"
+              class="stage-toggle"
+              aria-expanded="false"
+              aria-controls={`topic-stage-panel-${i + 1}`}
+            >
+              <span class="stage-num">阶段 {String(i + 1).padStart(2, '0')}</span>
+              <span class="path-group-title">{stage.name}</span>
+              <span class="stage-toggle-meta">
+                <span class="stage-progress" data-topic-stage-progress={i}>
+                  0 / {stage.steps.length} 已完成
+                </span>
+                <span class="stage-hint">
+                  <span data-stage-hint>点击展开</span>
+                  <span class="stage-chevron" aria-hidden="true" />
+                </span>
+              </span>
+            </button>
+          </h2>
           <p class="stage-goal">
             <span class="stage-goal-label">阶段目标</span>{stage.goal}
           </p>
         </div>
-        <ol class="path-timeline">
-          {stage.steps.map((step) => (
-            <li class="path-node" data-slug={step.exp.slug}>
-              <span class="path-node-index">{step.index}</span>
-              <a href={`/experiments/${step.exp.slug}/`} class="path-card">
-                <div class="path-card-head">
-                  <h3>{step.exp.name}</h3>
-                  <div class="path-card-badges">
-                    <span class={`badge ${directionBadgeClass[step.exp.direction]}`}>
-                      {step.exp.direction}
-                    </span>
-                    <span class={`badge ${difficultyBadgeClass[step.exp.difficulty]}`}>
-                      {step.exp.difficulty}
-                    </span>
-                    <span class="path-done-tag">已完成</span>
+        <div class="stage-body" id={`topic-stage-panel-${i + 1}`} hidden>
+          <ol class="path-timeline">
+            {stage.steps.map((step) => (
+              <li class="path-node" data-slug={step.exp.slug}>
+                <span class="path-node-index">{step.index}</span>
+                <a href={`/experiments/${step.exp.slug}/`} class="path-card">
+                  <div class="path-card-head">
+                    <h3>{step.exp.name}</h3>
+                    <div class="path-card-badges">
+                      <span class={`badge ${directionBadgeClass[step.exp.direction]}`}>
+                        {step.exp.direction}
+                      </span>
+                      <span class={`badge ${difficultyBadgeClass[step.exp.difficulty]}`}>
+                        {step.exp.difficulty}
+                      </span>
+                      <span class="path-done-tag">已完成</span>
+                    </div>
                   </div>
-                </div>
-                <p class="topic-step-note"><span>本步作用</span>{step.note}</p>
-                <p class="path-card-desc">
-                  <span class="path-label">目标</span>{step.exp.purpose}
-                </p>
-                <div class="path-card-foot">
-                  <span class="path-time">耗时：{step.exp.estimatedTime}</span>
-                  <span class="path-prereq">前置：{prereqLabel(step.exp)}</span>
-                </div>
-              </a>
-            </li>
-          ))}
-        </ol>
+                  <p class="topic-step-note"><span>本步作用</span>{step.note}</p>
+                  <p class="path-card-desc">
+                    <span class="path-label">目标</span>{step.exp.purpose}
+                  </p>
+                  <div class="path-card-foot">
+                    <span class="path-time">耗时：{step.exp.estimatedTime}</span>
+                    <span class="path-prereq">前置：{prereqLabel(step.exp)}</span>
+                  </div>
+                </a>
+              </li>
+            ))}
+          </ol>
+        </div>
       </section>
     ))
   }
@@ -174,5 +191,62 @@ const prereqLabel = (exp: Experiment) => {
       });
     }
     renderTopicProgress();
+
+    // ---- 阶段折叠：默认全部收起，点标题栏展开／再点收起（与学习路径同一套交互） ----
+    const stageGroups = [...document.querySelectorAll<HTMLElement>('.path-group[data-stage]')];
+
+    function setStageOpen(group: HTMLElement, open: boolean) {
+      const btn = group.querySelector<HTMLButtonElement>('.stage-toggle');
+      const body = group.querySelector<HTMLElement>('.stage-body');
+      const hint = group.querySelector<HTMLElement>('[data-stage-hint]');
+      if (!btn || !body) return;
+      group.classList.toggle('is-open', open);
+      btn.setAttribute('aria-expanded', String(open));
+      body.hidden = !open;
+      if (hint) hint.textContent = open ? '点击折叠' : '点击展开';
+    }
+
+    stageGroups.forEach((group) => {
+      const head = group.querySelector<HTMLElement>('.stage-head');
+      head?.addEventListener('click', (event) => {
+        // 拖选阶段说明文字时不触发折叠，避免复制内容时误收起
+        if (window.getSelection()?.toString()) return;
+        const target = event.target as Element | null;
+        if (target?.closest('a')) return;
+        setStageOpen(group, !group.classList.contains('is-open'));
+      });
+    });
+
+    // 顶部阶段导航或带 #topic-stage-N 的链接进来时，先展开该阶段再滚过去
+    // 窄屏顶部导航是 sticky 的，手动减去它的高度，避免阶段标题被盖住
+    function scrollToStage(group: HTMLElement, smooth: boolean) {
+      const headerHeight =
+        parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--header-height')) || 0;
+      const top = group.getBoundingClientRect().top + window.scrollY - (headerHeight + 16);
+      window.scrollTo({ top: Math.max(0, top), behavior: smooth ? 'smooth' : 'auto' });
+    }
+
+    function openStageByHash(hash: string, smooth = true): boolean {
+      const matched = hash.match(/^#topic-stage-(\d+)$/);
+      const group = matched ? document.getElementById(`topic-stage-${matched[1]}`) : null;
+      if (!group) return false;
+      setStageOpen(group, true);
+      scrollToStage(group, smooth);
+      return true;
+    }
+
+    document.querySelectorAll<HTMLAnchorElement>('.route-steps a[href^="#topic-stage-"]').forEach((link) => {
+      link.addEventListener('click', (event) => {
+        const hash = link.getAttribute('href') || '';
+        if (!openStageByHash(hash)) return;
+        event.preventDefault();
+        history.replaceState(null, '', hash);
+      });
+    });
+
+    if (location.hash.startsWith('#topic-stage-')) {
+      requestAnimationFrame(() => openStageByHash(location.hash, false));
+    }
+    window.addEventListener('hashchange', () => openStageByHash(location.hash, false));
   </script>
 </Layout>

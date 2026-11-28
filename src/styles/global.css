@@ -3117,7 +3117,8 @@ mark.highlight {
 }
 
 .path-group {
-  scroll-margin-top: 24px;
+  /* 窄屏顶部导航是 sticky 的，锚点跳转要留出它的高度，否则阶段标题会被盖住 */
+  scroll-margin-top: calc(var(--header-height, 0px) + 16px);
 }
 
 .stage-head {
@@ -3129,11 +3130,125 @@ mark.highlight {
   border-radius: var(--radius-sm);
 }
 
-.stage-head-top {
+/* 阶段折叠：默认收起，点标题栏展开／再点收起（学习路径与专题详情共用） */
+.stage-fold-tip {
+  margin: 0 0 14px;
+  font-size: 0.82rem;
+  color: var(--text-muted);
+}
+
+.path-group[data-stage] .stage-head {
+  cursor: pointer;
+  transition: background 0.15s, border-color 0.15s;
+}
+
+.path-group[data-stage] .stage-head:hover {
+  background: var(--surface);
+  border-color: var(--border-strong);
+}
+
+.path-group.is-open .stage-head {
+  border-left-color: var(--primary);
+}
+
+.stage-heading {
+  margin: 0;
+  font-size: 1rem;
+  line-height: 1.4;
+}
+
+.stage-toggle {
   display: flex;
   align-items: center;
   gap: 10px;
   flex-wrap: wrap;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.stage-toggle:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 5px;
+  border-radius: 6px;
+}
+
+.stage-toggle .path-group-title {
+  margin: 0;
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--text);
+}
+
+/* 进度与折叠提示作为一组靠右；窄屏放不下时整组换行，不会只剩提示孤零零一行 */
+.stage-toggle-meta {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-left: auto;
+}
+
+.stage-toggle-meta .stage-progress {
+  margin-left: 0;
+}
+
+.stage-hint {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--primary);
+  white-space: nowrap;
+}
+
+.stage-chevron {
+  width: 7px;
+  height: 7px;
+  margin-top: -3px;
+  border-right: 1.6px solid currentColor;
+  border-bottom: 1.6px solid currentColor;
+  transform: rotate(-45deg);
+  transition: transform 0.2s ease, margin-top 0.2s ease;
+}
+
+.path-group.is-open .stage-chevron {
+  margin-top: 2px;
+  transform: rotate(45deg);
+}
+
+.stage-body[hidden] {
+  display: none;
+}
+
+.stage-body {
+  animation: stage-reveal 0.22s ease-out;
+}
+
+@keyframes stage-reveal {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .stage-body {
+    animation: none;
+  }
+
+  .stage-chevron {
+    transition: none;
+  }
 }
 
 .stage-num {
@@ -3276,8 +3391,37 @@ mark.highlight {
     width: 100%;
   }
 
+  /* 折叠按钮内不需要独占一行，让「点击展开」留在同一行右侧 */
+  .stage-toggle .stage-progress {
+    width: auto;
+    font-size: 0.74rem;
+  }
+
+  .stage-toggle-meta {
+    gap: 8px;
+  }
+
+  .stage-hint {
+    margin-left: auto;
+    font-size: 0.72rem;
+  }
+
+  .stage-toggle-meta .stage-hint {
+    margin-left: 0;
+  }
+
+  .stage-toggle .path-group-title {
+    font-size: 1.02rem;
+  }
+
   .path-card-foot {
     flex-direction: column;
+    gap: 6px;
+  }
+
+  /* 纵向排列时 220px 的 flex-basis 会变成行高，把卡片撑出一大块空白 */
+  .path-card-foot > * {
+    flex: 0 0 auto;
   }
 }
 
