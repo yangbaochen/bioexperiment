@@ -26,6 +26,7 @@ const directionCount = new Set(experiments.map((e) => e.direction)).size;
 const navMain = [
   { href: '/', icon: '◈', label: '首页' },
   { href: '/learning-path/', icon: '◎', label: '学习路径' },
+  { href: '/topics/', icon: '◫', label: '专题路径' },
   { href: '/tools/', icon: '◇', label: '工具箱' },
   { href: '/progress/', icon: '▤', label: '我的进度' },
 ];
@@ -115,7 +116,7 @@ const navOther = [{ href: '/feedback/', icon: '✉', label: '意见反馈' }];
 
         <footer class="site-footer">
           <div class="container">
-            <p>© 2026 杨宝琛 · 生物制药实验流程导航 · <a href="/feedback/">意见反馈</a></p>
+            <p>生物制药实验流程导航 · <a href="/feedback/">意见反馈</a></p>
             <p class="footer-note">
               内容仅供学习参考，具体操作请以实验室标准操作规程（SOP）和指导教师要求为准。
             </p>

@@ -1,0 +1,98 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import { topics, topicStepCount, activeTopics, topicStepSlugs } from '../../lib/topics';
+
+const readyCount = activeTopics.length;
+---
+
+<Layout
+  title="专题路径 · 生物制药实验流程导航"
+  description="按研究目标把相关实验串成可执行专题路线，目前开放米曲霉形态工程与柚皮苷转化专题。"
+>
+  <nav class="breadcrumb">
+    <a href="/">首页</a>
+    <span> › </span>
+    <span>专题路径</span>
+  </nav>
+
+  <header class="page-header">
+    <h1>专题路径</h1>
+    <p>按研究目标把相关实验串成路线；目前开放 {readyCount} 条，其余专题整理中。</p>
+  </header>
+
+  <div class="topic-grid">
+    {
+      topics.map((topic) => {
+        const isActive = topic.status === 'active';
+        const count = topicStepCount(topic);
+        const steps = topicStepSlugs(topic).join(',');
+        return isActive ? (
+          <a
+            class="topic-card"
+            href={`/topics/${topic.slug}/`}
+            data-steps={steps}
+          >
+            <div class="topic-card-top">
+              <span class="topic-status">已开放</span>
+              <span class="topic-card-arrow">查看路径 →</span>
+            </div>
+            <h2 class="topic-card-title">{topic.title}</h2>
+            <p class="topic-card-subtitle">{topic.subtitle}</p>
+            <p class="topic-card-desc">{topic.description}</p>
+            <div class="topic-card-meta">
+              <span>{topic.stages.length} 个阶段</span>
+              <span>{count} 个实验</span>
+            </div>
+            <div class="topic-progress" data-topic-progress={topic.slug}>
+              <div
+                class="topic-progress-track"
+                role="progressbar"
+                aria-label={`${topic.title}完成度`}
+                aria-valuemin="0"
+                aria-valuemax={count}
+                aria-valuenow="0"
+              >
+                <span></span>
+              </div>
+              <span class="topic-progress-text">0 / {count} 已完成</span>
+            </div>
+          </a>
+        ) : (
+          <div class="topic-card is-planned">
+            <div class="topic-card-top">
+              <span class="topic-status is-planned">筹备中</span>
+            </div>
+            <h2 class="topic-card-title">{topic.title}</h2>
+            <p class="topic-card-subtitle">{topic.subtitle}</p>
+            <p class="topic-card-desc">{topic.description}</p>
+            <div class="topic-card-meta"><span>路径整理中，暂未开放</span></div>
+          </div>
+        );
+      })
+    }
+  </div>
+
+  <script>
+    // 列表页进度：按专题步骤读取详情页写入的本地状态
+    function renderTopicListProgress() {
+      let statuses: Record<string, string> = {};
+      try {
+        statuses = JSON.parse(localStorage.getItem('exp-statuses') || '{}');
+      } catch {
+        statuses = {};
+      }
+      document.querySelectorAll<HTMLElement>('[data-topic-progress]').forEach((box) => {
+        const card = box.closest<HTMLElement>('[data-steps]');
+        const slugs = (card?.dataset.steps || '').split(',').filter(Boolean);
+        const done = slugs.filter((s) => statuses[s] === 'done').length;
+        const track = box.querySelector<HTMLElement>('.topic-progress-track');
+        const bar = box.querySelector<HTMLElement>('.topic-progress-track span');
+        const text = box.querySelector<HTMLElement>('.topic-progress-text');
+        if (bar) bar.style.width = `${slugs.length ? (done / slugs.length) * 100 : 0}%`;
+        if (track) track.setAttribute('aria-valuenow', String(done));
+        if (text) text.textContent = `${done} / ${slugs.length} 已完成`;
+      });
+    }
+    renderTopicListProgress();
+  </script>
+</Layout>

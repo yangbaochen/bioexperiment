@@ -1,9 +1,16 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import { getAllExperiments } from '../lib/experiments';
+import { activeTopics, topicStepSlugs } from '../lib/topics';
 
 const experiments = getAllExperiments();
 const total = experiments.length;
+
+// 专题进度与实验状态共用 exp-statuses，这里只传统计所需的 slug 列表
+const topicCards = activeTopics.map((topic) => {
+  const steps = topicStepSlugs(topic);
+  return { slug: topic.slug, title: topic.title, count: steps.length, steps: steps.join(',') };
+});
 
 // 传给客户端脚本的实验元数据（只含统计所需字段）
 const expMeta = experiments.map((e) => ({
@@ -88,6 +95,31 @@ const directions = [
           <div class="due-list" id="due-list"></div>
         </details>
       </div>
+    </div>
+
+    <div class="topic-progress-panel">
+      <h2>专题进度</h2>
+      <p class="topic-panel-hint">
+        按研究主线查看专题走到哪一步；与上方实验状态共用同一份本地记录。
+      </p>
+      {topicCards.map((topic) => (
+        <a class="topic-panel-item" href={`/topics/${topic.slug}/`} data-topic-steps={topic.steps}>
+          <div class="topic-panel-head">
+            <span class="topic-panel-name">{topic.title}</span>
+            <span class="topic-panel-text">0 / {topic.count} 已完成</span>
+          </div>
+          <div
+            class="topic-progress-track"
+            role="progressbar"
+            aria-label={`${topic.title}完成度`}
+            aria-valuemin="0"
+            aria-valuemax={topic.count}
+            aria-valuenow="0"
+          >
+            <span></span>
+          </div>
+        </a>
+      ))}
     </div>
 
     <div class="direction-progress">
@@ -243,6 +275,18 @@ const directions = [
       const fillEl = bar.querySelector('[data-fill-for]');
       if (countEl) countEl.textContent = `${d}/${t}`;
       if (fillEl) fillEl.style.width = p.toFixed(0) + '%';
+    });
+
+    // 专题进度：同一个 statuses 对象，按专题步骤子集统计
+    document.querySelectorAll('[data-topic-steps]').forEach((item) => {
+      const slugs = (item.dataset.topicSteps || '').split(',').filter(Boolean);
+      const d = slugs.filter((s) => statuses[s] === 'done').length;
+      const track = item.querySelector('.topic-progress-track');
+      const bar = item.querySelector('.topic-progress-track span');
+      const text = item.querySelector('.topic-panel-text');
+      if (bar) bar.style.width = `${slugs.length ? (d / slugs.length) * 100 : 0}%`;
+      if (track) track.setAttribute('aria-valuenow', String(d));
+      if (text) text.textContent = `${d} / ${slugs.length} 已完成`;
     });
 
     document.getElementById('export-btn')?.addEventListener('click', () => {

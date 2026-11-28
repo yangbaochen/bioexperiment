@@ -5,23 +5,88 @@ import {
   directionBadgeClass,
   difficultyBadgeClass,
 } from '../lib/experiments';
-import type { Difficulty } from '../lib/types';
 
 const experiments = getAllExperiments();
+const validSlugs = new Set(experiments.map((e) => e.slug));
+const nameOf = new Map(experiments.map((e) => [e.slug, e.name]));
 
-const difficultyOrder: Difficulty[] = ['入门', '中等', '进阶'];
+// 依赖深度：无前置为 0，每经过一层前置 +1。用它自动划分学习阶段，
+// 新增实验只要填好 prerequisites 就会自动归位，无需手工维护阶段表。
+const depthOf = new Map<string, number>();
+function depthOfSlug(slug: string, seen = new Set<string>()): number {
+  if (depthOf.has(slug)) return depthOf.get(slug)!;
+  if (seen.has(slug)) return 0;
+  const exp = experiments.find((e) => e.slug === slug);
+  if (!exp) return 0;
+  const prereqs = exp.prerequisites.filter((p) => validSlugs.has(p));
+  const depth = prereqs.length
+    ? 1 + Math.max(...prereqs.map((p) => depthOfSlug(p, new Set([...seen, slug]))))
+    : 0;
+  depthOf.set(slug, depth);
+  return depth;
+}
+experiments.forEach((e) => depthOfSlug(e.slug));
 
-// 按难度分组（入门 → 中等 → 进阶），组内按名称排序
-const groups = difficultyOrder
-  .map((difficulty) => ({
-    difficulty,
-    items: experiments
-      .filter((e) => e.difficulty === difficulty)
-      .sort((a, b) => a.name.localeCompare(b.name, 'zh')),
-  }))
+// 把自由文本耗时粗分为「短 / 中 / 长」，用于阶段节奏摘要；卡片仍展示原文
+function paceOf(time: string): 'short' | 'medium' | 'long' {
+  const m = time.match(/(\d+(?:\.\d+)?)\s*[–\-~～]?\s*(\d+(?:\.\d+)?)?\s*(分钟|小时|天|周|月)/);
+  if (!m) return 'medium';
+  const factor: Record<string, number> = { 分钟: 1 / 60, 小时: 1, 天: 24, 周: 168, 月: 720 };
+  const a = Number(m[1]) * factor[m[3]];
+  const b = m[2] ? Number(m[2]) * factor[m[3]] : a;
+  const hours = Math.max(a, b);
+  return hours <= 3 ? 'short' : hours <= 48 ? 'medium' : 'long';
+}
+
+// 阶段划分沿用依赖深度，而不是照搬外部站点的固定教学阶段
+const stages: Array<{
+  ordinal: string;
+  name: string;
+  goal: string;
+  inStage: (depth: number) => boolean;
+}> = [
+  {
+    ordinal: '01',
+    name: '基础操作',
+    goal: '掌握无菌操作、PCR、培养与定量测定的基本功，能独立完成单项实验并读懂结果。',
+    inStage: (d) => d <= 1,
+  },
+  {
+    ordinal: '02',
+    name: '流程串联',
+    goal: '把单项技术接成完整流程：核酸纯化、菌株发酵制曲、酶活检测，学会依据中间结果调整条件。',
+    inStage: (d) => d >= 2 && d <= 3,
+  },
+  {
+    ordinal: '03',
+    name: '体系构建',
+    goal: '围绕米曲霉形态工程主线，整合载体构建、基因编辑与柚皮苷生物转化，形成从设计到实施的验证链。',
+    inStage: (d) => d >= 4 && d <= 5,
+  },
+  {
+    ordinal: '04',
+    name: '验证与表征',
+    goal: '完成蛋白纯化、免疫印迹、糖基化与纯度分析，能够独立整理一组完整数据并给出结论。',
+    inStage: (d) => d >= 6,
+  },
+];
+
+const groups = stages
+  .map((stage) => {
+    const items = experiments
+      .filter((e) => stage.inStage(depthOf.get(e.slug) ?? 0))
+      .sort(
+        (a, b) =>
+          (depthOf.get(a.slug) ?? 0) - (depthOf.get(b.slug) ?? 0) ||
+          a.name.localeCompare(b.name, 'zh')
+      );
+    const pace = { short: 0, medium: 0, long: 0 };
+    items.forEach((e) => pace[paceOf(e.estimatedTime)]++);
+    return { ...stage, items, pace };
+  })
   .filter((g) => g.items.length > 0);
 
-// 全局连续序号（跨难度累加）
+// 全局连续序号（跨阶段累加）
 const indexOf = new Map<string, number>();
 let seq = 0;
 for (const g of groups) {
@@ -55,7 +120,6 @@ const mermaidDefinition = [
 ].join('\n');
 
 // 供浏览器端做「前置链路高亮」：slug → { 名称, 有效前置 slug 列表 }
-const validSlugs = new Set(experiments.map((e) => e.slug));
 const graphData: Record<string, { name: string; prereq: string[] }> = {};
 for (const exp of experiments) {
   graphData[exp.slug] = {
@@ -77,8 +141,29 @@ for (const exp of experiments) {
 
   <header class="page-header">
     <h1>学习路径</h1>
-    <p>按由易到难的顺序学习实验，或查看实验之间的依赖关系。</p>
+    <p>
+      按前置依赖分为四个阶段逐步推进；也可切换标签查看依赖关系，或按研究主线查看
+      <a href="/topics/">专题路径</a>。
+    </p>
   </header>
+
+  <section class="route-overview" aria-label="路线总览">
+    <p class="route-goal">
+      <span class="route-goal-label">路线目标</span>
+      从基础操作走到验证表征，逐步完成 {experiments.length} 个实验；每个阶段要达成什么，写在对应阶段标题下方。
+    </p>
+    <ol class="route-steps">
+      {groups.map((g) => (
+        <li>
+          <a href={`#stage-${g.ordinal}`}>
+            <span class="route-step-num">{g.ordinal}</span>
+            <span class="route-step-name">{g.name}</span>
+            <span class="route-step-count">{g.items.length} 项</span>
+          </a>
+        </li>
+      ))}
+    </ol>
+  </section>
 
   <div class="tabs" role="tablist">
     <button type="button" class="tab-btn active" data-tab="path" role="tab" aria-selected="true">
@@ -90,27 +175,60 @@ for (const exp of experiments) {
   </div>
 
   <section class="tab-panel active" id="tab-path" role="tabpanel">
-    {groups.map(({ difficulty, items }) => (
-      <section class="path-group">
-        <h2 class="path-group-title">
-          <span class={`badge ${difficultyBadgeClass[difficulty]}`}>{difficulty}</span>
-        </h2>
+    {groups.map(({ ordinal, name, goal, items, pace }) => (
+      <section class="path-group" id={`stage-${ordinal}`} data-stage={ordinal}>
+        <div class="stage-head">
+          <div class="stage-head-top">
+            <span class="stage-num">阶段 {ordinal}</span>
+            <h2 class="path-group-title">{name}</h2>
+            <span class="stage-progress" data-stage-progress={ordinal}>
+              0 / {items.length} 已完成
+            </span>
+          </div>
+          <p class="stage-goal">
+            <span class="stage-goal-label">学习目标</span>{goal}
+          </p>
+          <div class="stage-stats" aria-label="阶段节奏">
+            <span>{items.length} 项实验</span>
+            <span><i class="pace-dot pace-short"></i>短耗时 {pace.short}</span>
+            <span><i class="pace-dot pace-medium"></i>中耗时 {pace.medium}</span>
+            <span><i class="pace-dot pace-long"></i>长耗时 {pace.long}</span>
+          </div>
+        </div>
         <ol class="path-timeline">
-          {items.map((exp) => (
-            <li class="path-node">
-              <span class="path-node-index">{indexOf.get(exp.slug)!}</span>
-              <a href={`/experiments/${exp.slug}/`} class="path-card">
-                <div class="path-card-head">
-                  <h3>{exp.name}</h3>
-                  <span class={`badge ${directionBadgeClass[exp.direction]}`}>
-                    {exp.direction}
-                  </span>
-                </div>
-                <p class="path-card-desc">{exp.purpose}</p>
-                <p class="path-card-meta">预计耗时：{exp.estimatedTime}</p>
-              </a>
-            </li>
-          ))}
+          {items.map((exp) => {
+            const prereqNames = exp.prerequisites.filter((p) => validSlugs.has(p));
+            const shown = prereqNames.slice(0, 2).map((p) => nameOf.get(p));
+            const more = prereqNames.length - shown.length;
+            return (
+              <li class="path-node" data-slug={exp.slug}>
+                <span class="path-node-index">{indexOf.get(exp.slug)!}</span>
+                <a href={`/experiments/${exp.slug}/`} class="path-card">
+                  <div class="path-card-head">
+                    <h3>{exp.name}</h3>
+                    <div class="path-card-badges">
+                      <span class={`badge ${directionBadgeClass[exp.direction]}`}>
+                        {exp.direction}
+                      </span>
+                      <span class={`badge ${difficultyBadgeClass[exp.difficulty]}`}>
+                        {exp.difficulty}
+                      </span>
+                      <span class="path-done-tag">已完成</span>
+                    </div>
+                  </div>
+                  <p class="path-card-desc">
+                    <span class="path-label">目标</span>{exp.purpose}
+                  </p>
+                  <div class="path-card-foot">
+                    <span class="path-time">耗时：{exp.estimatedTime}</span>
+                    <span class="path-prereq">
+                      前置：{shown.length ? `${shown.join('、')}${more > 0 ? ` 等 ${prereqNames.length} 项` : ''}` : '无，可直接开始'}
+                    </span>
+                  </div>
+                </a>
+              </li>
+            );
+          })}
         </ol>
       </section>
     ))}
@@ -147,6 +265,26 @@ for (const exp of experiments) {
   </section>
 
   <script>
+    // 路径页复用详情页写入的本地状态，显示完成标记与各阶段完成度
+    function applyPathProgress() {
+      let statuses: Record<string, string> = {};
+      try {
+        statuses = JSON.parse(localStorage.getItem('exp-statuses') || '{}');
+      } catch {
+        statuses = {};
+      }
+      document.querySelectorAll<HTMLElement>('.path-node[data-slug]').forEach((node) => {
+        node.dataset.status = statuses[node.dataset.slug!] || 'unmarked';
+      });
+      document.querySelectorAll<HTMLElement>('.path-group[data-stage]').forEach((group) => {
+        const nodes = [...group.querySelectorAll<HTMLElement>('.path-node[data-slug]')];
+        const done = nodes.filter((n) => n.dataset.status === 'done').length;
+        const label = group.querySelector<HTMLElement>('[data-stage-progress]');
+        if (label) label.textContent = `${done} / ${nodes.length} 已完成`;
+      });
+    }
+    applyPathProgress();
+
     const tabs = document.querySelectorAll<HTMLButtonElement>('.tab-btn');
     const panels = document.querySelectorAll<HTMLElement>('.tab-panel');
     let graphRendered = false;

@@ -1,0 +1,178 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import { getAllExperiments, getExperimentBySlug, directionBadgeClass, difficultyBadgeClass } from '../../lib/experiments';
+import { topics, type Topic, type TopicStep } from '../../lib/topics';
+import type { Experiment } from '../../lib/types';
+
+export function getStaticPaths() {
+  return topics
+    .filter((topic) => topic.status === 'active')
+    .map((topic) => ({ params: { slug: topic.slug }, props: { topic } }));
+}
+
+interface Props {
+  topic: Topic;
+}
+const { topic } = Astro.props;
+
+// 失效 slug 会被过滤，避免专题里出现空卡片；编号跨阶段连续
+const allExperiments = getAllExperiments();
+const validSlugs = new Set(allExperiments.map((e) => e.slug));
+const nameOf = new Map(allExperiments.map((e) => [e.slug, e.name]));
+
+let seq = 0;
+const stages = topic.stages.map((stage) => ({
+  name: stage.name,
+  goal: stage.goal,
+  steps: stage.steps
+    .map((step) => ({ ...step, exp: getExperimentBySlug(step.slug) }))
+    .filter((step): step is TopicStep & { exp: Experiment } => Boolean(step.exp))
+    .map((step) => ({ ...step, index: ++seq })),
+}));
+const total = seq;
+
+const prereqLabel = (exp: Experiment) => {
+  const names = exp.prerequisites.filter((p) => validSlugs.has(p)).map((p) => nameOf.get(p)!);
+  if (!names.length) return '无，可直接开始';
+  const shown = names.slice(0, 2).join('、');
+  return `${shown}${names.length > 2 ? ` 等 ${names.length} 项` : ''}`;
+};
+---
+
+<Layout
+  title={`${topic.title} · 专题路径 · 生物制药实验流程导航`}
+  description={topic.description}
+>
+  <nav class="breadcrumb">
+    <a href="/">首页</a>
+    <span> › </span>
+    <a href="/topics/">专题路径</a>
+    <span> › </span>
+    <span>{topic.title}</span>
+  </nav>
+
+  <header class="topic-detail-header">
+    <h1>{topic.title}</h1>
+    <p class="topic-detail-subtitle">{topic.subtitle}</p>
+    <p class="topic-detail-desc">{topic.description}</p>
+    {
+      topic.goal && (
+        <p class="topic-goal">
+          <span class="topic-goal-label">专题目标</span>{topic.goal}
+        </p>
+      )
+    }
+  </header>
+
+  <section class="topic-summary">
+    <div class="topic-summary-top">
+      <span>{stages.length} 个阶段 · {total} 个实验</span>
+      <span id="topic-overall-progress">0 / {total} 已完成</span>
+    </div>
+    <div
+      class="topic-progress-track topic-progress-large"
+      id="topic-overall-track"
+      role="progressbar"
+      aria-label="专题完成度"
+      aria-valuemin="0"
+      aria-valuemax={total}
+      aria-valuenow="0"
+    >
+      <span id="topic-overall-bar"></span>
+    </div>
+    <ol class="route-steps">
+      {
+        stages.map((stage, i) => (
+          <li>
+            <a href={`#topic-stage-${i + 1}`}>
+              <span class="route-step-num">{String(i + 1).padStart(2, '0')}</span>
+              <span class="route-step-name">{stage.name}</span>
+              <span class="route-step-count">{stage.steps.length} 项</span>
+            </a>
+          </li>
+        ))
+      }
+    </ol>
+  </section>
+
+  {
+    stages.map((stage, i) => (
+      <section class="path-group" id={`topic-stage-${i + 1}`}>
+        <div class="stage-head">
+          <div class="stage-head-top">
+            <span class="stage-num">阶段 {String(i + 1).padStart(2, '0')}</span>
+            <h2 class="path-group-title">{stage.name}</h2>
+            <span class="stage-progress" data-topic-stage-progress={i}>
+              0 / {stage.steps.length} 已完成
+            </span>
+          </div>
+          <p class="stage-goal">
+            <span class="stage-goal-label">阶段目标</span>{stage.goal}
+          </p>
+        </div>
+        <ol class="path-timeline">
+          {stage.steps.map((step) => (
+            <li class="path-node" data-slug={step.exp.slug}>
+              <span class="path-node-index">{step.index}</span>
+              <a href={`/experiments/${step.exp.slug}/`} class="path-card">
+                <div class="path-card-head">
+                  <h3>{step.exp.name}</h3>
+                  <div class="path-card-badges">
+                    <span class={`badge ${directionBadgeClass[step.exp.direction]}`}>
+                      {step.exp.direction}
+                    </span>
+                    <span class={`badge ${difficultyBadgeClass[step.exp.difficulty]}`}>
+                      {step.exp.difficulty}
+                    </span>
+                    <span class="path-done-tag">已完成</span>
+                  </div>
+                </div>
+                <p class="topic-step-note"><span>本步作用</span>{step.note}</p>
+                <p class="path-card-desc">
+                  <span class="path-label">目标</span>{step.exp.purpose}
+                </p>
+                <div class="path-card-foot">
+                  <span class="path-time">耗时：{step.exp.estimatedTime}</span>
+                  <span class="path-prereq">前置：{prereqLabel(step.exp)}</span>
+                </div>
+              </a>
+            </li>
+          ))}
+        </ol>
+      </section>
+    ))
+  }
+
+  <p class="topic-back"><a href="/topics/">← 返回专题列表</a></p>
+
+  <script>
+    // 与学习路径共用本地状态：标记完成步骤、更新专题与各阶段完成度
+    function renderTopicProgress() {
+      let statuses: Record<string, string> = {};
+      try {
+        statuses = JSON.parse(localStorage.getItem('exp-statuses') || '{}');
+      } catch {
+        statuses = {};
+      }
+      const nodes = [...document.querySelectorAll<HTMLElement>('.path-node[data-slug]')];
+      nodes.forEach((node) => {
+        node.dataset.status = statuses[node.dataset.slug!] || 'unmarked';
+      });
+      const done = nodes.filter((n) => n.dataset.status === 'done').length;
+      const overallText = document.getElementById('topic-overall-progress');
+      const overallBar = document.getElementById('topic-overall-bar');
+      const overallTrack = document.getElementById('topic-overall-track');
+      if (overallText) overallText.textContent = `${done} / ${nodes.length} 已完成`;
+      if (overallBar) overallBar.style.width = `${nodes.length ? (done / nodes.length) * 100 : 0}%`;
+      if (overallTrack) overallTrack.setAttribute('aria-valuenow', String(done));
+
+      document.querySelectorAll<HTMLElement>('[data-topic-stage-progress]').forEach((label) => {
+        const section = label.closest<HTMLElement>('.path-group');
+        const items = [...(section?.querySelectorAll<HTMLElement>('.path-node[data-slug]') ?? [])];
+        const stageDone = items.filter((n) => n.dataset.status === 'done').length;
+        label.textContent = `${stageDone} / ${items.length} 已完成`;
+      });
+    }
+    renderTopicProgress();
+  </script>
+</Layout>

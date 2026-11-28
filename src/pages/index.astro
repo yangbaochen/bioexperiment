@@ -2,8 +2,12 @@
 import Layout from '../layouts/Layout.astro';
 import ExperimentCard from '../components/ExperimentCard.astro';
 import { getAllExperiments } from '../lib/experiments';
+import { activeTopics, topicStepCount } from '../lib/topics';
 
 const allExperiments = getAllExperiments();
+
+// 首页只展示一条进行中的专题，作为进入专题路径的入口
+const featuredTopic = activeTopics[0];
 
 // 首页按难度低→高分组；组内沿用 getAllExperiments 的原有顺序（slug 字母序）
 const DIFFICULTY_ORDER = ['入门', '中等', '进阶'] as const;
@@ -58,6 +62,22 @@ const beginnerCount = allExperiments.filter((e) => e.difficulty === '入门').le
       </div>
     </div>
   </div>
+
+  {
+    featuredTopic && (
+      <a class="topic-entry" href={`/topics/${featuredTopic.slug}/`}>
+        <div class="topic-entry-main">
+          <p class="topic-entry-kicker">专题路径 · 本期</p>
+          <p class="topic-entry-title">{featuredTopic.title}</p>
+          <p class="topic-entry-desc">
+            {featuredTopic.subtitle} · {featuredTopic.stages.length} 个阶段 /{' '}
+            {topicStepCount(featuredTopic)} 个实验
+          </p>
+        </div>
+        <span class="topic-entry-cta">查看专题 →</span>
+      </a>
+    )
+  }
 
   <div class="toolbar">
     <div class="search-wrap">

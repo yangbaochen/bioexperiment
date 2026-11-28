@@ -1,0 +1,124 @@
+[
+  {
+    "slug": "oryzae-naringin",
+    "title": "米曲霉形态工程与柚皮苷转化",
+    "subtitle": "从孢子接种到工程菌株验证的竞赛主线",
+    "description": "以米曲霉为底盘，把孢子制备、发酵产酶、酶学与形态表征、柚皮苷两步脱糖转化和形态工程菌株构建串成一条可执行的实验链。",
+    "goal": "建立「形态—产酶—转化」评价闭环，完成野生型与工程菌株的转化性能对比。",
+    "status": "active",
+    "stages": [
+      {
+        "name": "菌种与接种准备",
+        "goal": "获得浓度已知、活力稳定的单孢子悬液，为后续所有发酵实验统一起始量。",
+        "steps": [
+          {
+            "slug": "oryzae-spore-suspension-counting",
+            "note": "标准化接种材料，是制曲与液体发酵的共同起点。"
+          },
+          {
+            "slug": "oryzae-spore-germination-assay",
+            "note": "用萌发率评价孢子活力，决定接种量是否可信。"
+          }
+        ]
+      },
+      {
+        "name": "发酵与产酶",
+        "goal": "分别建立固体制曲与液体发酵两条产酶路线，并制备可供酶测定的粗酶液。",
+        "steps": [
+          {
+            "slug": "oryzae-solid-state-fermentation",
+            "note": "麸曲培养，获得高酶活曲料。"
+          },
+          {
+            "slug": "oryzae-submerged-culture",
+            "note": "摇瓶深层培养，建立接种量—形态—产酶参数。"
+          },
+          {
+            "slug": "oryzae-crude-enzyme-extraction",
+            "note": "盐水浸提，连接制曲与下游酶活评价。"
+          }
+        ]
+      },
+      {
+        "name": "酶学与形态表征",
+        "goal": "用双酶活力与菌球形态指标，定量刻画产酶能力与工程改造表型。",
+        "steps": [
+          {
+            "slug": "rhamnosidase-activity-assay",
+            "note": "测定限速酶 α-L-鼠李糖苷酶活力，是转化效率的关键指标。"
+          },
+          {
+            "slug": "beta-glucosidase-activity-assay",
+            "note": "测定第二步脱糖酶活力，判断双酶体系是否平衡。"
+          },
+          {
+            "slug": "oryzae-amylase-protease-activity",
+            "note": "评价制曲质量的常规酶活指标。"
+          },
+          {
+            "slug": "oryzae-pellet-morphology-quantification",
+            "note": "建立菌球直径与分散度指标，作为形态工程的表型读出。"
+          }
+        ]
+      },
+      {
+        "name": "转化验证与工艺优化",
+        "goal": "完成柚皮苷到柚皮素的物质流确证，并用响应面法优化发酵与水解条件。",
+        "steps": [
+          {
+            "slug": "flavonoid-hplc-quantification",
+            "note": "同步定量底物、中间体与产物，计算转化率。"
+          },
+          {
+            "slug": "naringin-enzymatic-biotransformation",
+            "note": "粗酶 / 全细胞催化两步脱糖，验证转化性能。"
+          },
+          {
+            "slug": "bioprocess-optimization-doe",
+            "note": "以酶活与转化率为响应值，求最优工艺参数。"
+          }
+        ]
+      },
+      {
+        "name": "形态工程菌株构建",
+        "goal": "通过同源表达与 CRISPR 敲除 agsB 获得小菌球工程菌株，并验证改造效果。",
+        "steps": [
+          {
+            "slug": "crispr-sgrna-design",
+            "note": "设计 sgRNA 并构建编辑载体。"
+          },
+          {
+            "slug": "oryzae-recombinant-expression",
+            "note": "原生质体转化，实现酶蛋白同源高表达。"
+          },
+          {
+            "slug": "oryzae-crispr-morphology-engineering",
+            "note": "敲除 agsB，构建小菌球 / 分散菌丝表型。"
+          },
+          {
+            "slug": "knockout-validation",
+            "note": "分子与表型双重验证编辑结果。"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "recombinant-protein",
+    "title": "重组蛋白表达与纯化",
+    "subtitle": "从载体设计到亲和层析",
+    "description": "围绕大肠杆菌与真核体系的蛋白表达、纯化与鉴定，整理一条通用技术链。",
+    "goal": "",
+    "status": "planned",
+    "stages": []
+  },
+  {
+    "slug": "cell-culture",
+    "title": "细胞培养与活力评价",
+    "subtitle": "从复苏传代到功能检测",
+    "description": "涵盖细胞复苏、传代、铺板、冻存及活力 / 凋亡检测的基础路径。",
+    "goal": "",
+    "status": "planned",
+    "stages": []
+  }
+]
