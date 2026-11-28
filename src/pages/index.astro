@@ -6,8 +6,8 @@ import { activeTopics, topicStepCount } from '../lib/topics';
 
 const allExperiments = getAllExperiments();
 
-// 首页只展示一条进行中的专题，作为进入专题路径的入口
-const featuredTopic = activeTopics[0];
+// 首页展示已开放的专题：第一条作主入口，其余压成一行，避免抢占搜索区
+const entryTopics = activeTopics;
 
 // 首页按难度低→高分组；组内沿用 getAllExperiments 的原有顺序（slug 字母序）
 const DIFFICULTY_ORDER = ['入门', '中等', '进阶'] as const;
@@ -64,18 +64,28 @@ const beginnerCount = allExperiments.filter((e) => e.difficulty === '入门').le
   </div>
 
   {
-    featuredTopic && (
-      <a class="topic-entry" href={`/topics/${featuredTopic.slug}/`}>
-        <div class="topic-entry-main">
-          <p class="topic-entry-kicker">专题路径 · 本期</p>
-          <p class="topic-entry-title">{featuredTopic.title}</p>
-          <p class="topic-entry-desc">
-            {featuredTopic.subtitle} · {featuredTopic.stages.length} 个阶段 /{' '}
-            {topicStepCount(featuredTopic)} 个实验
-          </p>
-        </div>
-        <span class="topic-entry-cta">查看专题 →</span>
-      </a>
+    entryTopics.length > 0 && (
+      <section class="topic-entries" aria-label="专题路径">
+        {entryTopics.map((topic, i) => (
+          <a
+            class={`topic-entry${i > 0 ? ' is-compact' : ''}`}
+            href={`/topics/${topic.slug}/`}
+          >
+            <div class="topic-entry-main">
+              <p class="topic-entry-kicker">专题路径{i > 0 ? '' : ' · 本期'}</p>
+              <p class="topic-entry-title">{topic.title}</p>
+              <p class="topic-entry-desc">
+                {topic.subtitle} · {topic.stages.length} 个阶段 /{' '}
+                {topicStepCount(topic)} 个实验
+              </p>
+            </div>
+            <span class="topic-entry-cta">查看专题 →</span>
+          </a>
+        ))}
+        <p class="topic-entries-more">
+          <a href="/topics/">查看全部专题路径 →</a>
+        </p>
+      </section>
     )
   }
 

@@ -3,11 +3,12 @@ import Layout from '../../layouts/Layout.astro';
 import { topics, topicStepCount, activeTopics, topicStepSlugs } from '../../lib/topics';
 
 const readyCount = activeTopics.length;
+const plannedCount = topics.length - readyCount;
 ---
 
 <Layout
   title="专题路径 · 生物制药实验流程导航"
-  description="按研究目标把相关实验串成可执行专题路线，目前开放米曲霉形态工程与柚皮苷转化专题。"
+  description="按研究目标把相关实验串成可执行专题路线，目前已开放米曲霉形态工程、重组蛋白表达纯化与细胞培养三条专题。"
 >
   <nav class="breadcrumb">
     <a href="/">首页</a>
@@ -17,7 +18,9 @@ const readyCount = activeTopics.length;
 
   <header class="page-header">
     <h1>专题路径</h1>
-    <p>按研究目标把相关实验串成路线；目前开放 {readyCount} 条，其余专题整理中。</p>
+    <p>
+      按研究目标把相关实验串成路线；目前开放 {readyCount} 条{plannedCount > 0 ? `，另有 ${plannedCount} 条整理中` : '，后续专题会继续补充'}。
+    </p>
   </header>
 
   <div class="topic-grid">

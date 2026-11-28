@@ -106,19 +106,217 @@
   {
     "slug": "recombinant-protein",
     "title": "重组蛋白表达与纯化",
-    "subtitle": "从载体设计到亲和层析",
-    "description": "围绕大肠杆菌与真核体系的蛋白表达、纯化与鉴定，整理一条通用技术链。",
-    "goal": "",
-    "status": "planned",
-    "stages": []
+    "subtitle": "从载体构建到亲和层析与质量鉴定",
+    "description": "以大肠杆菌表达体系为主线，把载体构建、诱导表达、亲和纯化与质量鉴定串成一条可复现的蛋白制备链；关键节点可替换为真核表达体系。",
+    "goal": "拿到一批纯度、浓度与身份都可信的重组蛋白，并用糖基化与内毒素数据判断能否进入细胞或动物实验。",
+    "status": "active",
+    "stages": [
+      {
+        "name": "宿主与质粒准备",
+        "goal": "备好无菌培养基、转化效率稳定的感受态细胞和干净质粒，为后续克隆提供可复现的起点。",
+        "steps": [
+          {
+            "slug": "lb-medium-preparation",
+            "note": "所有细菌培养与抗性筛选的基底，配方和灭菌不统一，后面每一步都要返工。"
+          },
+          {
+            "slug": "competent-cell-preparation",
+            "note": "转化效率决定能不能拿到克隆，先用标准质粒验证一批感受态再往下做。"
+          },
+          {
+            "slug": "plasmid-extraction",
+            "note": "提取载体与模板质粒，作为酶切线性化和组装的起始材料。"
+          }
+        ]
+      },
+      {
+        "name": "载体构建与克隆鉴定",
+        "goal": "把目的片段装进表达载体，用酶切、菌落 PCR 和测序三重证据确认读框与序列无误。",
+        "steps": [
+          {
+            "slug": "restriction-enzyme-digestion",
+            "note": "核对载体骨架并制备线性化末端，酶切图谱不对就说明质粒本身有问题。"
+          },
+          {
+            "slug": "seamless-cloning-gibson-assembly",
+            "note": "用同源臂一次组装，不依赖单一酶切位点，同时减少载体自连背景。"
+          },
+          {
+            "slug": "t4-dna-ligation-transformation",
+            "note": "连接产物转入宿主并铺板，拿到可以挑取的单菌落。"
+          },
+          {
+            "slug": "colony-pcr",
+            "note": "先粗筛掉空载和假阳性，把要送测的克隆数压下来。"
+          },
+          {
+            "slug": "sanger-sequencing-validation",
+            "note": "测序确认读框、点突变和接头序列，质粒到这一步才算真正可用。"
+          }
+        ]
+      },
+      {
+        "name": "表达与初步检测",
+        "goal": "让菌体长到合适密度再诱导，用 SDS-PAGE 判断目标蛋白是否表达、是否可溶。",
+        "steps": [
+          {
+            "slug": "bacterial-culture-od600",
+            "note": "用 OD600 卡住诱导时机，诱导过晚容易形成包涵体。"
+          },
+          {
+            "slug": "iptg-induction",
+            "note": "通过诱导剂浓度、温度和时长控制表达量与可溶性之间的平衡。"
+          },
+          {
+            "slug": "sds-page",
+            "note": "对比诱导前后条带，判断分子量与表达水平，决定是否需要换条件再做一轮。"
+          }
+        ]
+      },
+      {
+        "name": "纯化与定量",
+        "goal": "用亲和标签一步富集目标蛋白，换液到稳定缓冲体系并定量，得到能直接上功能实验的样品。",
+        "steps": [
+          {
+            "slug": "ni-nta-affinity",
+            "note": "利用 His 标签一步富集，洗脱梯度决定纯度与回收率怎么取舍。"
+          },
+          {
+            "slug": "protein-concentration-buffer-exchange",
+            "note": "去掉咪唑并换入稳定缓冲液，否则后续酶活与细胞实验会被干扰。"
+          },
+          {
+            "slug": "bca-assay",
+            "note": "定量是算比活、定上样量的前提；同一批样品固定用一种方法。"
+          },
+          {
+            "slug": "sec-hplc-purity-analysis",
+            "note": "看纯度与聚集体比例，判断这批样品够不够格进功能实验。"
+          }
+        ]
+      },
+      {
+        "name": "质量与功能鉴定",
+        "goal": "用免疫学与理化方法确认蛋白身份、修饰和安全性，形成可交付的质量数据。",
+        "steps": [
+          {
+            "slug": "western-blot",
+            "note": "用特异抗体确认条带身份，排除分子量相近的杂带。"
+          },
+          {
+            "slug": "elisa-sandwich-assay",
+            "note": "定量检测目标蛋白，适合批量样品的快速放行判断。"
+          },
+          {
+            "slug": "glycoprotein-glycosylation-analysis",
+            "note": "真核体系必查糖基化，糖型直接影响活性与半衰期。"
+          },
+          {
+            "slug": "endotoxin-lal-test",
+            "note": "面向细胞或动物实验的样品必须控内毒素，否则结论可能是假阴性。"
+          }
+        ]
+      }
+    ]
   },
   {
     "slug": "cell-culture",
     "title": "细胞培养与活力评价",
-    "subtitle": "从复苏传代到功能检测",
-    "description": "涵盖细胞复苏、传代、铺板、冻存及活力 / 凋亡检测的基础路径。",
-    "goal": "",
-    "status": "planned",
-    "stages": []
+    "subtitle": "从复苏传代到干预验证与放大",
+    "description": "以贴壁细胞为主线，把培养基配制、复苏传代、定量接种、活力与表型读出、转染与分子验证、单克隆筛选和反应器放大串成一条可复现的细胞实验链。",
+    "goal": "拿到一批状态一致、活力可查的细胞，并能在 RNA、蛋白和功能三个层面证明干预确实生效。",
+    "status": "active",
+    "stages": [
+      {
+        "name": "培养体系与起始细胞",
+        "goal": "把培养基配方与无菌操作标准化，并拿到第一瓶状态稳定、贴壁正常的活细胞。",
+        "steps": [
+          {
+            "slug": "complete-medium-preparation",
+            "note": "培养基配方与无菌操作是所有细胞数据的底板，先做完 48 小时无菌验证再开瓶。"
+          },
+          {
+            "slug": "cell-recovery",
+            "note": "按快融慢冻解冻冻存管，24 小时内贴壁才说明这批起始细胞可用。"
+          }
+        ]
+      },
+      {
+        "name": "传代维持与定量接种",
+        "goal": "把细胞维持在指数生长期，并把「大概一管」换算成可复现的细胞数与接种密度。",
+        "steps": [
+          {
+            "slug": "cell-passage",
+            "note": "按 80%–90% 汇合度传代，消化时间与中和体积决定下一代的起始状态。"
+          },
+          {
+            "slug": "cell-counting-viability",
+            "note": "台盼蓝染色同时给出细胞总数与活率，是判断这批细胞还能不能继续用的门槛。"
+          },
+          {
+            "slug": "cell-seeding-density",
+            "note": "按实验目的换算每孔接种量，密度不一致会让后续所有组间比较失效。"
+          }
+        ]
+      },
+      {
+        "name": "活力与表型读出",
+        "goal": "用代谢活性、单细胞表型和分泌功能三类指标，把细胞状态从「看着还行」变成可比较的数据。",
+        "steps": [
+          {
+            "slug": "mtt-cck8",
+            "note": "用代谢活性反映增殖与细胞毒，做剂量—效应曲线时固定接种密度与作用时间。"
+          },
+          {
+            "slug": "flow-cytometry",
+            "note": "单细胞水平读出凋亡、周期或表面标志，补上群体平均值看不到的分布差异。"
+          },
+          {
+            "slug": "elisa-sandwich-assay",
+            "note": "定量培养上清中的分泌蛋白或细胞因子，把「细胞在干什么」变成可比浓度。"
+          }
+        ]
+      },
+      {
+        "name": "干预与分子验证",
+        "goal": "把外源表达或编辑元件送进细胞，并从 RNA 与蛋白两个层面确认干预是否真的生效。",
+        "steps": [
+          {
+            "slug": "lipofection",
+            "note": "瞬时转染是引入表达或编辑元件的最短路径，脂质体与 DNA 比例决定效率和毒性。"
+          },
+          {
+            "slug": "rna-extraction-reverse-transcription",
+            "note": "提取总 RNA 并逆转录，RNA 完整性直接决定下游定量是否可信。"
+          },
+          {
+            "slug": "qpcr-gene-expression",
+            "note": "相对定量比较干预组与对照组的转录水平，内参基因要随批次一起换。"
+          },
+          {
+            "slug": "western-blot",
+            "note": "在蛋白层面确认表达量与分子量，与 qPCR 结论不一致时优先怀疑翻译或降解。"
+          }
+        ]
+      },
+      {
+        "name": "克隆筛选与规模放大",
+        "goal": "从混合群体里筛出稳定单克隆，放大到反应器规模，并冻存成可复用的工作细胞库。",
+        "steps": [
+          {
+            "slug": "single-cell-cloning",
+            "note": "有限稀释或分选拿到单克隆，扩增后才是能长期使用的细胞株。"
+          },
+          {
+            "slug": "bioreactor-cell-culture-basics",
+            "note": "从培养瓶转到反应器，pH、溶氧与搅拌剪切成为新的控制变量。"
+          },
+          {
+            "slug": "cell-cryopreservation",
+            "note": "把验证过的细胞冻存建库，形成复苏—扩增—冻存闭环，下一轮实验才有可追溯的起点。"
+          }
+        ]
+      }
+    ]
   }
 ]

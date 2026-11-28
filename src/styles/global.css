@@ -3699,6 +3699,32 @@ a.topic-card:hover {
   transition: transform 0.15s, border-color 0.15s, box-shadow 0.15s;
 }
 
+/* 第二条及之后的专题压成一行，避免首页入口区过高把搜索区挤下去 */
+.topic-entries .topic-entry.is-compact {
+  margin-bottom: 14px;
+  padding: 11px 18px;
+  box-shadow: none;
+  border-left-color: transparent;
+}
+
+.topic-entry.is-compact .topic-entry-desc {
+  display: none;
+}
+
+.topic-entry.is-compact .topic-entry-title {
+  margin-bottom: 0;
+  font-size: 0.95rem;
+}
+
+.topic-entries-more {
+  margin: -4px 0 20px;
+  font-size: 0.82rem;
+}
+
+.topic-entries-more a {
+  color: var(--text-muted);
+}
+
 .topic-entry:hover {
   transform: translateY(-1px);
   border-color: var(--border-strong);
@@ -3802,6 +3828,22 @@ a.topic-card:hover {
     align-items: flex-start;
     gap: 10px;
     padding: 14px;
+  }
+
+  /* 次要专题保持一行，避免入口区在窄屏被撑成两张等高卡片 */
+  .topic-entries .topic-entry.is-compact {
+    flex-direction: row;
+    align-items: center;
+    padding: 12px 14px;
+  }
+
+  .topic-entry.is-compact .topic-entry-kicker {
+    display: none;
+  }
+
+  .topic-entry.is-compact .topic-entry-main {
+    flex: 1 1 auto;
+    min-width: 0;
   }
 
   .topic-progress-panel {
