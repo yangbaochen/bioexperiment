@@ -232,6 +232,11 @@ for (const exp of experiments) {
         minZoom,
         maxZoom,
         zoomDoubleClickSpeed: 1,
+        // panzoom 会把监听器挂在 content 的父元素（即 viewport）上，
+        // 触屏时它的 touchstart preventDefault 会让信息条链接和缩放按钮收不到 click。
+        // 这些控件不参与平移，放行它们的触摸事件。
+        onTouch: (e: Event) =>
+          !(e.target instanceof Element && e.target.closest('.graph-trace, .graph-controls')),
       });
 
       // 适配视口并居中（同时作为「重置」）
