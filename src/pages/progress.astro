@@ -408,14 +408,14 @@ const directions = [
             : '—';
           return `
             <tr>
-              <td><a href="/experiments/${r.slug}/">${escapeHtml(r.name)}</a></td>
-              <td>${r.direction}</td>
-              <td>
+              <td data-label="实验"><a href="/experiments/${r.slug}/">${escapeHtml(r.name)}</a></td>
+              <td data-label="方向">${r.direction}</td>
+              <td data-label="掌握度">
                 <div class="m-meter"><div class="m-meter-fill" style="width:${pct}%"></div></div>
                 <span class="m-num">${r.hasRecord ? Math.round(r.cur) : '—'}</span>
               </td>
-              <td><span class="m-badge ${LEVEL_CLASS[r.level]}">${LEVEL_TEXT[r.level]}</span></td>
-              <td class="m-due">${dueText}</td>
+              <td data-label="状态"><span class="m-badge ${LEVEL_CLASS[r.level]}">${LEVEL_TEXT[r.level]}</span></td>
+              <td class="m-due" data-label="下次复习">${dueText}</td>
             </tr>
           `;
         })

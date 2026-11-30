@@ -87,7 +87,7 @@ const navOther = [{ href: '/feedback/', icon: '✉', label: '意见反馈' }];
             navOther.map((item) => (
               <a
                 href={item.href}
-                class:list={['side-link', { 'is-active': isActive(item.href) }]}
+                class:list={['side-link', 'side-link-other', { 'is-active': isActive(item.href) }]}
                 aria-current={isActive(item.href) ? 'page' : undefined}
               >
                 <span class="side-link-icon" aria-hidden="true">{item.icon}</span>

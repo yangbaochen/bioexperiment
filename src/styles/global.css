@@ -334,32 +334,36 @@ a:hover {
 /* 窄屏：侧栏收成顶部横向导航条 */
 @media (max-width: 980px) {
   :root {
-    --header-height: 56px;
+    --header-height: 92px;
   }
 
   .app-shell {
     grid-template-columns: minmax(0, 1fr);
   }
 
+  /* 移动端头部改为两层：品牌行 + 导航行（导航六等分，不再横向滚动被裁） */
   .sidebar {
     position: sticky;
     top: 0;
     z-index: 60;
     height: auto;
     flex-direction: row;
+    flex-wrap: wrap;
     align-items: center;
-    gap: 12px;
-    padding: 9px 16px;
-    background: rgba(255, 255, 255, 0.92);
+    gap: 4px 10px;
+    padding: 7px 14px 9px;
+    background: rgba(255, 255, 255, 0.94);
+    backdrop-filter: blur(18px) saturate(115%);
+    -webkit-backdrop-filter: blur(18px) saturate(115%);
     border-right: 0;
     border-bottom: 1px solid var(--border);
   }
 
   .brand-logo {
-    width: 32px;
-    height: 32px;
-    border-radius: 10px;
-    font-size: 0.95rem;
+    width: 28px;
+    height: 28px;
+    border-radius: 9px;
+    font-size: 0.85rem;
   }
 
   .brand-name small {
@@ -369,21 +373,22 @@ a:hover {
   .sidebar .brand {
     flex: 0 0 auto;
     white-space: nowrap;
+    gap: 8px;
   }
 
+  /* 六项按内容自适应宽度、空隙均分：等分网格在 360px 窄屏会把四字标签挤到粘连 */
   .side-nav {
-    flex: 1 1 auto;
-    min-width: 0;
+    order: 3;
+    flex: 1 1 100%;
+    display: flex;
     flex-direction: row;
+    flex-wrap: nowrap;
+    justify-content: space-between;
     align-items: center;
-    gap: 4px;
-    margin-left: auto;
-    overflow-x: auto;
-    scrollbar-width: none;
-  }
-
-  .side-nav::-webkit-scrollbar {
-    display: none;
+    gap: 2px;
+    margin: 0;
+    min-width: 0;
+    overflow: visible;
   }
 
   .side-nav-label,
@@ -392,12 +397,24 @@ a:hover {
     display: none;
   }
 
+  /* 顶栏只留五条主线；「意见反馈」在页脚仍有入口，避免六项挤成一串 */
+  .side-nav .side-link-other {
+    display: none;
+  }
+
   .side-link {
     flex: 0 0 auto;
-    padding: 6px 11px;
-    font-size: 0.84rem;
+    justify-content: center;
+    gap: 0;
+    padding: 7px 6px;
+    font-size: 0.76rem;
+    line-height: 1.35;
     white-space: nowrap;
-    border-radius: 999px;
+    border-radius: 10px;
+  }
+
+  .side-link.is-active {
+    box-shadow: none;
   }
 
   .side-link-icon {
@@ -1738,12 +1755,18 @@ mark.highlight {
 
 /* 响应式（移动端适配） */
 @media (max-width: 640px) {
-  .overview-row {
-    grid-template-columns: 1fr;
+  /* 手机屏取消品牌名隐藏：第一行留品牌，第二行放导航 */
+  .brand-name {
+    display: inline-flex;
   }
 
-  .brand-name {
-    display: none;
+  /* 字号基准上调：全站 rem 字号随之放大，消除 10.9–11.8px 的袖珍字 */
+  html {
+    font-size: 18px;
+  }
+
+  .overview-row {
+    grid-template-columns: 1fr;
   }
 
   .hero {
@@ -3821,5 +3844,193 @@ a.topic-card:hover {
   /* 移动端页面标题统一到与首页 hero 相同的字号，避免各页层级不一致 */
   .page-header h1 {
     font-size: 1.55rem;
+  }
+}
+
+/* ============ 移动端可用性修正（2026-11-30） ============
+   起因：手机实机打开时导航被裁、区块目录横滑、进度表只能横滑、字号 10.9–11.8px 偏小。
+   本节只对窄屏生效，桌面端样式不变。 */
+
+/* 详情页区块目录：11 个锚点原为 nowrap 横滑条（实测 880px 内容塞进 312px 视口），
+   手机上只能看到前四五个。改为自动换行、不吸顶，一次看全。 */
+@media (max-width: 980px) {
+  .section-nav {
+    position: static;
+    flex-wrap: wrap;
+    overflow-x: visible;
+    row-gap: 6px;
+    padding: 10px 0 12px;
+    background: transparent;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+
+  .section-nav a {
+    font-size: 0.74rem;
+    padding: 5px 9px;
+  }
+
+  .section-nav {
+    column-gap: 5px;
+  }
+
+  [data-nav] {
+    scroll-margin-top: calc(var(--header-height, 92px) + 12px);
+  }
+
+  /* 首页列表「展开其余」按钮：只在窄屏出现 */
+  .list-more {
+    display: block;
+    width: 100%;
+    margin: 16px 0 6px;
+    padding: 13px 16px;
+    font-family: inherit;
+    font-size: 0.92rem;
+    font-weight: 600;
+    color: var(--brand);
+    background: var(--surface);
+    border: 1px dashed rgb(var(--brand-rgb) / 0.42);
+    border-radius: 14px;
+    cursor: pointer;
+    transition: background 0.15s, border-color 0.15s;
+  }
+
+  .list-more:hover {
+    background: rgb(var(--brand-rgb) / 0.05);
+    border-color: var(--border-strong);
+  }
+}
+
+@media (min-width: 981px) {
+  .list-more {
+    display: none;
+  }
+}
+
+@media (max-width: 640px) {
+  /* 进度页「整体完成度 / 待复习清单」两列：基础规则写在 640 断点之后，
+     媒体查询里的单列声明被覆盖，导致 390px 下仍是两列、标题被挤成竖排单字。
+     这里在文件末尾重新声明，确保单列生效。 */
+  .overview-row {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .due-summary-title {
+    min-width: 0;
+    white-space: nowrap;
+  }
+
+  /* 进度页掌握度表：原为 min-width 640px 的表格，手机上只能横向拖动。
+     改为逐行卡片（三排网格），字段名做前置标签。 */
+  .mastery-table-wrap {
+    overflow-x: visible;
+    border: 0;
+    background: transparent;
+    border-radius: 0;
+  }
+
+  .mastery-table {
+    display: block;
+    min-width: 0;
+  }
+
+  .mastery-table thead {
+    display: none;
+  }
+
+  .mastery-table tbody {
+    display: block;
+  }
+
+  /* 一行三排：实验名 + 状态 / 方向 + 下次复习 / 掌握度条，控制在 110px 内 */
+  .mastery-table tbody tr {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 4px 12px;
+    margin-bottom: 9px;
+    padding: 11px 14px 12px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+  }
+
+  .mastery-table td {
+    display: block;
+    padding: 0;
+    border-bottom: 0;
+    font-size: 0.82rem;
+    color: var(--text-muted);
+  }
+
+  .mastery-table td::before {
+    content: attr(data-label) ' · ';
+    font-size: 0.78rem;
+    color: var(--text-dim);
+  }
+
+  .mastery-table td:nth-child(1) {
+    grid-column: 1;
+    grid-row: 1;
+    padding-right: 6px;
+    font-size: 0.95rem;
+    font-weight: 600;
+    line-height: 1.4;
+    color: var(--text);
+  }
+
+  .mastery-table td:nth-child(1)::before,
+  .mastery-table td:nth-child(4)::before,
+  .mastery-table td:nth-child(5)::before {
+    content: none;
+  }
+
+  .mastery-table td:nth-child(4) {
+    grid-column: 2;
+    grid-row: 1;
+    justify-self: end;
+  }
+
+  .mastery-table td:nth-child(2) {
+    grid-column: 1;
+    grid-row: 2;
+  }
+
+  .mastery-table td:nth-child(5) {
+    grid-column: 2;
+    grid-row: 2;
+    justify-self: end;
+    white-space: nowrap;
+    color: var(--text);
+  }
+
+  .mastery-table td:nth-child(3) {
+    grid-column: 1 / -1;
+    grid-row: 3;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 4px;
+  }
+
+  .mastery-table td:nth-child(3) .m-meter {
+    flex: 1 1 auto;
+  }
+
+  .mastery-table tbody tr:last-child td {
+    border-bottom: 0;
+  }
+}
+
+/* 极窄屏（iPhone SE 一代等 320px）：导航六项再降一档，保证一行完整不粘连 */
+@media (max-width: 359px) {
+  .side-link {
+    padding: 7px 5px;
+    font-size: 0.7rem;
+  }
+
+  .sidebar {
+    padding-left: 10px;
+    padding-right: 10px;
   }
 }

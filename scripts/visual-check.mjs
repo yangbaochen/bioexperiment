@@ -295,9 +295,11 @@ for (const width of opts.widths) {
     custom = r.result?.result?.value ?? r.result?.exceptionDetails?.text ?? null;
   }
 
+  // --full 需配合 captureBeyondViewport，否则只截视口首屏（此前 --full 只解析未生效）
   const shot = await send('Page.captureScreenshot', {
     format: 'png',
-    captureBeyondViewport: false,
+    captureBeyondViewport: opts.full,
+    ...(opts.full ? { clip: { x: 0, y: 0, width, height: Math.min(overflow.result?.result?.value?.scrollHeight ?? 4000, 20000), scale: 1 } } : {}),
   });
 
   const file = join(outDir, `${slug}-${width}.png`);

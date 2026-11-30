@@ -90,7 +90,7 @@ const beginnerCount = allExperiments.filter((e) => e.difficulty === '入门').le
         type="search"
         id="search-input"
         class="search-input"
-        placeholder="搜索名称、关键词、拼音首字母…（支持错字）"
+        placeholder="搜索实验名称或关键词"
         autocomplete="off"
       />
       <button
@@ -153,6 +153,8 @@ const beginnerCount = allExperiments.filter((e) => e.difficulty === '入门').le
   <div class="card-grid">
     {experiments.map((exp) => <ExperimentCard experiment={exp} />)}
   </div>
+
+  <button type="button" id="list-more" class="list-more" hidden>展开其余实验</button>
 
   <p id="empty-state" class="empty-state" hidden>
     没有匹配的实验，试试调整筛选或搜索关键词。
@@ -314,7 +316,40 @@ const beginnerCount = allExperiments.filter((e) => e.difficulty === '入门').le
 
       const resultCount = document.getElementById('result-count');
       if (resultCount) resultCount.innerHTML = `共 <strong>${visible}</strong> 个实验`;
+
+      applyCollapse();
     }
+
+    // 窄屏首屏只铺前 12 项：52 项全展开时首页长达 12000px，手机上找不到重点。
+    // 桌面端不折叠，保持原有信息密度。
+    const COLLAPSE_LIMIT = 12;
+    const listMore = document.getElementById('list-more') as HTMLButtonElement | null;
+    let listExpanded = false;
+
+    function applyCollapse() {
+      const isNarrow = window.matchMedia('(max-width: 980px)').matches;
+      const matched = cards.filter((card) => !card.hidden);
+      matched.forEach((card, i) => {
+        card.style.display = isNarrow && !listExpanded && i >= COLLAPSE_LIMIT ? 'none' : '';
+      });
+      if (!listMore) return;
+      const rest = matched.length - COLLAPSE_LIMIT;
+      listMore.hidden = !isNarrow || listExpanded || rest <= 0;
+      if (rest > 0) listMore.textContent = `展开其余 ${rest} 项实验`;
+    }
+
+    listMore?.addEventListener('click', () => {
+      listExpanded = true;
+      apply();
+      document.getElementById('empty-state')?.scrollIntoView({ block: 'nearest' });
+    });
+
+    // 横竖屏切换或改窗口宽度时重算折叠范围
+    let resizeTimer: number | undefined;
+    window.addEventListener('resize', () => {
+      window.clearTimeout(resizeTimer);
+      resizeTimer = window.setTimeout(apply, 150);
+    });
 
     searchInput.addEventListener('input', () => {
       state.search = searchInput.value;
