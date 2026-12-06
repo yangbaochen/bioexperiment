@@ -1,6 +1,10 @@
 ---
 import Layout from '../layouts/Layout.astro';
-import { getAllExperiments } from '../lib/experiments';
+import {
+  getAllExperiments,
+  directionBadgeClass,
+  difficultyBadgeClass,
+} from '../lib/experiments';
 import { activeTopics, topicStepSlugs } from '../lib/topics';
 
 const experiments = getAllExperiments();
@@ -12,12 +16,57 @@ const topicCards = activeTopics.map((topic) => {
   return { slug: topic.slug, title: topic.title, count: steps.length, steps: steps.join(',') };
 });
 
-// 传给客户端脚本的实验元数据（只含统计所需字段）
+// 传给客户端脚本的实验元数据：统计 + 状态详情列表所需字段
 const expMeta = experiments.map((e) => ({
   slug: e.slug,
   name: e.name,
   direction: e.direction,
+  directionClass: directionBadgeClass[e.direction],
+  difficulty: e.difficulty,
+  difficultyClass: difficultyBadgeClass[e.difficulty],
+  estimatedTime: e.estimatedTime,
+  purpose: e.purpose,
+  principle: e.principle,
+  steps: e.steps.slice(0, 4).map((s) => s.title),
+  tags: e.tags.slice(0, 3),
+  safety: e.safetyTips[0] || '',
 }));
+
+// 四个方块的详情视图配置：key 与 URL ?view= 对应，跳转逻辑完全一致
+const statusViews = [
+  {
+    key: 'total',
+    label: '总实验数',
+    icon: '📚',
+    title: '全部实验',
+    desc: '实验库中的全部实验，按方向排列；状态为你在本机标记的结果。',
+    status: '',
+  },
+  {
+    key: 'done',
+    label: '已做过',
+    icon: '✅',
+    title: '已做过的实验',
+    desc: '你标记为「已做过」的实验。展开任意条目查看目的、原理、关键步骤与安全提示。',
+    status: 'done',
+  },
+  {
+    key: 'planned',
+    label: '计划做',
+    icon: '📌',
+    title: '计划做的实验',
+    desc: '你标记为「计划做」的实验，可作为下一步的学习清单。',
+    status: 'planned',
+  },
+  {
+    key: 'difficulty',
+    label: '遇到困难',
+    icon: '⚠️',
+    title: '遇到困难的实验',
+    desc: '你标记为「遇到困难」的实验，建议回到详情页重看步骤与排错提示。',
+    status: 'difficulty',
+  },
+];
 
 // 方向固定顺序 + 进度条颜色（与首页筛选/徽章色一致）
 const directions = [
@@ -36,34 +85,23 @@ const directions = [
   <nav class="breadcrumb">
     <a href="/">首页</a>
     <span> › </span>
-    <span>我的进度</span>
+    <span id="crumb-root">我的进度</span>
+    <span class="is-hidden" id="crumb-detail"> › 详情</span>
   </nav>
 
   <header class="page-header">
     <h1>我的学习进度</h1>
-    <p>
-      统计你在本机浏览器中标记的实验状态（数据仅保存在本机，不会上传）。
-    </p>
   </header>
 
   <section class="progress-dashboard">
     <div class="stat-grid">
-      <div class="stat-card">
-        <div class="stat-value" id="stat-total">0</div>
-        <div class="stat-label">总实验数</div>
-      </div>
-      <div class="stat-card">
-        <div class="stat-value stat-done" id="stat-done">0</div>
-        <div class="stat-label">已做过</div>
-      </div>
-      <div class="stat-card">
-        <div class="stat-value stat-planned" id="stat-planned">0</div>
-        <div class="stat-label">计划做</div>
-      </div>
-      <div class="stat-card">
-        <div class="stat-value stat-difficulty" id="stat-difficulty">0</div>
-        <div class="stat-label">遇到困难</div>
-      </div>
+      {statusViews.map((view) => (
+        <a class="stat-card stat-card-link" href={`/progress/?view=${view.key}`} data-stat-view={view.key} aria-label={`查看${view.label}详情`}>
+          <div class:list={['stat-value', view.key !== 'total' && `stat-${view.key}`]} id={`stat-${view.key}`}>0</div>
+          <div class="stat-label">{view.label}</div>
+          <span class="stat-hint">查看详情 →</span>
+        </a>
+      ))}
     </div>
 
     <div class="overview-row">
@@ -193,7 +231,33 @@ const directions = [
     </div>
   </section>
 
-  <script define:vars={{ expMeta, total }}>
+  <section class="status-detail is-hidden" id="status-detail" aria-live="polite">
+    <div class="detail-topbar">
+      <a class="detail-back" href="/progress/">← 返回进度总览</a>
+      <span class="detail-kicker">我的进度 · 详情</span>
+    </div>
+
+    <header class="detail-header">
+      <span class="detail-icon" id="detail-icon">📚</span>
+      <div class="detail-heading">
+        <h2 id="detail-title">实验详情</h2>
+        <p id="detail-desc"></p>
+      </div>
+      <span class="detail-count" id="detail-count">0 个实验</span>
+    </header>
+
+    <nav class="detail-tabs" aria-label="切换状态详情">
+      {statusViews.map((view) => (
+        <a href={`/progress/?view=${view.key}`} data-tab-view={view.key}>
+          <span aria-hidden="true">{view.icon}</span> {view.label}
+        </a>
+      ))}
+    </nav>
+
+    <div class="detail-list" id="detail-list"></div>
+  </section>
+
+  <script define:vars={{ expMeta, total, statusViews }}>
     // 遗忘曲线算法：与 src/lib/spaced-repetition.ts 保持一致（define:vars 无法 import，故内联）
     const DECAY_TAU = 30;
     const DUE_THRESHOLD = 60;
@@ -428,5 +492,118 @@ const directions = [
         location.reload();
       }
     });
+
+    // 四个方块共用同一套详情视图：?view=total|done|planned|difficulty
+    const viewMap = Object.fromEntries(statusViews.map((v) => [v.key, v]));
+    const viewKey = new URLSearchParams(location.search).get('view') || '';
+    const view = viewMap[viewKey];
+
+    if (view) {
+      document.querySelector('.progress-dashboard')?.classList.add('is-hidden');
+      document.querySelector('.mastery-dashboard')?.classList.add('is-hidden');
+      document.getElementById('crumb-detail')?.classList.remove('is-hidden');
+      const crumb = document.getElementById('crumb-detail');
+      if (crumb) crumb.textContent = ` › ${view.label}`;
+      const rootCrumb = document.getElementById('crumb-root');
+      if (rootCrumb) rootCrumb.innerHTML = '<a href="/progress/">我的进度</a>';
+      const pageTitle = document.querySelector('.page-header h1');
+      if (pageTitle) pageTitle.textContent = '我的进度详情';
+      document.title = `${view.label} · 我的进度 · 生物制药实验流程导航`;
+
+      const detailPanel = document.getElementById('status-detail');
+      detailPanel?.classList.remove('is-hidden');
+      setText('detail-icon', view.icon);
+      setText('detail-title', view.title);
+      setText('detail-desc', view.desc);
+
+      document.querySelectorAll('[data-tab-view]').forEach((tab) => {
+        tab.classList.toggle('is-active', tab.dataset.tabView === view.key);
+        if (tab.dataset.tabView === view.key) tab.setAttribute('aria-current', 'page');
+      });
+
+      const STATUS_TEXT = {
+        done: '已做过',
+        planned: '计划做',
+        difficulty: '遇到困难',
+        unmarked: '未标记',
+      };
+      const STATUS_CLASS = {
+        done: 's-done',
+        planned: 's-planned',
+        difficulty: 's-difficulty',
+        unmarked: 's-unmarked',
+      };
+      const DIRECTION_ORDER = ['分子', '细胞', '蛋白', '发酵', '综合'];
+
+      const items = (view.status
+        ? expMeta.filter((e) => statuses[e.slug] === view.status)
+        : expMeta.slice()
+      ).sort(
+        (a, b) =>
+          DIRECTION_ORDER.indexOf(a.direction) - DIRECTION_ORDER.indexOf(b.direction) ||
+          a.name.localeCompare(b.name, 'zh-CN'),
+      );
+
+      setText('detail-count', `${items.length} 个实验`);
+      const detailList = document.getElementById('detail-list');
+      if (detailList) {
+        if (items.length === 0) {
+          detailList.innerHTML = `
+            <div class="detail-empty">
+              <span class="detail-empty-icon">${view.icon}</span>
+              <h3>还没有${view.label}的实验</h3>
+              <p>在任意实验详情页点击「${view.label === '总实验数' ? '已做过' : view.label}」标记后，这里会自动汇总。</p>
+              <a class="detail-link" href="/">去浏览实验库 →</a>
+            </div>
+          `;
+        } else {
+          detailList.innerHTML = items
+            .map((e) => {
+              const status = statuses[e.slug] || 'unmarked';
+              const rec = masteryMap[e.slug];
+              const mastery = rec ? Math.round(currentMastery(rec)) : null;
+              const steps = e.steps.map((s) => `<li>${escapeHtml(s)}</li>`).join('');
+              const tags = e.tags.map((t) => `<span>#${escapeHtml(t)}</span>`).join('');
+              return `
+                <details class="detail-item" data-slug="${escapeHtml(e.slug)}">
+                  <summary>
+                    <span class="detail-item-name">${escapeHtml(e.name)}</span>
+                    <span class="detail-item-badges">
+                      <span class="badge ${e.directionClass}">${escapeHtml(e.direction)}</span>
+                      <span class="badge ${e.difficultyClass}">${escapeHtml(e.difficulty)}</span>
+                      <span class="detail-time">⏱ ${escapeHtml(e.estimatedTime)}</span>
+                    </span>
+                  </summary>
+                  <div class="detail-item-body">
+                    <div class="detail-status-row">
+                      <span class="badge ${STATUS_CLASS[status]}">${STATUS_TEXT[status]}</span>
+                      ${mastery !== null ? `<span class="detail-mastery">掌握度 ${mastery}</span>` : ''}
+                    </div>
+                    <div class="detail-section">
+                      <h4>实验目的</h4>
+                      <p>${escapeHtml(e.purpose)}</p>
+                    </div>
+                    <div class="detail-section">
+                      <h4>原理要点</h4>
+                      <p>${escapeHtml(e.principle)}</p>
+                    </div>
+                    <div class="detail-section">
+                      <h4>关键步骤</h4>
+                      <ol>${steps}</ol>
+                    </div>
+                    ${e.safety ? `<div class="detail-section detail-safety"><h4>安全提示</h4><p>${escapeHtml(e.safety)}</p></div>` : ''}
+                    ${tags ? `<div class="detail-tags">${tags}</div>` : ''}
+                    <a class="detail-link" href="/experiments/${encodeURIComponent(e.slug)}/">查看完整实验详情 →</a>
+                  </div>
+                </details>
+              `;
+            })
+            .join('');
+          // 默认展开第一条，进入详情即可看到实验内容
+          const firstItem = detailList.querySelector('.detail-item');
+          if (firstItem) firstItem.open = true;
+        }
+      }
+    }
   </script>
 </Layout>

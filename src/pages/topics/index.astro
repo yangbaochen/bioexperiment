@@ -1,9 +1,6 @@
 ---
 import Layout from '../../layouts/Layout.astro';
-import { topics, topicStepCount, activeTopics, topicStepSlugs } from '../../lib/topics';
-
-const readyCount = activeTopics.length;
-const plannedCount = topics.length - readyCount;
+import { topics, topicStepCount, topicStepSlugs } from '../../lib/topics';
 ---
 
 <Layout
@@ -18,9 +15,6 @@ const plannedCount = topics.length - readyCount;
 
   <header class="page-header">
     <h1>专题路径</h1>
-    <p>
-      按研究目标把相关实验串成路线；目前开放 {readyCount} 条{plannedCount > 0 ? `，另有 ${plannedCount} 条整理中` : '，后续专题会继续补充'}。
-    </p>
   </header>
 
   <div class="topic-grid">
