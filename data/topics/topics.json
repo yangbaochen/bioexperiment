@@ -1,5 +1,75 @@
 [
   {
+    "slug": "antimicrobial-peptide-workflow",
+    "title": "米曲霉抗菌肽表达与活性验证全流程",
+    "subtitle": "从孢子制备到含量—活性双轨定量的竞赛课题主线",
+    "description": "以米曲霉表达 Novel.852-6×His 抗菌肽为主线，把菌株复苏、质粒小提、原生质体转化、阳性转化子鉴定与表达活性验证串成一条可执行的实验链；三组质粒（空载体 / 胞内表达 / 信号肽分泌）贯穿全程，用于比较表达与分泌效果。",
+    "goal": "获得经测序确认的阳性转化子，建立含量与活性双轨定量方法，比较胞内与分泌表达并产出可信的比活力数据。",
+    "status": "active",
+    "stages": [
+      {
+        "name": "菌种与质粒准备",
+        "goal": "获得浓度已知的标准化孢子液和足量高纯度质粒，为原生质体转化备齐两种原料。",
+        "steps": [
+          {
+            "slug": "oryzae-spore-suspension-counting",
+            "note": "从 CICC 菌株复苏到 1000 个/μL 孢子液，统一起始接种量。"
+          },
+          {
+            "slug": "plasmid-miniprep-tiangen-11step",
+            "note": "按 TIANGEN 说明书 11 步小提三版质粒，注意 3 倍剂量须与菌量同比例。"
+          }
+        ]
+      },
+      {
+        "name": "原生质体转化与阳性鉴定",
+        "goal": "制备活性稳定的原生质体并完成 PEG 介导转化，用 PCR 与测序确认目的片段整合。",
+        "steps": [
+          {
+            "slug": "oryzae-protoplast-transformation-workflow",
+            "note": "五步核心流程：去壁、PEG 融合、TopAgar 再生与 M-Met 筛选，筛选物须匹配载体标记。"
+          },
+          {
+            "slug": "sanger-sequencing-validation",
+            "note": "KMM201 PCR 产物测序后与原基因组序列比对，避免把质粒本身误判为整合。"
+          }
+        ]
+      },
+      {
+        "name": "摇瓶表达与样品制备",
+        "goal": "在摇瓶条件下表达目的肽，分别制备胞外上清与胞内裂解样品，供双轨定量使用。",
+        "steps": [
+          {
+            "slug": "oryzae-submerged-culture",
+            "note": "液体发酵建立接种量—形态—表达参数，分泌表达测上清、胞内表达测裂解液。"
+          },
+          {
+            "slug": "sds-page",
+            "note": "先做表达筛查，对比三组条带判断分子量与表达水平。"
+          },
+          {
+            "slug": "ni-nta-affinity",
+            "note": "利用 C 端 6×His 标签富集目的肽，为含量轨提供纯化样品。"
+          }
+        ]
+      },
+      {
+        "name": "含量与活性双轨验证",
+        "goal": "分别定量肽浓度与抗菌效价，汇合为比活力，并用五类对照确认活性来自目的肽。",
+        "steps": [
+          {
+            "slug": "antimicrobial-peptide-expression-validation",
+            "note": "RP-HPLC 定含量、抑菌圈 / MIC 定活性，计算比活力并判定对照是否成立。"
+          },
+          {
+            "slug": "bca-assay",
+            "note": "总蛋白定量作辅助参考，但不能替代含量轨的特异定量。"
+          }
+        ]
+      }
+    ]
+  },
+  {
     "slug": "oryzae-naringin",
     "title": "米曲霉形态工程与柚皮苷转化",
     "subtitle": "从孢子接种到工程菌株验证的竞赛主线",
